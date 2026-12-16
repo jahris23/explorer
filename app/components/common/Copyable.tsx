@@ -46,7 +46,7 @@ export function Copyable({ text, children, noun = 'value' }: CopyableProps) {
 
     return (
         <>
-            <span className="mr-1.5 shrink-0 text-[12px]">
+            <span className="mr-1.5 shrink-0 text-xs">
                 <button
                     type="button"
                     aria-label={label}
@@ -60,7 +60,7 @@ export function Copyable({ text, children, noun = 'value' }: CopyableProps) {
                 >
                     <Icon
                         aria-hidden
-                        size={13}
+                        size="0.8125rem"
                         className={
                             state === 'copied' ? 'text-accent' : state === 'errored' ? 'text-dk-danger' : undefined
                         }

@@ -100,10 +100,10 @@ export function BaseSearch({
                             className={cn(
                                 'flex items-center gap-2.5',
                                 'rounded-md border border-outer-space-700 bg-heavy-metal-800 [border-style:solid]',
-                                'h-[38px] pl-2.5 pr-1.5 focus-within:border-accent',
+                                'h-[2.375rem] pl-2.5 pr-1.5 focus-within:border-accent',
                             )}
                         >
-                            <Search className="shrink-0 translate-x-px text-heavy-metal-100" size={15} />
+                            <Search className="shrink-0 translate-x-px text-heavy-metal-100" size="0.9375rem" />
                             <Command.Input
                                 ref={inputRef}
                                 aria-keyshortcuts="/ Control+k Meta+k"
@@ -136,7 +136,7 @@ export function BaseSearch({
                                     onKeyDown={event => event.stopPropagation()}
                                     onClick={handleClear}
                                 >
-                                    <X size={16} />
+                                    <X size="1rem" />
                                 </button>
                             ) : (
                                 <kbd

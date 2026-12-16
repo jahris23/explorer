@@ -47,7 +47,7 @@ export function Navbar({ children }: INavbarProps) {
             <div
                 className={cn(
                     'relative flex items-center gap-1.5 xs:gap-2 [@media(max-width:328px)]:px-2',
-                    'lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(0,720px)_1fr] lg:gap-4',
+                    'lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(0,45rem)_1fr] lg:gap-4',
                     GUTTER_CLASSES,
                 )}
             >
@@ -71,7 +71,7 @@ export function Navbar({ children }: INavbarProps) {
                             align="end"
                             open={clusterOpened}
                             onOpenChange={onClusterOpenChange}
-                            className="w-[80px] xs:w-[120px] sm:w-[142px] md:w-[170px]"
+                            className="w-[80px] xs:w-[120px] sm:w-[142px] md:w-[10.625rem]"
                         />
                     </div>
                 </div>

@@ -7,6 +7,13 @@
    mark app overrides. */
 @tailwind base;
 
+/* Keep the same number of columns and characters per row as wide screens grow. */
+@media screen {
+    :root {
+        font-size: clamp(100%, 1.05vw, 170%);
+    }
+}
+
 /* App body base — dashkit set body font/size/color/bg via SCSS vars; Preflight ships stock defaults, so
    restore them explicitly. */
 body {
@@ -425,7 +432,7 @@ tr {
         border-radius: 4px;
         background: var(--background);
         color: theme('colors.muted');
-        font-size: 12px;
+        font-size: 0.75rem;
         font-variant-numeric: tabular-nums;
         text-align: center;
         pointer-events: none;

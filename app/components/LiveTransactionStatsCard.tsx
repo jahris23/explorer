@@ -69,6 +69,11 @@ function TpsCardBody({ series, setSeries }: { series: Series; setSeries: SetSeri
     return <TpsBarChart performanceInfo={performanceInfo} series={series} setSeries={setSeries} />;
 }
 
+// Chart.js needs the computed pixel size when the canvas resizes.
+function tickFont({ chart }: { chart: Chart }) {
+    return { size: Number.parseFloat(getComputedStyle(chart.canvas).fontSize) };
+}
+
 const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette: Palette): ChartOptions<'bar'> => {
     return {
         animation: false,
@@ -139,9 +144,7 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
                     },
                     color: palette.muted,
                     display: true,
-                    font: {
-                        size: 12,
-                    },
+                    font: tickFont,
                     maxRotation: 0,
                 },
             },
@@ -158,9 +161,7 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
                     color: palette.muted,
                     count: 5,
                     display: true,
-                    font: {
-                        size: 12,
-                    },
+                    font: tickFont,
                     precision: 0,
                     stepSize: 500,
                 },
@@ -245,7 +246,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 <div id="perf-history" className="relative h-[200px] md:h-auto md:min-h-[120px] md:grow">
                     <Bar
                         aria-label={`TPS history · ${interval}`}
-                        className="absolute inset-0"
+                        className="absolute inset-0 text-xs"
                         data={chartData}
                         options={chartOptions}
                         plugins={[TIME_SCALE_PLUGIN]}

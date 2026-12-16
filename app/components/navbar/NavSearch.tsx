@@ -143,7 +143,7 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
                 'rounded-md border border-solid bg-heavy-metal-800 ease-out',
                 open || focused ? 'border-accent' : 'border-outer-space-700 hover:border-outer-space-600',
                 slotRef && !slotInsets && !restClassName && 'invisible',
-                'sm:relative sm:inset-auto sm:h-[38px] sm:min-w-0 sm:flex-1',
+                'sm:relative sm:inset-auto sm:h-[2.375rem] sm:min-w-0 sm:flex-1',
                 dockClassName,
                 open
                     ? 'left-4 right-4 lg:left-6 lg:right-6 [@media(max-width:328px)]:left-2 [@media(max-width:328px)]:right-2'

@@ -4,7 +4,7 @@ import React from 'react';
 import { cn } from '@/app/components/shared/utils';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
-export const LABEL_WIDTH = 'w-[clamp(84px,20%,240px)]';
+export const LABEL_WIDTH = 'w-[clamp(5.25rem,20%,15rem)]';
 
 const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-850', {
     defaultVariants: { align: 'baseline', density: 'comfortable', divider: true },

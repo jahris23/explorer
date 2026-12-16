@@ -48,13 +48,13 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     aria-label={`Cluster: ${described}. ${statusLabel}. Change cluster`}
                     title={`${described} · ${statusLabel}`}
                     className={cn(
-                        'group flex h-[38px] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1.5 text-left leading-none hover:border-outer-space-600 motion-safe:transition-colors sm:px-2',
+                        'group flex h-[2.375rem] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1.5 text-left leading-none hover:border-outer-space-600 motion-safe:transition-colors sm:px-2',
                         FOCUS_RULE_CLASSES,
                         className,
                     )}
                 >
                     <span className="flex min-w-0 flex-1 translate-y-px flex-col items-stretch justify-center gap-0.5">
-                        <span className="flex min-w-0 items-center gap-0.5 text-sm leading-[14px] text-white">
+                        <span className="flex min-w-0 items-center gap-0.5 text-sm leading-none text-white">
                             {lead && LeadGlyph && (
                                 <span className="flex shrink-0 items-center" style={{ color: lead.colour }}>
                                     <LeadGlyph size={12} />
@@ -65,14 +65,14 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                             </span>
                         </span>
                         <span
-                            className="min-w-0 -translate-y-px truncate text-[10px] uppercase leading-[12px] tracking-[0.08em]"
+                            className="min-w-0 -translate-y-px truncate text-dk-xs uppercase leading-3 tracking-[0.08em]"
                             style={{ color: factsColour }}
                         >
                             {statusLabel}
                         </span>
                     </span>
                     <ChevronDown
-                        size={14}
+                        size="0.875rem"
                         aria-hidden
                         className="shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150"
                     />
@@ -83,7 +83,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                 align={align}
                 sideOffset={4}
                 collisionPadding={16}
-                className="flex max-h-[var(--radix-popover-content-available-height)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-y-auto overscroll-contain p-1.5 shadow-lg"
+                className="flex max-h-[var(--radix-popover-content-available-height)] w-[22.5rem] max-w-[calc(100vw-2rem)] flex-col overflow-y-auto overscroll-contain p-1.5 shadow-lg"
             >
                 <ClusterMenu onDismiss={() => onOpenChange?.(false)} />
             </PopoverContent>

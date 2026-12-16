@@ -624,7 +624,7 @@ function LoadedView({
                 <div id="programs" className="xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-hidden">
                     <InstructionsSection decodedMessage={decodedMessage} />
                 </div>
-                <div className="scrollbar-hide xxl:sticky xxl:top-[70px] xxl:max-h-[calc(100vh-90px)] xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-y-auto xxl:rounded-b-lg">
+                <div className="scrollbar-hide xxl:sticky xxl:top-[4.375rem] xxl:max-h-[calc(100vh-5.625rem)] xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-y-auto xxl:rounded-b-lg">
                     <InspectorSimulationPanel simulation={simulation} />
                 </div>
             </div>

@@ -20,7 +20,7 @@ describe('PageLayout', () => {
         const root = screen.getByTestId('layout');
 
         expect(root).toHaveClass('mx-auto', 'w-full', 'flex', 'flex-col', 'pt-section');
-        expect(root).toHaveClass('px-4', 'sm:px-5', 'md:px-6', 'lg:px-8', 'xl:px-10', 'xxl:px-12', 'max-w-[1400px]');
+        expect(root).toHaveClass('px-4', 'sm:px-5', 'md:px-6', 'lg:px-8', 'xl:px-10', 'xxl:px-12', 'max-w-[87.5rem]');
     });
 
     it('should not own the between-blocks rhythm (that lives in PageSections)', () => {
@@ -38,7 +38,7 @@ describe('PageLayout', () => {
         const root = screen.getByTestId('layout');
 
         expect(root).toHaveClass('max-w-none');
-        expect(root).not.toHaveClass('max-w-[1400px]');
+        expect(root).not.toHaveClass('max-w-[87.5rem]');
     });
 
     it('should merge a custom className and forward arbitrary props', () => {

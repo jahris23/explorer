@@ -50,7 +50,7 @@ function CopyButton({ text }: { text: string }) {
             title="Copy"
             className={cn('flex cursor-pointer items-center border-0 bg-transparent p-0', focusRing, color)}
         >
-            <Icon size={14} />
+            <Icon size="0.875rem" />
         </button>
     );
 }
@@ -97,7 +97,7 @@ function TimestampRow({
                         isPinned ? 'text-accent' : 'text-neutral-500 hover:text-neutral-200',
                     )}
                 >
-                    <Star size={14} fill={isPinned ? 'currentColor' : 'none'} />
+                    <Star size="0.875rem" fill={isPinned ? 'currentColor' : 'none'} />
                 </button>
                 <CopyButton text={value} />
             </div>
@@ -186,7 +186,7 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                     <time dateTime={dateTime} className={cn('min-w-0', !children && 'tabular-nums')}>
                         {children ?? getOwn(labels, effective)}
                     </time>
-                    <ChevronDown size={14} className="mt-0.5 shrink-0 text-neutral-500" />
+                    <ChevronDown size="0.875rem" className="mt-0.5 shrink-0 text-neutral-500" />
                 </button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-80 p-0">

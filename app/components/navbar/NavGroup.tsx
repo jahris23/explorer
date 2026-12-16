@@ -27,11 +27,11 @@ function ThemeAction() {
     return (
         <>
             <span className="flex items-center gap-2 [[data-theme=dark]_&]:hidden">
-                <Moon size={17} aria-hidden />
+                <Moon size="1.0625rem" aria-hidden />
                 <span className="lg:sr-only">Switch to dark theme</span>
             </span>
             <span className="hidden items-center gap-2 [[data-theme=dark]_&]:flex">
-                <Sun size={17} aria-hidden />
+                <Sun size="1.0625rem" aria-hidden />
                 <span className="lg:sr-only">Switch to light theme</span>
             </span>
         </>
@@ -62,7 +62,7 @@ export function NavLinks({ className, routes }: { className?: string; routes: Na
                     href={EXPLORER_REPO_URL}
                     className="flex items-center px-2 text-outer-space-300 transition-colors hover:text-white"
                 >
-                    <GitHubMark className="h-[18px] w-[18px]" />
+                    <GitHubMark className="size-[1.125rem]" />
                 </ExternalLink>
             </li>
             <li>

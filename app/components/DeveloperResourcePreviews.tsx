@@ -15,7 +15,7 @@ export function ResourcePreview({ name }: { name: ResourcePreviewName }) {
     return (
         <span
             aria-hidden
-            className="relative flex h-16 w-20 items-center justify-center overflow-hidden md:h-[88px] md:w-28"
+            className="relative flex h-16 w-20 items-center justify-center overflow-hidden md:h-[5.5rem] md:w-28"
         >
             <span
                 className={cn(
