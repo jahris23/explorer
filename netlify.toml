@@ -1,5 +1,5 @@
 [build]
-  command = "pnpm build"
+  command = "NEXT_PUBLIC_MAINNET_RPC_URL=$DEPLOY_PRIME_URL/api/mainnet pnpm build"
   publish = ".next"
 
 [[plugins]]
