@@ -8,6 +8,8 @@ import { abbreviatedNumber, lamportsToSol } from '@utils/index';
 import { percentage } from '@utils/math';
 import React from 'react';
 
+import { ROW_INSET } from '@/app/shared/ui/spacing';
+
 // Stake is drawn against total supply, so it cannot render before supply does. The wait is one-way: once
 // supply is in hand its card stays up while stake is still coming.
 export function StakingSection() {
@@ -114,10 +116,12 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 /** The figure in the primary colour, the total it is measured against and the caption in the secondary one. */
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
-        <div className="flex flex-col gap-2 px-3 py-4 tabular-nums">
-            <div className="text-3xl leading-none tracking-tight">
+        <div className={`flex flex-col gap-2 py-4 tabular-nums ${ROW_INSET}`}>
+            <div className="text-3xl font-medium leading-none tracking-[-0.035em]">
                 {displayLamports(value)}{' '}
-                <span className="text-base text-outer-space-300">/ {displayLamports(total)}</span>
+                <span className="text-base font-normal tracking-normal text-outer-space-300">
+                    / {displayLamports(total)}
+                </span>
             </div>
             {children && <div className="text-sm">{children}</div>}
         </div>

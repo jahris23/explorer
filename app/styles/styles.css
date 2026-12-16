@@ -56,9 +56,10 @@ h5,
 h6 {
     font-weight: 500;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 h1 {
+    letter-spacing: -0.035em;
     margin-bottom: 1.125rem;
     font-size: 1.5rem;
 }
@@ -68,6 +69,7 @@ h1 {
     }
 }
 h2 {
+    letter-spacing: -0.02em;
     margin-bottom: 1.125rem;
     font-size: 1.25rem;
 }
@@ -403,7 +405,7 @@ tr {
     }
 
     .row-highlight {
-        background-color: theme('colors.heavy-metal.800');
+        background-color: color-mix(in srgb, var(--foreground) 7%, theme('colors.outer-space.900'));
         box-shadow: inset 2px 0 theme('colors.outer-space.700');
     }
 }

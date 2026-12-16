@@ -24,6 +24,7 @@ import { Button } from '@/app/components/shared/ui/button';
 import { ExternalLink } from '@/app/components/shared/ui/external-link';
 import { useReducedMotion } from '@/app/shared/lib/use-reduced-motion';
 import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
+import { ROW_INSET } from '@/app/shared/ui/spacing';
 import type { Palette } from '@/app/styles/palette';
 import { currentPalette, usePalette } from '@/app/styles/use-palette';
 
@@ -220,7 +221,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 <TextValue mono={false}>{averageTps}</TextValue>
             </KeyValue>
 
-            <div className="flex grow flex-col gap-3 px-3 py-3">
+            <div className={`flex grow flex-col gap-3 py-3 ${ROW_INSET}`}>
                 <div className="flex w-full items-center justify-between gap-3">
                     <span className="text-sm text-outer-space-300">TPS history</span>
 

@@ -17,10 +17,10 @@ const CSS_VAR_TOKENS = [
 
 // next/font (Rubik) is exposed app-wide through this variable; see app/styles/index.ts.
 const FONT_VAR = '--explorer-default-font';
-// Only these weights are loaded by next/font (app/styles/index.ts) — others would render synthetic.
 const FONT_WEIGHTS = [
     { label: 'Light', weight: 300 },
     { label: 'Regular', weight: 400 },
+    { label: 'Medium', weight: 500 },
     { label: 'Bold', weight: 700 },
 ] as const;
 

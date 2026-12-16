@@ -31,9 +31,5 @@ export function BalanceDelta({ delta, isSol = false }: { delta: DeltaValue; isSo
         );
     }
 
-    return (
-        <Badge ui="dashkit" variant="secondary" className="font-mono">
-            +0
-        </Badge>
-    );
+    return <span className="px-1.5 font-mono text-xs text-muted">+0</span>;
 }

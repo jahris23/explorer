@@ -15,7 +15,8 @@ const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-
             start: 'items-start',
         },
         density: {
-            comfortable: `gap-dk-4 ${ROW_PADDING} [@media(max-width:359px)]:gap-3 [@media(max-width:359px)]:px-2 focus-within:bg-heavy-metal-800 [@media(hover:hover)]:hover:bg-heavy-metal-800`,
+            // Leave room for the copy icon in the gutter so values share a left edge.
+            comfortable: `gap-dk-4 xs:gap-8 xs:has-[[data-copy-icon]]:gap-3 ${ROW_PADDING} [@media(max-width:359px)]:gap-3 [@media(max-width:359px)]:px-2 focus-within:bg-heavy-metal-800 [@media(hover:hover)]:hover:bg-heavy-metal-800`,
             compact: 'gap-2 py-1',
             flat: 'gap-2',
         },

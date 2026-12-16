@@ -46,13 +46,13 @@ export function Copyable({ text, children, noun = 'value' }: CopyableProps) {
 
     return (
         <>
-            <span className="mr-1.5 shrink-0 text-xs">
+            <span data-copy-icon="" className="mr-1.5 shrink-0 text-xs">
                 <button
                     type="button"
                     aria-label={label}
                     title={label}
                     aria-busy={loading}
-                    className="relative inline-flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 align-text-top text-muted after:absolute after:-inset-[5.5px] hover:text-white focus-visible:text-white"
+                    className="relative inline-flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0 align-text-top text-muted after:absolute after:-inset-[5.5px] hover:text-white focus-visible:text-white active:text-accent"
                     onClick={event => {
                         event.stopPropagation();
                         handleClick();

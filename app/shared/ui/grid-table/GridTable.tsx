@@ -4,6 +4,7 @@ import React, { type ReactNode } from 'react';
 import { CollapsibleSection } from '@/app/components/shared/ui/collapsible-section';
 import { cn } from '@/app/components/shared/utils';
 import { Card } from '@/app/shared/ui/Card';
+import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 type CellVariants = Omit<VariantProps<typeof cellVariants>, 'role'>;
 
@@ -42,7 +43,7 @@ const gridFrame = cva('w-full text-sm text-white', {
 const gridRow = cva('', {
     compoundVariants: [
         {
-            class: 'sticky top-[var(--sticky-header-height,0px)] z-[1] bg-heavy-metal-800 font-medium tracking-wide',
+            class: 'sticky top-[var(--sticky-header-height,0px)] z-[1] bg-heavy-metal-800',
             header: true,
             stickyHeader: true,
         },
@@ -59,14 +60,14 @@ const gridRow = cva('', {
     },
 });
 
-const cellVariants = cva('flex px-3 py-2.5', {
+const cellVariants = cva(`flex ${ROW_PADDING}`, {
     defaultVariants: { font: 'sans', justify: 'start', role: 'body', shrink: false, wrap: 'normal' },
     variants: {
         font: { mono: 'font-mono', sans: '' },
         justify: { center: 'justify-center', start: '' },
         role: {
-            body: 'items-start border-t border-solid border-outer-space-800',
-            header: 'items-center whitespace-nowrap text-xs uppercase text-outer-space-300',
+            body: 'items-start border-t border-solid border-dark-border',
+            header: 'items-center whitespace-nowrap text-xs font-medium uppercase tracking-wide text-outer-space-200',
         },
         shrink: { false: '', true: 'min-w-0' },
         wrap: { break: 'break-all', normal: '', nowrap: 'whitespace-nowrap' },
