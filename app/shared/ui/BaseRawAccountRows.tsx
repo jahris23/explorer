@@ -13,12 +13,13 @@ export type BaseRawAccountRowsProps = {
 
 export function BaseRawAccountRows({ account, rawData, isLoading }: BaseRawAccountRowsProps) {
     const rows: KeyValueRowInput[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
         { label: 'Balance (SOL)', value: <SolBalance lamports={account.lamports} /> },
-        { label: 'Assigned Program Id', value: <Address pubkey={account.owner} link /> },
+        { label: 'Assigned Program Id', value: <Address pubkey={account.owner} link wrapLabel /> },
         account.space !== undefined && {
             label: 'Allocated Data Size',
-            value: `${account.space} byte(s)`,
+            value: `${account.space.toLocaleString('en-US')} byte(s)`,
+            valueClassName: 'font-mono',
         },
         { label: 'Executable', value: account.executable ? 'Yes' : 'No' },
         {

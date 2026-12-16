@@ -48,7 +48,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     aria-label={`Cluster: ${described}. ${statusLabel}. Change cluster`}
                     title={`${described} · ${statusLabel}`}
                     className={cn(
-                        'group flex h-[2.375rem] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1.5 text-left leading-none hover:border-outer-space-600 motion-safe:transition-colors sm:px-2',
+                        'group flex h-[2.375rem] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1 text-left leading-none hover:border-outer-space-600 motion-safe:transition-colors xs:px-1.5 sm:px-2',
                         FOCUS_RULE_CLASSES,
                         className,
                     )}
@@ -65,7 +65,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                             </span>
                         </span>
                         <span
-                            className="min-w-0 -translate-y-px truncate text-dk-xs uppercase leading-3 tracking-[0.08em]"
+                            className="min-w-0 -translate-y-px truncate text-dk-xs uppercase leading-3 xs:tracking-[0.08em]"
                             style={{ color: factsColour }}
                         >
                             {statusLabel}
@@ -74,7 +74,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     <ChevronDown
                         size="0.875rem"
                         aria-hidden
-                        className="shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150"
+                        className="hidden shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150 xs:block"
                     />
                 </button>
             </PopoverTrigger>

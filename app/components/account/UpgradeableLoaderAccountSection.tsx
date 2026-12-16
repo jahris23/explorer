@@ -89,7 +89,7 @@ export function UpgradeableProgramSection({
                 rows={[
                     {
                         label: 'Address',
-                        value: <Address pubkey={account.pubkey} raw />,
+                        value: <Address pubkey={account.pubkey} raw noTruncate />,
                     },
                     label && {
                         label: 'Address Label',
@@ -97,9 +97,14 @@ export function UpgradeableProgramSection({
                     },
                     {
                         label: 'Balance (SOL)',
-                        value: <SolBalance lamports={account.lamports} />,
+                        value: (
+                            <span className="text-base font-medium">
+                                <SolBalance lamports={account.lamports} />
+                            </span>
+                        ),
                     },
                     {
+                        className: 'border-t border-t-outer-space-800',
                         label: 'Executable',
                         value: programData !== undefined ? 'Yes' : 'No',
                     },
@@ -120,6 +125,7 @@ export function UpgradeableProgramSection({
                         value: <ProgramSecurityTXTBadge programPubkey={account.pubkey} />,
                     },
                     programData !== undefined && {
+                        className: 'border-t border-t-outer-space-800',
                         label: 'Last Deployed Slot',
                         value: <Slot slot={programData.slot} link />,
                     },
@@ -127,9 +133,9 @@ export function UpgradeableProgramSection({
                         programData.authority !== null && {
                             label: 'Upgrade Authority',
                             value: (
-                                <div className="flex min-w-0 items-center gap-2">
-                                    <span className="min-w-0">
-                                        <Address pubkey={programData.authority} link />
+                                <div className="flex min-w-0 flex-wrap items-center gap-2">
+                                    <span className="min-w-0 max-w-full">
+                                        <Address pubkey={programData.authority} link wrapLabel />
                                     </span>
                                     {cluster == Cluster.Mainnet && (
                                         // The Squads lookup suspends. A slow lookup must not hide the whole page.
@@ -185,17 +191,22 @@ export function UpgradeableProgramDataSection({
                 rows={[
                     {
                         label: 'Address',
-                        value: <Address pubkey={account.pubkey} raw />,
+                        value: <Address pubkey={account.pubkey} raw noTruncate />,
                     },
                     {
                         label: 'Balance (SOL)',
-                        value: <SolBalance lamports={account.lamports} />,
+                        value: (
+                            <span className="text-base font-medium">
+                                <SolBalance lamports={account.lamports} />
+                            </span>
+                        ),
                     },
                     account.space !== undefined && {
+                        className: 'border-t border-t-outer-space-800',
                         label: 'Data Size (Bytes)',
                         value: (
                             <DownloadableIcon data={programData.data[0]} filename={`${account.pubkey.toString()}.bin`}>
-                                <span className="mr-1.5">{account.space}</span>
+                                <span className="mr-1.5 font-mono">{account.space.toLocaleString('en-US')}</span>
                             </DownloadableIcon>
                         ),
                     },
@@ -204,12 +215,13 @@ export function UpgradeableProgramDataSection({
                         value: programData.authority !== null ? 'Yes' : 'No',
                     },
                     {
+                        className: 'border-t border-t-outer-space-800',
                         label: 'Last Deployed Slot',
                         value: <Slot slot={programData.slot} link />,
                     },
                     programData.authority !== null && {
                         label: 'Upgrade Authority',
-                        value: <Address pubkey={programData.authority} link />,
+                        value: <Address pubkey={programData.authority} link wrapLabel />,
                     },
                 ]}
             />
@@ -237,15 +249,20 @@ export function UpgradeableProgramBufferSection({
                 rows={[
                     {
                         label: 'Address',
-                        value: <Address pubkey={account.pubkey} raw />,
+                        value: <Address pubkey={account.pubkey} raw noTruncate />,
                     },
                     {
                         label: 'Balance (SOL)',
-                        value: <SolBalance lamports={account.lamports} />,
+                        value: (
+                            <span className="text-base font-medium">
+                                <SolBalance lamports={account.lamports} />
+                            </span>
+                        ),
                     },
                     account.space !== undefined && {
+                        className: 'border-t border-t-outer-space-800',
                         label: 'Data Size (Bytes)',
-                        value: account.space,
+                        value: <span className="font-mono">{account.space.toLocaleString('en-US')}</span>,
                     },
                     bufferHash && {
                         label: <BufferHashLabel />,

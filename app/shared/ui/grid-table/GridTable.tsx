@@ -28,10 +28,36 @@ export type GridTableProps<T> = {
     getRowKey: (row: T, index: number) => React.Key;
     empty?: ReactNode;
     className?: string;
+    mobileLabelWidth?: string;
+    stickyHeader?: boolean;
     // `grid` (default) keeps the single grid on every breakpoint. `stack` drops each row into labelled
     // fields below `md` so tables too wide for a phone reflow instead of scrolling horizontally.
     mobile?: 'grid' | 'stack';
 };
+
+const gridFrame = cva('w-full text-sm text-white', {
+    variants: { stickyHeader: { false: 'overflow-x-auto', true: 'overflow-clip rounded-[inherit]' } },
+});
+
+const gridRow = cva('', {
+    compoundVariants: [
+        {
+            class: 'sticky top-[var(--sticky-header-height,0px)] z-[1] bg-heavy-metal-800 font-medium tracking-wide',
+            header: true,
+            stickyHeader: true,
+        },
+        {
+            class: 'row-stripe focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight [&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]',
+            header: false,
+            stickyHeader: true,
+        },
+    ],
+    defaultVariants: { header: false },
+    variants: {
+        header: { false: '', true: '' },
+        stickyHeader: { false: 'contents', true: 'col-span-full grid grid-cols-subgrid' },
+    },
+});
 
 const cellVariants = cva('flex px-3 py-2.5', {
     defaultVariants: { font: 'sans', justify: 'start', role: 'body', shrink: false, wrap: 'normal' },
@@ -56,17 +82,13 @@ export function GridTable<T>({
     empty = 'No data',
     className,
     mobile = 'grid',
+    mobileLabelWidth = 'w-[clamp(6rem,35%,11rem)]',
+    stickyHeader = false,
 }: GridTableProps<T>) {
     const grid = (
-        <div
-            className={cn(
-                'w-full overflow-x-auto text-sm text-white',
-                mobile === 'stack' && 'hidden md:block',
-                className,
-            )}
-        >
+        <div className={cn(gridFrame({ stickyHeader }), mobile === 'stack' && 'hidden md:block', className)}>
             <div role="table" aria-label={ariaLabel} className={cn('grid min-w-full', gridTemplate)}>
-                <div role="row" className="contents">
+                <div role="row" className={gridRow({ header: true, stickyHeader })}>
                     {columns.map((column, index) => (
                         <div key={index} role="columnheader" className={cellVariants({ role: 'header' })}>
                             {column.header}
@@ -75,7 +97,7 @@ export function GridTable<T>({
                 </div>
                 {rows.length > 0 ? (
                     rows.map((row, rowIndex) => (
-                        <div key={getRowKey(row, rowIndex)} role="row" className="contents">
+                        <div key={getRowKey(row, rowIndex)} role="row" className={gridRow({ stickyHeader })}>
                             {columns.map((column, index) => (
                                 <div
                                     key={index}
@@ -120,7 +142,7 @@ export function GridTable<T>({
                                     <div key={index} className="flex items-start gap-2">
                                         <span
                                             role="rowheader"
-                                            className="w-[clamp(6rem,35%,11rem)] shrink-0 text-outer-space-300"
+                                            className={cn('shrink-0 text-outer-space-300', mobileLabelWidth)}
                                         >
                                             {column.mobileLabel ?? column.header}
                                         </span>
@@ -162,6 +184,7 @@ export function GridTableCard<T>({
     return (
         <CollapsibleSection
             id={id}
+            stickyHeader={grid.stickyHeader ?? false}
             title={title}
             actions={actions}
             collapsible={collapsible}

@@ -662,6 +662,7 @@ function InspectorOverviewCard({
                     {size} / {sizeLimit} bytes
                 </span>
             ),
+            valueClassName: 'font-mono',
         },
         { label: 'Fees', value: <SolBalance lamports={fee} /> },
         {
@@ -674,6 +675,7 @@ function InspectorOverviewCard({
                   {
                       label: 'Compute unit limit',
                       value: v1ResourceLimits.computeUnitLimit.toLocaleString('en-US'),
+                      valueClassName: 'font-mono',
                   },
                   {
                       label: 'Priority fee (total)',
@@ -682,14 +684,17 @@ function InspectorOverviewCard({
                   {
                       label: 'Loaded accounts data size limit',
                       value: v1ResourceLimits.loadedAccountsDataSizeLimitBytes.toLocaleString('en-US'),
+                      valueClassName: 'font-mono',
                   },
                   {
                       label: 'Heap size',
                       value: v1ResourceLimits.heapSizeBytes.toLocaleString('en-US'),
+                      valueClassName: 'font-mono',
                   },
               ]
             : []),
         {
+            className: 'border-t border-t-outer-space-800',
             label: 'Fee payer',
             value:
                 message.staticAccountKeys[0] === undefined ? (

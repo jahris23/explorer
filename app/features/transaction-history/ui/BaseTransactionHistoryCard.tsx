@@ -4,7 +4,7 @@ import { RefreshButton } from '@components/shared/ui/refresh-button';
 import type { RpcMemo } from '@entities/transaction-data';
 import type { ReactNode } from 'react';
 
-import { cn } from '@/app/components/shared/utils';
+import { cn, cnPrefixed } from '@/app/components/shared/utils';
 import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
 
@@ -35,14 +35,11 @@ export type BaseTransactionHistoryCardProps = {
     renderRow: (row: TransactionHistoryRowView, hasTimeColumn: boolean) => ReactNode;
 };
 
-// Desktop (lg+) column track shared by the header and every row so they stay aligned: the signature
-// column takes the slack; Time (only when a row has a timestamp or a memo), Block and Size are fixed-share tracks
-// mirroring the previous table's column widths. Below lg the rows render as stacked cards, so this is
-// scoped to `lg:`.
+// The header and rows must reserve the same space when a memo adds the time column.
 export function historyGridCols(hasTimeColumn: boolean): string {
     return hasTimeColumn
-        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(190px,26%)_minmax(150px,19%)_minmax(120px,16%)]'
-        : 'lg:grid-cols-[minmax(0,1fr)_minmax(150px,19%)_minmax(120px,16%)]';
+        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(14rem,26%)_minmax(9rem,17%)_minmax(7rem,10%)]'
+        : 'lg:grid-cols-[minmax(0,1fr)_minmax(9rem,17%)_minmax(7rem,10%)]';
 }
 
 export function BaseTransactionHistoryCard({
@@ -61,7 +58,13 @@ export function BaseTransactionHistoryCard({
     const isEmpty = rows.length === 0;
 
     const header = !isEmpty ? (
-        <div className={cn('hidden items-baseline gap-4 lg:grid', DATA_LIST_HEADER, historyGridCols(hasTimeColumn))}>
+        <div
+            className={cnPrefixed(
+                DATA_LIST_HEADER,
+                historyGridCols(hasTimeColumn),
+                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 text-outer-space-200 lg:grid',
+            )}
+        >
             <div>Transaction Signature</div>
             {hasTimeColumn && <div>{hasMemos ? 'Time / Memo' : 'Time'}</div>}
             <div>Block</div>
@@ -105,6 +108,7 @@ export function BaseTransactionHistoryCard({
                 </>
             }
             belowTitle={headerSubRow ? <div className="flex flex-wrap gap-2">{headerSubRow}</div> : undefined}
+            stickyHeader
             header={header}
             footer={footer}
         >

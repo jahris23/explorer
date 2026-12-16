@@ -49,10 +49,10 @@ function InstructionListSkeleton() {
 
 function InstructionLine({ instruction, count }: { instruction: InstructionSummary; count: number }) {
     return (
-        <span className="cursor-default text-sm">
-            {count > 1 && <span className="mr-1.5 tabular-nums text-outer-space-300">{count} ×</span>}
+        <span className="cursor-default text-dk-sm leading-5 [overflow-wrap:anywhere]">
+            {count > 1 && <span className="mr-1.5 whitespace-nowrap font-mono text-outer-space-300">{count} ×</span>}
             <span className="text-outer-space-300">{instruction.programName}: </span>
-            <span className="text-white">{instruction.name}</span>
+            <span className="text-outer-space-200">{instruction.name}</span>
         </span>
     );
 }

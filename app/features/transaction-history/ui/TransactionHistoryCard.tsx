@@ -149,9 +149,9 @@ function TransactionRow({
 
     const programsBlock = <ProgramsBlock state={rowTransaction} />;
 
-    const signatureLink = <Signature signature={signature} link />;
+    const signatureLink = <Signature signature={signature} link className="whitespace-nowrap" />;
     const statusBadge = (
-        <Badge ui="dashkit" tone="soft" variant={badge.variant}>
+        <Badge ui="dashkit" tone="soft" variant={badge.variant} className="min-w-[4rem] shrink-0">
             {badge.label}
         </Badge>
     );
@@ -167,7 +167,7 @@ function TransactionRow({
             <DataListRow
                 ref={ref}
                 onClick={!isLg ? handleRowClick : undefined}
-                className="cursor-pointer lg:cursor-auto"
+                className="cursor-pointer lg:cursor-auto lg:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]"
             >
                 <div className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
                     <MobileField label="Signature">
@@ -205,7 +205,7 @@ function TransactionRow({
                             <span className="min-w-0 text-sm">{signatureLink}</span>
                             {statusBadge}
                         </div>
-                        <div className="mt-1">{programsBlock}</div>
+                        <div className="ml-5 mt-1.5">{programsBlock}</div>
                     </div>
 
                     {hasTimeColumn && <TimeWithMemos blockTime={blockTime} memos={memos} />}

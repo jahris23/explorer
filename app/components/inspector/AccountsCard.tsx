@@ -398,6 +398,7 @@ function SimulatedHeaderTag({
     simulatedAt?: Date | undefined;
 }) {
     const [open, setOpen] = React.useState(false);
+    const trigger = React.useRef<HTMLButtonElement>(null);
     const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const openNow = () => {
@@ -413,17 +414,24 @@ function SimulatedHeaderTag({
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <span className="cursor-default" onMouseEnter={openNow} onMouseLeave={closeSoon}>
-                    <SimulatedBadge>S</SimulatedBadge>
-                </span>
+            <PopoverTrigger
+                ref={trigger}
+                aria-label="Simulation controls"
+                className="inline-flex cursor-pointer rounded-sm border-0 bg-transparent p-0 focus-visible:ring-1 focus-visible:ring-accent"
+                onMouseEnter={openNow}
+                onMouseLeave={closeSoon}
+            >
+                <SimulatedBadge>S</SimulatedBadge>
             </PopoverTrigger>
             <PopoverContent
                 side="top"
                 align="end"
                 onMouseEnter={openNow}
                 onMouseLeave={closeSoon}
-                onOpenAutoFocus={e => e.preventDefault()}
+                aria-label="Simulation controls"
+                onOpenAutoFocus={e => {
+                    if (!trigger.current?.matches(':focus-visible')) e.preventDefault();
+                }}
                 className="flex flex-col gap-2 p-3"
             >
                 <ChangeSimulateButton simulation={simulation} />

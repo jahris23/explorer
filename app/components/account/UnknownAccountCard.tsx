@@ -16,7 +16,7 @@ export function UnknownAccountCard({ account }: { account: Account }) {
 
     const label = addressLabel(account.pubkey.toBase58(), cluster);
     const rows: KeyValueRowInput[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
         label && { label: 'Address Label', value: label },
         {
             label: 'Balance (SOL)',
@@ -24,14 +24,21 @@ export function UnknownAccountCard({ account }: { account: Account }) {
                 account.lamports === 0 ? (
                     <AccountNofFound account={account} />
                 ) : (
-                    <SolBalance lamports={account.lamports} />
+                    <span className="text-base font-medium">
+                        <SolBalance lamports={account.lamports} />
+                    </span>
                 ),
         },
         account.space !== undefined && {
+            className: 'border-t border-t-outer-space-800',
             label: 'Allocated Data Size',
-            value: `${account.space} byte(s)`,
+            value: (
+                <span className="font-mono">
+                    {account.space.toLocaleString('en-US')} {account.space === 1 ? 'byte' : 'bytes'}
+                </span>
+            ),
         },
-        { label: 'Assigned Program Id', value: <Address pubkey={account.owner} link /> },
+        { label: 'Assigned Program Id', value: <Address pubkey={account.owner} link wrapLabel /> },
         { label: 'Executable', value: account.executable ? 'Yes' : 'No' },
     ];
 

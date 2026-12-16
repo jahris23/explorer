@@ -111,6 +111,7 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
         })
         .filter((row): row is TokenRowData => row !== null);
 
+    const balanceLabel = isDetail ? 'Total Balance' : 'Balance';
     const columns: GridTableColumn<TokenRowData>[] = [
         {
             cell: { justify: 'center' },
@@ -120,10 +121,11 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             render: row => <TokenLogo row={row} />,
         },
         {
+            cell: { shrink: true },
             header: 'Mint Address',
             mobileLabel: 'Mint',
             mobileRender: row => (
-                <div className="flex min-w-0 items-center gap-2">
+                <div className="flex min-w-0 items-center gap-1.5">
                     <TokenLogo row={row} />
                     <MintAddress row={row} />
                 </div>
@@ -131,23 +133,31 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             render: row => <MintAddress row={row} />,
         },
         {
-            header: isDetail ? 'Total Balance' : 'Balance',
+            cell: { shrink: true },
+            cellClassName: 'justify-end text-right',
+            header: <span className="ml-auto">{balanceLabel}</span>,
+            mobileLabel: balanceLabel,
             render: row => <TokenBalance row={row} />,
         },
     ];
 
     if (isDetail) {
         columns.splice(1, 0, {
+            cell: { shrink: true },
             header: 'Account Address',
+            mobileLabel: 'Account',
             render: ({ token }) => <Address pubkey={new PublicKey(token.pubkey)} link />,
         });
     }
 
-    const gridTemplate = isDetail ? 'grid-cols-[auto_1fr_1fr_1fr]' : 'grid-cols-[auto_1fr_1fr]';
+    const gridTemplate = isDetail
+        ? 'grid-cols-[auto_repeat(2,minmax(0,1fr))_minmax(12rem,23%)]'
+        : 'grid-cols-[auto_minmax(0,1fr)_35%]';
 
     return (
         <GridTableCard
             title="Token Holdings"
+            stickyHeader
             ariaLabel="Token holdings"
             actions={<DisplayDropdown display={display} />}
             gridTemplate={gridTemplate}
@@ -155,6 +165,7 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             rows={rows}
             getRowKey={({ mintAddress }) => mintAddress}
             mobile="stack"
+            mobileLabelWidth="w-[clamp(4.25rem,28%,9rem)]"
             footer={
                 <TokensCardFooter
                     loadMore={() => setVisibleCount(count => count + HOLDINGS_LOAD_MORE_COUNT)}
@@ -184,7 +195,7 @@ function TokenLogo({ row }: { row: TokenRowData }) {
     return (
         <ProxiedImage
             alt="Token icon"
-            className="h-6 w-6 rounded-full border-4 border-solid border-dk-gray-700-dark"
+            className="h-6 w-6 shrink-0 rounded-full border border-solid border-outer-space-800"
             height={16}
             uri={tokenInfo?.logoURI}
             width={16}
@@ -201,13 +212,14 @@ function TokenBalance({ row }: { row: TokenRowData }) {
     const { token } = row;
     const tokenInfo = useRowTokenInfo(row);
     return (
-        <>
-            {formatUiAmount(token.uiAmount)} {tokenInfo?.symbol}
+        <span className="tabular-nums [overflow-wrap:anywhere]">
+            <span className="font-mono">{formatUiAmount(token.uiAmount)}</span>{' '}
+            <span className="text-outer-space-300">{tokenInfo?.symbol}</span>
             <ScaledUiAmountMultiplierTooltip
                 rawAmount={token.rawAmount}
                 scaledUiAmountMultiplier={{ multiplier: token.scaledUiAmountMultiplier, status: 'known' }}
             />
-        </>
+        </span>
     );
 }
 

@@ -42,7 +42,7 @@ export function truncateHexPairs(pairs: string[]): { pairs: string[]; truncated:
 
 // Group pairs into alternating-color spans of SPAN_SIZE.
 // The ellipsis marker (\u2026) gets its own span.
-// When inverted, the first span is secondary-old and the second is primary (greenish first, white second).
+// When inverted, the first span is secondary-old and the second is primary.
 export function formatHexSpans(pairs: string[], options: { inverted?: boolean } = {}, spanSize = SPAN_SIZE): HexSpan[] {
     const first: HexSpan['variant'] = options.inverted ? 'secondary-old' : 'primary';
     const second: HexSpan['variant'] = options.inverted ? 'primary' : 'secondary-old';
@@ -145,10 +145,8 @@ const hexSpanVariants = cva('', {
     variants: {
         tone: {
             primary: 'text-white',
-            secondary: 'text-gray-500',
-            // Dashkit's text-gray-500 is rgb(171,213,198) — a teal-tinted gray.
-            // Keep for backward compat until dashkit is fully removed.
-            'secondary-old': 'text-[rgb(171,213,198)]',
+            secondary: 'text-outer-space-300',
+            'secondary-old': 'text-outer-space-300',
         },
     },
 });
