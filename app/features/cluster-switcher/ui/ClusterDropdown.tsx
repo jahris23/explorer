@@ -20,7 +20,7 @@ const STATUS_STYLE: Record<ClusterStatus, { colour: string; label: string }> = {
     [ClusterStatus.Failure]: { colour: '#e0526e', label: 'Not connected' },
 };
 
-const CONNECTED_GREY = 'oklch(70.297% 0.0218 185.24)';
+const CONNECTED_GREY = '#b4b4b4';
 
 export interface ClusterDropdownProps {
     align?: 'end' | 'start';

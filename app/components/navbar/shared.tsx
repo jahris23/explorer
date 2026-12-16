@@ -31,7 +31,7 @@ export function BrandLockup({ className }: { className?: string }) {
                 src={Logo}
                 width={427}
                 priority
-                className="h-8 w-auto max-w-none"
+                className="h-8 w-auto max-w-none brightness-0 invert"
             />
         </Link>
     );

@@ -24,7 +24,7 @@ function SimulatedTitle({ children }: { children: React.ReactNode }) {
     return (
         <span className="inline-flex items-center gap-1.5">
             {children}
-            <Badge ui="dashkit" className="border-accent/50 border border-solid !text-[10px] text-accent">
+            <Badge ui="dashkit" className="border border-solid border-accent/50 !text-[10px] text-accent">
                 Simulated
             </Badge>
         </span>

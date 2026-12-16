@@ -107,7 +107,7 @@ export function NavMenu({
                         >
                             {route.label}
                             {route.active && (
-                                <span aria-hidden className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1dd79b]" />
+                                <span aria-hidden className="ml-auto h-1.5 w-1.5 rounded-full bg-accent" />
                             )}
                         </Link>
                     </DropdownMenuItem>

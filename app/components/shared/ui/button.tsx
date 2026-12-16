@@ -18,7 +18,7 @@ const buttonVariants = cva([], {
                 'inline-flex items-center justify-center',
                 'whitespace-nowrap text-sm font-medium',
                 'transition-colors',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-neutral-950',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-accent',
                 'disabled:pointer-events-none disabled:opacity-50',
                 '[&_svg]:pointer-events-none [&_svg]:shrink-0',
             ),
@@ -67,7 +67,7 @@ const buttonVariants = cva([], {
         },
         { class: 'border-0 text-neutral-900 underline-offset-4 hover:underline', ui: 'tw', variant: 'link' },
         {
-            class: 'border border-neutral-600 bg-transparent text-white hover:bg-neutral-600/10 hover:text-white focus-visible:ring-1 focus-visible:ring-offset-1 focus-visible:ring-neutral-950',
+            class: 'border border-neutral-600 bg-transparent text-white hover:bg-neutral-600/10 hover:text-white focus-visible:ring-1 focus-visible:ring-offset-1',
             ui: 'tw',
             variant: 'outline',
         },
@@ -94,9 +94,6 @@ const buttonVariants = cva([], {
         // all classes, so source order in the compiled CSS would otherwise
         // let the larger/wider base values beat the size compound.
         {
-            // text-white intentionally omitted — variant compounds own text color and cn (clsx)
-            // keeps all classes, so a base color would beat the variant's arbitrary
-            // value in CSS source order (e.g. .btn-primary needs #1b4e3f per _solana.scss override).
             class: cn(
                 'inline-block text-center align-middle cursor-pointer select-none',
                 'border border-solid',
@@ -115,18 +112,17 @@ const buttonVariants = cva([], {
         { class: 'px-2 py-0.5 text-[0.8125rem] leading-[1.75] rounded-[0.25rem]', size: 'sm', ui: 'dashkit' },
         { class: 'px-5 py-3 text-[0.9375rem] leading-[1.5] rounded-[0.5rem]', size: 'lg', ui: 'dashkit' },
         {
-            // _solana.scss .btn-primary{color:$gray-900} only beats the idle rule — Bootstrap's :hover/:disabled (class+pseudo) kept white.
-            class: 'bg-[#1dd79b] border-[#1dd79b] text-[#1b4e3f] hover:bg-[#19b784] hover:border-[#17ac7c] hover:text-white disabled:text-white',
+            class: 'bg-accent border-accent text-neutral-950 hover:bg-white hover:border-white',
             ui: 'dashkit',
             variant: 'primary',
         },
         {
-            class: 'bg-[#698582] border-[#698582] text-white hover:bg-[#59716f] hover:border-[#546a68]',
+            class: 'bg-neutral-700 border-neutral-600 text-white hover:bg-neutral-600 hover:border-neutral-500',
             ui: 'dashkit',
             variant: 'secondary',
         },
         {
-            class: 'bg-[#1e2423] border-[#343a37] text-white hover:bg-[#1a1f1e] hover:border-[#2a2e2c]',
+            class: 'bg-outer-space-900 border-neutral-700 text-white hover:bg-neutral-800 hover:border-neutral-600',
             ui: 'dashkit',
             variant: 'white',
         },
@@ -136,12 +132,12 @@ const buttonVariants = cva([], {
             variant: 'black',
         },
         {
-            class: 'bg-[#1b4e3f] border-[#1b4e3f] text-white hover:bg-[#174236] hover:border-[#163e32]',
+            class: 'bg-neutral-800 border-neutral-700 text-white hover:bg-neutral-700 hover:border-neutral-600',
             ui: 'dashkit',
             variant: 'dark',
         },
         {
-            class: 'bg-transparent border-[#1dd79b] text-[#1dd79b] hover:bg-[#1dd79b] hover:border-[#1dd79b] hover:text-white disabled:bg-transparent disabled:text-[#1dd79b]',
+            class: 'bg-transparent border-accent text-accent hover:bg-accent hover:text-neutral-950 disabled:bg-transparent disabled:text-accent',
             ui: 'dashkit',
             variant: 'outline-primary',
         },
@@ -166,7 +162,7 @@ const buttonVariants = cva([], {
             variant: 'danger',
         },
         // Toggle-on ring; only meaningful when paired with `variant="black"` in `btn-group-toggle`.
-        { active: true, class: 'shadow-[0_0_0_0.15rem_#33a382]', ui: 'dashkit' },
+        { active: true, class: 'shadow-active', ui: 'dashkit' },
         // `!` because every variant sets its own text colour
         { class: 'border-dashed !text-neutral-400 hover:!text-neutral-200', dashed: true, ui: 'dashkit' },
     ],

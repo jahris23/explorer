@@ -84,7 +84,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                     <div className="min-w-0 flex-1">
                         <div className="min-w-0" onClick={e => isDesktop && e.stopPropagation()}>
                             <Address
-                                className={!isDesktop ? 'text-[#33a382]' : ''}
+                                className={!isDesktop ? 'text-dk-primary-dark' : ''}
                                 pubkey={pubkey}
                                 link={isDesktop}
                                 fetchTokenLabelInfo

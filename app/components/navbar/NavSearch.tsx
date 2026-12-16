@@ -1,6 +1,6 @@
 'use client';
 
-import { CONTROL_GROUND, FOCUS_RULE_GRADIENT } from '@components/shared/focus-rule';
+import { focusRuleStyle } from '@components/shared/focus-rule';
 import { cn } from '@components/shared/utils';
 import { useHotkeys } from '@mantine/hooks';
 import React, { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
@@ -86,15 +86,7 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
     const litRule: React.CSSProperties | undefined =
         open || ringVisible
             ? {
-                  backgroundClip: 'padding-box, border-box',
-                  backgroundImage: [`linear-gradient(${CONTROL_GROUND}, ${CONTROL_GROUND})`, FOCUS_RULE_GRADIENT].join(
-                      ', ',
-                  ),
-                  backgroundOrigin: 'border-box',
-                  backgroundPosition: '0 0, left bottom',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '100% 100%, 100% 100%',
-                  borderColor: focused ? 'transparent' : undefined,
+                  ...focusRuleStyle(focused || open),
                   transitionDuration: sliding ? `${SLIDE_MS}ms, ${SLIDE_MS}ms, ${borderMs}ms` : `${borderMs}ms`,
                   transitionProperty: sliding ? 'left, right, border-color' : 'border-color',
               }

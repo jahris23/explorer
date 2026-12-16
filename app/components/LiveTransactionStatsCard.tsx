@@ -45,8 +45,8 @@ const SERIES_INFO = {
 // A time tick under every fifth bar: six per series, an hour apart on 6h and five minutes apart on 30m. The latest
 // bar reads "now", by the TPS scale on the right.
 const BARS_PER_TICK = 5;
-// The `outer-space-300` token the texts around the chart use; the canvas takes a colour value, not a class.
-const TICK_COLOR = '#91a4a1';
+// The canvas needs the colour value of the surrounding `outer-space-300` labels.
+const TICK_COLOR = '#b4b4b4';
 // The hovered bar's time takes the primary text colour, white, as the values in the card do.
 const HOVERED_TICK_COLOR = '#ffffff';
 // The space between bars, drawn as a transparent right border: each bar fills its whole slot, so the first one starts
@@ -167,7 +167,8 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartO
             },
             y: {
                 grid: {
-                    display: false,
+                    color: '#2b2b2b',
+                    tickColor: 'transparent',
                 },
                 min: 0,
                 position: 'right',
@@ -213,14 +214,14 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
     const chartData: ChartData<'bar'> = {
         datasets: [
             {
-                backgroundColor: '#00D192',
+                backgroundColor: '#bdbdbd',
                 barPercentage: 1,
                 borderColor: 'transparent',
                 borderSkipped: false,
                 borderWidth: { bottom: 0, left: 0, right: BAR_GAP, top: 0 },
                 categoryPercentage: 1,
                 data: seriesData.map(val => (val === undefined ? null : val || 0)),
-                hoverBackgroundColor: '#00D192',
+                hoverBackgroundColor: '#ffffff',
                 hoverBorderColor: 'transparent',
             },
         ],
@@ -245,7 +246,8 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                         {SERIES.map(key => (
                             <Button
                                 key={key}
-                                variant={series === key ? 'default' : 'outline'}
+                                variant="outline"
+                                className="aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black aria-pressed:hover:bg-white aria-pressed:hover:text-black"
                                 size="sm"
                                 aria-pressed={series === key}
                                 onClick={() => setSeries(key)}

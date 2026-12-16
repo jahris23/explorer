@@ -1,4 +1,5 @@
 import type { Config } from 'tailwindcss';
+import colors from 'tailwindcss/colors';
 import plugin from 'tailwindcss/plugin';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
@@ -23,23 +24,23 @@ const dkSpacer = '1.5rem';
 export const dkColors = {
     white: '#ffffff',
     black: '#232323',
-    'black-dark': '#141816',
+    'black-dark': '#0c0c0c',
     'gray-100': '#f9fdfc', // light — unused at runtime; rename when light theme lands
     'gray-200': '#f1f8f6', // light — unused at runtime
     'gray-300': '#e5ebe9', // light — unused at runtime
     'gray-400': '#c6e6de', // light — unused at runtime
     'gray-500': '#abd5c6', // light — unused at runtime
-    'gray-600': '#86b8b6', // shared light+dark (solana keeps this value in dark)
+    'gray-600': '#b4b4b4', // shared light+dark (solana keeps this value in dark)
     'gray-700': '#698582', // light — unused at runtime
     'gray-800': '#387462', // light — unused at runtime
     'gray-900': '#1b4e3f', // light — unused at runtime
-    'gray-600-dark': '#343a37',
-    'gray-700-dark': '#282d2b',
-    'gray-800-dark': '#1e2423',
-    'gray-900-dark': '#132a46', // used for $table-striped-bg, $pagination-hover-bg, $list-group-hover-bg, $lighter
+    'gray-600-dark': '#3a3a3a',
+    'gray-700-dark': '#292929',
+    'gray-800-dark': '#151515',
+    'gray-900-dark': '#262626', // used for $table-striped-bg, $pagination-hover-bg, $list-group-hover-bg, $lighter
     primary: '#42ba96', // light — unused at runtime; dark uses `primary-on-dark`
-    'primary-dark': '#33a382', // active/link color (both themes)
-    'primary-on-dark': '#1dd79b',
+    'primary-dark': '#eeeeee', // active/link color (both themes)
+    'primary-on-dark': '#f5f5f5',
     success: '#19be56', // light — unused at runtime; dark uses `success-on-dark`
     'success-on-dark': '#26e97e',
     info: '#43b5c5', // shared light+dark
@@ -74,12 +75,14 @@ const config: Config = {
         extend: {
             boxShadow: {
                 // border for active states from Dashkit
-                active: '0 0 0 0.15rem #33a382',
-                'active-sm': '0 0 0 1px #33a382',
-                'dk-card': '0 0.75rem 1.5rem rgba(20, 24, 22, 0.5)',
+                active: '0 0 0 0.15rem #e5e5e5',
+                'active-sm': '0 0 0 1px #e5e5e5',
+                'dk-card': 'none',
                 'dk-lift': '0 1rem 2.5rem rgba(35, 35, 35, 0.1), 0 0.5rem 1rem -0.75rem rgba(35, 35, 35, 0.1)',
             },
             borderRadius: {
+                lg: '0.25rem',
+                md: '0.25rem',
                 'dk-xs': '0.1875rem',
                 'dk-sm': '0.25rem',
                 dk: '0.375rem',
@@ -110,47 +113,35 @@ const config: Config = {
             },
             colors: {
                 dk: dkColors,
-                // TODO: replace hex with OKLCH.
                 dark: {
-                    accent: '#1dd79b',
-                    // Hover shade for accent-colored interactive text, matching the global `a:hover` (styles.css).
-                    'accent-hover': '#2b8a6e',
-                    background: '#141816',
-                    border: '#282d2b',
-                    foreground: '#e5ebe9',
-                    'muted-foreground': '#698582',
+                    accent: colors.neutral[100],
+                    'accent-hover': colors.white,
+                    background: dkColors['black-dark'],
+                    border: dkColors['gray-700-dark'],
+                    foreground: colors.neutral[100],
+                    'muted-foreground': colors.neutral[400],
                 },
-                // TODO: replace with text-neutral-400
-                muted: 'oklch(0.6406 0.0038 174.41)', // #8a8d8c
+                muted: colors.neutral[400],
                 'heavy-metal': {
-                    DEFAULT: 'oklch(21.275% 0.00721 164.22)',
-                    50: 'oklch(83.058% 0.01201 161.99)',
-                    100: 'oklch(80.062% 0.01471 162.38)',
-                    200: 'oklch(73.7% 0.0195 166.17)',
-                    300: 'oklch(67.255% 0.0243 164.16)',
-                    400: 'oklch(61.003% 0.02932 162.63)',
-                    500: 'oklch(53.552% 0.02379 165.43)',
-                    600: 'oklch(46.048% 0.0207 163.91)',
-                    700: 'oklch(38.258% 0.0166 166.31)',
-                    800: 'oklch(30.098% 0.01205 160.58)',
-                    850: 'oklch(25.7% 0.0096 162)', // navbar background — midpoint between 800 and 900
-                    900: 'oklch(21.275% 0.00721 164.22)',
-                    950: 'oklch(14.676% 0.004 164.84)',
+                    ...colors.neutral,
+                    DEFAULT: dkColors['gray-800-dark'],
+                    100: '#cccccc',
+                    200: '#bfbfbf',
+                    300: '#b0b0b0',
+                    400: colors.neutral[400],
+                    800: '#1c1c1c',
+                    850: '#111111',
                 },
                 'outer-space': {
-                    DEFAULT: 'oklch(24.975% 0.0089 184.49)',
-                    50: 'oklch(85.627% 0.01017 181.36)',
-                    100: 'oklch(82.682% 0.01236 184.01)',
-                    200: 'oklch(76.402% 0.01689 187.2)',
-                    300: 'oklch(70.297% 0.0218 185.24)',
-                    400: 'oklch(63.845% 0.02549 186.53)',
-                    500: 'oklch(56.852% 0.02498 185.95)',
-                    600: 'oklch(49.437% 0.02229 184.23)',
-                    700: 'oklch(41.81% 0.01838 180.95)',
-                    800: 'oklch(33.501% 0.01351 189.14)',
-                    850: 'oklch(29.238% 0.01121 186.82)',
-                    900: 'oklch(24.975% 0.0089 184.49)',
-                    950: 'oklch(18.651% 0.00656 178.83)',
+                    ...colors.neutral,
+                    DEFAULT: dkColors['gray-800-dark'],
+                    100: '#d8d8d8',
+                    200: '#c4c4c4',
+                    300: '#b4b4b4',
+                    700: '#464646',
+                    800: '#303030',
+                    850: dkColors['gray-700-dark'],
+                    900: dkColors['gray-800-dark'],
                 },
                 success: {
                     DEFAULT: 'oklch(81.199% 0.21286 150.43)',
@@ -167,18 +158,12 @@ const config: Config = {
                     950: 'oklch(14.75% 0.02671 160.13)',
                 },
                 accent: {
-                    DEFAULT: 'oklch(78.205% 0.16457 163.86)',
-                    50: 'oklch(95.434% 0.04741 174.98)',
-                    100: 'oklch(93.711% 0.06435 174.15)',
-                    200: 'oklch(90.641% 0.09895 172.33)',
-                    300: 'oklch(88.039% 0.12838 170.21)',
-                    400: 'oklch(85.607% 0.1515 168.18)',
-                    500: 'oklch(83.887% 0.16905 165.28)',
-                    600: 'oklch(78.205% 0.16457 163.86)',
-                    700: 'oklch(63.757% 0.13274 164.38)',
-                    800: 'oklch(48.731% 0.09993 164.76)',
-                    900: 'oklch(32.092% 0.06281 166.71)',
-                    950: 'oklch(23.271% 0.04416 166.83)',
+                    ...colors.neutral,
+                    DEFAULT: colors.neutral[100],
+                    500: colors.white,
+                    600: colors.neutral[200],
+                    700: colors.neutral[300],
+                    900: colors.neutral[800],
                 },
                 destructive: {
                     DEFAULT: 'oklch(73.321% 0.26321 327.1)',

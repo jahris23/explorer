@@ -148,11 +148,11 @@ sup {
     top: -0.5em;
 }
 
-/* Dashkit hr — solid #282d2b 1px line; Preflight/Reboot render border-top currentColor at .25 opacity. */
+/* Dashkit hr — solid 1px line; Preflight/Reboot render border-top currentColor at .25 opacity. */
 hr {
     height: 1px;
     margin: 1rem 0;
-    color: #282d2b;
+    color: theme('colors.dark.border');
     background-color: currentColor;
     border: 0;
     opacity: 1;
@@ -165,7 +165,7 @@ pre {
     border-radius: 0.375rem;
     font-size: 87.5%;
     color: #fff;
-    background-color: #141816;
+    background-color: theme('colors.dark.background');
 }
 code {
     word-wrap: break-word;
@@ -194,15 +194,20 @@ kbd kbd {
     font-weight: 700;
 }
 
-/* Dashkit link overrides — $link-color $primary-dark (#33a382), text-decoration none. Preflight/Reboot
-   default link color is #0d6efd (blue) with underline. The a:not([href]):not([class]) rule is a Bootstrap
-   Reboot delta: keep href-less, class-less anchors at inherit (styles.css colors every other <a>). */
+/* Use the same colours for plain links and address links. */
 a {
-    color: #33a382;
-    text-decoration: none;
+    color: theme('colors.dk.primary-dark');
+    text-decoration: underline;
+    text-decoration-color: #707070;
+    text-underline-offset: 3px;
 }
 a:hover {
-    color: #2b8a6e;
+    color: theme('colors.dark.accent-hover');
+    text-decoration-color: currentColor;
+}
+nav a,
+a[data-slot="badge"],
+a:not([href]) {
     text-decoration: none;
 }
 a:not([href]):not([class]),
@@ -210,10 +215,10 @@ a:not([href]):not([class]):hover {
     color: inherit;
     text-decoration: none;
 }
-/* Dashkit `_type.scss` focus-outline removal on links/buttons; without it the UA blue ring leaks. */
-a:focus,
-button:focus {
-    outline: none !important;
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* Preflight strips the UA button box model (transparent bg, color:inherit, padding:0, border-width:0);
@@ -281,16 +286,16 @@ tr {
 }
 
 :root {
-    --background: oklch(21.6% 0.0081 169.6);
+    --background: theme('colors.dark.background');
     --foreground: oklch(1 0 0);
-    --accent: #13d89b;
+    --accent: theme('colors.accent.DEFAULT');
     --card-border: #111;
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
     --border: oklch(0.922 0 0);
 
     /* Storybook canvas swatches; --background doubles as the dark swatch. */
-    --sb-bg-card: #1e2423;
+    --sb-bg-card: theme('colors.dk.gray-800-dark');
     --sb-bg-light: oklch(96.5% 0.005 86);
 }
 

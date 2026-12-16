@@ -537,9 +537,8 @@ function AccountRowLayout({
                 onClick={() => pubkey && setDrawerOpen(true)}
             >
                 <div className="flex items-start justify-between gap-2">
-                    {/* `pointer-events-none` so a tap opens the drawer instead of following the address
-                        link; the link is recoloured green to read as a plain value (matches the TX page). */}
-                    <div className="pointer-events-none min-w-0 [&_a]:!text-[#33a382] [&_a]:!no-underline">
+                    {/* Tapping a mobile address opens the account drawer. */}
+                    <div className="pointer-events-none min-w-0 [&_a]:!text-dk-primary-dark [&_a]:!no-underline">
                         {addressSlot}
                         <span className="mt-1 flex flex-wrap items-center gap-1 empty:hidden">{badges}</span>
                     </div>
