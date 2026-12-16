@@ -14,12 +14,21 @@ export type HistoryCardFooterProps = {
 // responsive frameless-on-mobile footer) can reuse the exact same control.
 export function HistoryCardFooterContent({ fetching, foundOldest, loadMore }: HistoryCardFooterProps) {
     return foundOldest ? (
-        <div className="text-center text-dk-gray-700">Fetched full history</div>
+        <div role="status" className="text-center text-sm text-muted">
+            Fetched full history
+        </div>
     ) : (
-        <Button ui="dashkit" variant="primary" className="w-full" onClick={() => loadMore()} disabled={fetching}>
+        <Button
+            ui="dashkit"
+            variant="white"
+            className="w-full"
+            onClick={() => loadMore()}
+            aria-busy={fetching}
+            disabled={fetching}
+        >
             {fetching ? (
                 <>
-                    <span className="spinner-grow spinner-grow-sm mr-1.5 align-text-top"></span>
+                    <span aria-hidden className="spinner-grow spinner-grow-sm mr-1.5 align-text-top"></span>
                     Loading
                 </>
             ) : (

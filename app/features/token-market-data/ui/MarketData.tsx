@@ -10,9 +10,9 @@ const dynamicVariant = cva('text-[10px] ml-[3px] flex items-center gap-[0.1rem] 
     },
     variants: {
         trend: {
-            down: 'text-[#F958FC]',
+            down: 'text-dk-danger',
             neutral: 'text-gray-400',
-            up: 'text-green-500',
+            up: 'text-dk-success-on-dark',
         },
     },
 });

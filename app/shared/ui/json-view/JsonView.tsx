@@ -36,7 +36,7 @@ const textVariants = cva('', {
         tone: {
             key: 'text-outer-space-300',
             // Not accent green: green marks what a copy button copies.
-            literal: 'text-blue-300',
+            literal: 'text-dark-accent',
             muted: 'text-outer-space-500',
             string: 'text-dark-foreground',
         },

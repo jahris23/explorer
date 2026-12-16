@@ -69,7 +69,7 @@ function RateLimitedBadge({ source }: { source: VerificationSource }) {
     return (
         <ExternalLink
             href={source.url}
-            className="flex items-center gap-1 rounded-md border border-solid border-orange-600/50 bg-orange-900/20 p-1 hover:border-orange-500 hover:bg-orange-800/50"
+            className="flex items-center gap-1 rounded-md border border-solid border-dk-warning-on-dark/25 bg-dk-warning-on-dark/5 p-1 hover:border-dk-warning-on-dark hover:bg-dk-warning-on-dark/10"
         >
             <SourceIcon source={source.name} />
             <span className="text-xs text-orange-400">{source.name}</span>

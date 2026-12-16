@@ -24,6 +24,7 @@ describe('inspector::AccountsCard', () => {
             // independent of on-chain account loading. Both the mobile card and desktop row emit it.
             expect(screen.getAllByText('Signer').length).toBeGreaterThan(0);
         });
+        expect(screen.getByRole('button', { name: 'Simulation controls' })).toHaveAttribute('aria-expanded', 'false');
         // No simulation is wired up here, so the hint under the heading says why the Change column is empty.
         expect(screen.getByText(/Simulate to see balance changes/, { selector: 'p' })).toBeInTheDocument();
     });

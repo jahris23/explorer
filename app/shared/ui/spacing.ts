@@ -1,5 +1,6 @@
-// Canonical padding for a single data row / table header / table footer across the redesigned
-// address, block, transaction and inspector pages: 12px horizontal x 10px vertical.
-// Retune spacing for every card row and data-table cell in one place by editing this constant.
-// (KeyValue's `comfortable` density is built from it — see app/shared/ui/key-value/KeyValue.tsx.)
-export const ROW_PADDING = 'px-3 py-2.5';
+// Keep card contents, table headings and rows on the same inset.
+export const ROW_INSET = 'px-2 xs:px-3 xl:px-4';
+export const ROW_PADDING = `${ROW_INSET} py-2.5`;
+
+// Compact rows have an 8px gap. Give the other 24px of the overview gutter to their labels.
+export const STACKED_LABEL_WIDTH = 'w-[calc(var(--label-width)+1.5rem)]';

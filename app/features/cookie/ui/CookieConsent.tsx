@@ -135,7 +135,7 @@ export function CookieCard({ children, className }: { children: React.ReactNode;
                 // Below the shared dialog's `z-50`, so a modal dims the banner rather than leaving it lit.
                 // Radix disables pointer events outside an open modal, and that kills these buttons too:
                 // over the overlay the banner kept full contrast while answering nothing.
-                'fixed bottom-2.5 left-2.5 right-2.5 z-40 rounded-lg border border-slate-100 bg-black p-4 [border-style:solid] md:right-auto md:max-w-[400px]',
+                'fixed bottom-2.5 left-2.5 right-2.5 z-40 rounded-lg border border-outer-space-800 bg-outer-space-900 p-4 [border-style:solid] md:right-auto md:max-w-[400px]',
                 className,
             )}
         >

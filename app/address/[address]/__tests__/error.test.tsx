@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Component, type ReactNode, Suspense } from 'react';
 import useSWR, { SWRConfig } from 'swr';
-import { assert, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { createRootWithoutAct } from '@/app/__tests__/root-without-act';
 
@@ -34,8 +34,7 @@ describe('AddressTabError', () => {
                 </TabBoundary>
             </Providers>,
         );
-        const [tryAgain] = await screen.findAllByText('Try Again');
-        assert.isDefined(tryAgain);
+        const tryAgain = await screen.findByRole('button', { name: 'Try Again' });
 
         tryAgain.click();
 
@@ -53,8 +52,7 @@ describe('AddressTabError', () => {
         );
         await screen.findByText('header failed');
 
-        const [tryAgain] = screen.getAllByText('Try Again');
-        assert.isDefined(tryAgain);
+        const tryAgain = screen.getByRole('button', { name: 'Try Again' });
         fireEvent.click(tryAgain);
 
         expect(await screen.findByText('header data')).toBeInTheDocument();
@@ -70,8 +68,7 @@ describe('AddressTabError', () => {
             </SWRConfig>,
         );
 
-        const [tryAgain] = screen.getAllByText('Try Again');
-        assert.isDefined(tryAgain);
+        const tryAgain = screen.getByRole('button', { name: 'Try Again' });
         fireEvent.click(tryAgain);
 
         expect(cache.get('stale')).toBe(stale);
@@ -86,8 +83,7 @@ describe('AddressTabError', () => {
             </SWRConfig>,
         );
 
-        const [tryAgain] = screen.getAllByText('Try Again');
-        assert.isDefined(tryAgain);
+        const tryAgain = screen.getByRole('button', { name: 'Try Again' });
         fireEvent.click(tryAgain);
 
         expect(cache.get('pending')).toBe(pending);

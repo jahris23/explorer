@@ -3,6 +3,7 @@ import './styles/styles.css';
 import { Footer } from '@components/Footer';
 import { MessageBanner } from '@components/MessageBanner';
 import { Navbar } from '@components/Navbar';
+import { themeScript } from '@components/navbar/theme';
 import { Toaster } from '@components/shared/ui/sonner/toaster';
 import { ClusterModal, PendingCustomUrlConsent } from '@features/cluster-switcher';
 import { ClusterProvider } from '@providers/cluster';
@@ -28,14 +29,20 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
     initialScale: 1,
-    maximumScale: 1,
     width: 'device-width',
 };
 
 export default function RootLayout({ analytics, children }: { analytics: React.ReactNode; children: React.ReactNode }) {
     return (
-        <html lang="en" className={`${rubikFont.variable}`}>
+        <html
+            lang="en"
+            data-theme="light"
+            suppressHydrationWarning
+            data-scroll-behavior="smooth"
+            className={`${rubikFont.variable}`}
+        >
             <head>
+                <script>{themeScript}</script>
                 <link rel="icon" href="/favicon.ico" sizes="any" />
                 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
                 <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />

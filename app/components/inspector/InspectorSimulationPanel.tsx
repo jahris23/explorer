@@ -24,7 +24,7 @@ function SimulatedTitle({ children }: { children: React.ReactNode }) {
     return (
         <span className="inline-flex items-center gap-1.5">
             {children}
-            <Badge ui="dashkit" className="border-accent/50 border border-solid !text-[10px] text-accent">
+            <Badge ui="dashkit" className="border border-solid border-accent/50 !text-[10px] text-accent">
                 Simulated
             </Badge>
         </span>
@@ -58,13 +58,13 @@ export function InspectorSimulationPanel({ simulation }: { simulation: Simulatio
     const logRows = useSimulationLogRows(result, namedInstructions);
 
     return (
-        <div className="flex flex-col space-y-9 lg:space-y-12">
+        <div className="flex flex-col space-y-section">
             {/* Simulation — the heading sits OUTSIDE the card; the guidance + Simulate button live INSIDE a
                 card carrying the green noise backing (SIM_ZONE_STYLE) and outer-space border.
                 `overflow-hidden` keeps the tiled noise and the full-bleed failure band within the rounded
                 corners. */}
             <section id="simulation" aria-label="Simulation" className="flex flex-col gap-3">
-                <h2 className="m-0 text-lg font-normal text-white">Simulation</h2>
+                <h2 className="section-title">Simulation</h2>
                 <div
                     style={SIM_ZONE_STYLE}
                     className="flex flex-col gap-3 overflow-hidden rounded-lg border border-solid border-outer-space-800 p-4 lg:p-6"

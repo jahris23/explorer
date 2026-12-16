@@ -5,6 +5,7 @@ import { Bar } from 'react-chartjs-2';
 
 import { Logger } from '@/app/shared/lib/logger';
 import { baseCardVariants, CardBody } from '@/app/shared/ui/Card';
+import { usePalette } from '@/app/styles/use-palette';
 
 import { formatTooltipTitle, toInstructionCUDisplay } from '../lib/instruction-display';
 import type { InstructionCUData } from '../lib/types';
@@ -27,13 +28,6 @@ type ExtendedBarDataset = ChartData<'bar'>['datasets'][number] & {
     displayValue: string;
     programName?: string | undefined;
 };
-
-function getInstructionColor(index: number): string | undefined {
-    const colors = ['#20D79B', '#19A97A', '#137C5A', '#0C503A', '#093A2A'];
-
-    // Use % to cycle through colors if there are more instructions than colors
-    return colors[index % colors.length];
-}
 
 function useCUTooltipCleanup() {
     useEffect(() => {
@@ -140,7 +134,7 @@ function useCUProfileChartOptions(totalCU: number): ChartOptions<'bar'> {
                             // title wraps it, and `max-width` on the outer div is what keeps the wrapped
                             // tooltip from stretching off-screen — neither works without the other.
                             const titleEl = createDiv(
-                                'color: white; font-size: 14px; font-weight: 600; overflow-wrap: anywhere;',
+                                'color: var(--foreground); font-size: 14px; font-weight: 600; overflow-wrap: anywhere;',
                                 'cu-tooltip-title',
                             );
                             titleEl.textContent = title;
@@ -149,12 +143,12 @@ function useCUProfileChartOptions(totalCU: number): ChartOptions<'bar'> {
                             );
                             headerEl.append(swatchEl, titleEl);
                             const cuEl = createDiv(
-                                'color: rgba(255, 255, 255, 0.9); font-size: 13px; padding-left: 20px;',
+                                'color: var(--foreground); font-size: 13px; padding-left: 20px;',
                                 'cu-tooltip-cu',
                             );
                             cuEl.textContent = `${dataset.displayValue} CU consumed`;
                             const cardEl = createDiv(
-                                'background: rgba(30, 30, 30, 0.95); backdrop-filter: blur(10px); border-radius: 8px; padding: 12px 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); min-width: 180px; max-width: min(320px, calc(100vw - 32px));',
+                                'background: var(--background); border: 1px solid var(--border); border-radius: 4px; padding: 12px 16px; min-width: 180px; max-width: min(320px, calc(100vw - 32px));',
                             );
                             cardEl.append(headerEl, cuEl);
                             tooltipContent.replaceChildren(cardEl);
@@ -164,12 +158,14 @@ function useCUProfileChartOptions(totalCU: number): ChartOptions<'bar'> {
                         tooltipEl.style.opacity = '1';
                         tooltipEl.style.position = 'fixed';
                         tooltipEl.style.pointerEvents = 'none';
-                        tooltipEl.style.transition = 'all 0.1s ease';
                         tooltipEl.style.zIndex = '9999';
 
                         const { width: tw = 180, height: th = 70 } = tooltipEl.getBoundingClientRect();
                         const gap = 10;
-                        const left = Math.max(0, Math.min(window.innerWidth - tw, posRef.current.x - tw / 2));
+                        const left = Math.max(
+                            0,
+                            Math.min(document.documentElement.clientWidth - tw, posRef.current.x - tw / 2),
+                        );
                         const top =
                             posRef.current.y - th - gap < 0 ? posRef.current.y + gap : posRef.current.y - th - gap;
 
@@ -182,25 +178,12 @@ function useCUProfileChartOptions(totalCU: number): ChartOptions<'bar'> {
             resizeDelay: 0,
             scales: {
                 x: {
-                    grid: {
-                        display: false,
-                    },
-                    // totalCU is 0 when no row has a figure and no consumed total is known, and max: 0 collapses the scale.
+                    display: false,
+                    // A zero maximum collapses the scale when the consumed total is unknown.
                     ...(totalCU > 0 ? { max: totalCU } : {}),
                     stacked: true,
-                    ticks: {
-                        display: false,
-                    },
                 },
-                y: {
-                    grid: {
-                        display: false,
-                    },
-                    stacked: true,
-                    ticks: {
-                        display: false,
-                    },
-                },
+                y: { display: false, stacked: true },
             },
         }),
         [totalCU],
@@ -223,6 +206,8 @@ type BaseCUProfilingCardProps = {
 };
 
 export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = false }: BaseCUProfilingCardProps) {
+    const palette = usePalette();
+    const colors = useMemo(() => [palette.series, palette.text, palette.accent, palette.muted], [palette]);
     const instructionsWithDisplay = useMemo(() => toInstructionCUDisplay(instructions), [instructions]);
 
     const totalDisplayCU = useMemo(
@@ -239,7 +224,7 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
             // Annotated so the extra fields the tooltip reads are checked here, at the one place that
             // writes them — a plain object literal would pass them through untyped.
             datasets: instructionsWithDisplay.map<ExtendedBarDataset>((item, i) => ({
-                backgroundColor: getInstructionColor(i),
+                backgroundColor: colors[i % colors.length],
                 barThickness: 24,
                 // Apply border radius only to the outer edges of the stacked bar
                 // round left corners, round right corners
@@ -253,47 +238,39 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
                 borderWidth: 0,
                 data: [item.displayCU],
                 displayValue: item.displayValue,
-                hoverBackgroundColor: getInstructionColor(i),
+                hoverBackgroundColor: colors[i % colors.length],
                 label: item.label,
                 programName: item.programName,
             })),
             labels: [''],
         }),
-        [instructionsWithDisplay],
+        [colors, instructionsWithDisplay],
     );
 
     if (instructions.length === 0) return undefined;
 
     const body = (
         <CardBody ui="dashkit" className={headerless ? 'px-3 py-3' : undefined}>
-            {Boolean(unitsConsumed) && <div className="mb-3">Total: {unitsConsumed?.toLocaleString()} CU</div>}
+            {Boolean(unitsConsumed) && (
+                <div className="mb-3 tabular-nums">Total: {unitsConsumed?.toLocaleString()} CU</div>
+            )}
 
-            <div style={{ height: '32px', marginLeft: '-8px' }}>
-                <Bar data={chartData} options={chartOptions} />
+            <div className="h-8">
+                <Bar aria-hidden="true" data={chartData} options={chartOptions} />
             </div>
 
-            {/* Legend */}
-            <div className="mt-3 flex flex-wrap gap-3 text-xs">
-                {instructionsWithDisplay.map((item, i) => {
-                    return (
-                        // min-w-0 lets a long resolved name truncate instead of overflowing the card.
-                        <div key={i} className="align-items-center flex min-w-0">
-                            <div
-                                style={{
-                                    backgroundColor: getInstructionColor(i),
-                                    borderRadius: '4px',
-                                    flexShrink: 0,
-                                    height: '16px',
-                                    marginRight: '8px',
-                                    width: '16px',
-                                }}
-                            />
-                            <span className="truncate" title={`${item.legendLabel}: ${item.displayValue}`}>
-                                {item.legendLabel}: {item.displayValue}
-                            </span>
-                        </div>
-                    );
-                })}
+            <div className="mt-3 flex flex-wrap gap-3 text-xs tabular-nums">
+                {instructionsWithDisplay.map((item, i) => (
+                    <div key={i} className="flex min-w-0 items-baseline gap-2">
+                        <span
+                            className="mt-0.5 size-3 shrink-0 self-start rounded-sm"
+                            style={{ backgroundColor: colors[i % colors.length] }}
+                        />
+                        <span className="[overflow-wrap:anywhere]" title={`${item.legendLabel}: ${item.displayValue}`}>
+                            {item.legendLabel}: {item.displayValue}
+                        </span>
+                    </div>
+                ))}
             </div>
         </CardBody>
     );

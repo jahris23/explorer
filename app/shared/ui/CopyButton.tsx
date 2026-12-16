@@ -44,7 +44,7 @@ export function CopyButton({
                 // Icon-only outline buttons use the darker outer-space border; a labeled tile keeps the
                 // plain outline border so it matches sibling action tiles (Nickname / Open / Close).
                 variant === 'outline' && !children && 'border-outer-space-800',
-                flash && copied && 'animate-copy-flash',
+                flash && copied && 'motion-safe:animate-copy-flash',
                 className,
             )}
             // With a visible label the text is the accessible name; only icon-only buttons need aria-label.
@@ -52,7 +52,7 @@ export function CopyButton({
             disabled={disabled}
             onClick={() => copy(value)}
         >
-            {copied ? <CheckCircle size={12} className="text-dk-info" /> : <Copy size={12} />}
+            {copied ? <CheckCircle size={12} className="text-accent" /> : <Copy size={12} />}
             {children}
         </Button>
     );

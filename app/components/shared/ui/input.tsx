@@ -6,16 +6,9 @@ import { cn } from '../utils';
 
 const inputVariants = cva(
     cn(
-        'border-solid',
-        'font-normal font-mono',
-        'flex h-9 w-full rounded border',
-        'px-4 py-2.5 text-xs',
-        // Native date/time pickers render a dark calendar glyph that's invisible on
-        // our dark input backgrounds; invert it so it matches the light input text.
-        '[&::-webkit-calendar-picker-indicator]:invert',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-900',
-        'disabled:cursor-not-allowed disabled:opacity-50',
-        'aria-[invalid="true"]:!border-destructive aria-[invalid="true"]:focus-visible:ring-destructive',
+        'flex h-9 w-full rounded border border-solid border-neutral-700 px-3 py-2 font-mono text-sm font-normal text-white placeholder:text-muted',
+        'hover:enabled:border-neutral-500 disabled:cursor-not-allowed disabled:opacity-50',
+        'aria-[invalid=true]:!border-destructive aria-[invalid=true]:focus-visible:outline-destructive',
     ),
     {
         defaultVariants: {
@@ -23,9 +16,8 @@ const inputVariants = cva(
         },
         variants: {
             variant: {
-                dark: '[color-scheme:dark] border-outer-space-950 bg-heavy-metal-900 text-neutral-200 placeholder:text-neutral-400 focus-visible:ring-accent focus-visible:ring-offset-neutral-900',
-                default:
-                    'border-neutral-200 bg-transparent text-neutral-200 placeholder:text-neutral-300 focus-visible:ring-neutral-300 focus-visible:ring-offset-neutral-900',
+                dark: 'bg-heavy-metal-900',
+                default: 'bg-transparent',
             },
         },
     },

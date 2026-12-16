@@ -6,8 +6,8 @@ export function VerifiedBadge() {
         <div
             className={cn(
                 'flex shrink-0 items-center',
-                'rounded border border-solid border-success-500',
-                'p-1 text-success-500',
+                'rounded border border-solid border-success',
+                'p-1 text-success',
             )}
         >
             <Check size={9} strokeWidth={3} />

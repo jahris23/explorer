@@ -1,0 +1,6 @@
+[build]
+  command = "NEXT_PUBLIC_MAINNET_RPC_URL=/api/mainnet pnpm build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

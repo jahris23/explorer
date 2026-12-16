@@ -103,12 +103,14 @@ function FungibleTokenMintAccountCard({
     const supply = { amount: mintInfo.supply, decimals: mintInfo.decimals };
 
     const rows: KeyValueRowInput[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
         {
             label: mintInfo.mintAuthority === null ? 'Fixed Supply' : 'Current Supply',
             value: (
                 <>
-                    <span>{formatTokenAmount({ ...supply, multiplier: scaledUiAmountMultiplier })}</span>
+                    <span className="font-medium sm:font-mono sm:text-base">
+                        {formatTokenAmount({ ...supply, multiplier: scaledUiAmountMultiplier })}
+                    </span>
                     <ScaledUiAmountMultiplierTooltip
                         rawAmount={supply}
                         scaledUiAmountMultiplier={{ multiplier: scaledUiAmountMultiplier, status: 'known' }}
@@ -126,14 +128,15 @@ function FungibleTokenMintAccountCard({
             ),
         },
         mintInfo.mintAuthority && {
+            className: 'border-t border-t-outer-space-800',
             label: 'Mint Authority',
-            value: <Address pubkey={mintInfo.mintAuthority} link />,
+            value: <Address pubkey={mintInfo.mintAuthority} link wrapLabel />,
         },
         mintInfo.freezeAuthority && {
             label: 'Freeze Authority',
-            value: <Address pubkey={mintInfo.freezeAuthority} link />,
+            value: <Address pubkey={mintInfo.freezeAuthority} link wrapLabel />,
         },
-        { label: 'Decimals', value: mintInfo.decimals },
+        { label: 'Decimals', value: <span className="font-mono">{mintInfo.decimals}</span> },
         !mintInfo.isInitialized && { label: 'Status', value: 'Uninitialized' },
     ];
 
@@ -174,23 +177,23 @@ function NonFungibleTokenMintAccountCard({
     const headerModel = metaplexNftHeaderModel(nftData);
 
     const rows: KeyValueRowInput[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
-        { label: 'Owner', value: <Address pubkey={account.owner} link /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
+        { label: 'Owner', value: <Address pubkey={account.owner} link wrapLabel /> },
         collection?.verified && {
             label: 'Verified Collection Address',
-            value: <Address pubkey={new PublicKey(collection.key.toString())} link />,
+            value: <Address pubkey={new PublicKey(collection.key.toString())} link wrapLabel />,
         },
         mintInfo.mintAuthority && {
             label: 'Mint Authority',
-            value: <Address pubkey={mintInfo.mintAuthority} link />,
+            value: <Address pubkey={mintInfo.mintAuthority} link wrapLabel />,
         },
         mintInfo.freezeAuthority && {
             label: 'Freeze Authority',
-            value: <Address pubkey={mintInfo.freezeAuthority} link />,
+            value: <Address pubkey={mintInfo.freezeAuthority} link wrapLabel />,
         },
         {
             label: 'Update Authority',
-            value: <Address pubkey={new PublicKey(nftData.metadata.updateAuthority.toString())} link />,
+            value: <Address pubkey={new PublicKey(nftData.metadata.updateAuthority.toString())} link wrapLabel />,
         },
         nftCreatorsOverviewRow(headerModel),
         {
@@ -241,15 +244,16 @@ function TokenAccountCard({ account, info }: { account: Account; info: TokenAcco
     );
 
     const rows: KeyValueRowInput[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
         label && { label: 'Address Label', value: label },
-        { label: 'Mint', value: <Address pubkey={info.mint} link tokenLabelInfo={tokenInfo} /> },
-        { label: 'Owner', value: <Address pubkey={info.owner} link /> },
+        { label: 'Mint', value: <Address pubkey={info.mint} link wrapLabel tokenLabelInfo={tokenInfo} /> },
+        { label: 'Owner', value: <Address pubkey={info.owner} link wrapLabel /> },
         {
+            className: 'border-t border-t-outer-space-800',
             label: <>Token balance {typeof symbol === 'string' && `(${symbol})`}</>,
             value: (
                 <>
-                    {balance}
+                    <span className="font-medium sm:font-mono sm:text-base">{balance}</span>
                     <ScaledUiAmountMultiplierTooltip
                         rawAmount={info.tokenAmount}
                         scaledUiAmountMultiplier={scaledUiAmountMultiplier}
@@ -263,15 +267,16 @@ function TokenAccountCard({ account, info }: { account: Account; info: TokenAcco
             value: <SolBalance lamports={info.rentExemptReserve.amount} />,
         },
         info.delegate && {
+            className: 'border-t border-t-outer-space-800',
             label: 'Delegate',
-            value: <Address pubkey={info.delegate} link />,
+            value: <Address pubkey={info.delegate} link wrapLabel />,
         },
         info.delegate && {
             label: <>Delegated amount {typeof symbol === 'string' && `(${symbol})`}</>,
             value: info.isNative ? (
                 <SolBalance lamports={info.delegatedAmount?.amount ?? 0n} />
             ) : (
-                formatUiAmount(info.delegatedAmount?.uiAmountString ?? 0)
+                <span className="font-mono">{formatUiAmount(info.delegatedAmount?.uiAmountString ?? 0)}</span>
             ),
         },
     ];
@@ -295,7 +300,7 @@ function MultisigAccountCard({ account, info }: { account: Account; info: Multis
     const refresh = useRefreshAccount();
 
     const headerRows: KeyValueRow[] = [
-        { label: 'Address', value: <Address pubkey={account.pubkey} raw /> },
+        { label: 'Address', value: <Address pubkey={account.pubkey} raw noTruncate /> },
         { label: 'Required Signers', value: info.numRequiredSigners },
         { label: 'Valid Signers', value: info.numValidSigners },
     ];
@@ -310,7 +315,7 @@ function MultisigAccountCard({ account, info }: { account: Account; info: Multis
             <KeyValueRows rows={headerRows} />
             {info.signers.map(signer => (
                 <KeyValue key={signer.toString()} label="Signer">
-                    <Address pubkey={signer} link />
+                    <Address pubkey={signer} link wrapLabel />
                 </KeyValue>
             ))}
             {!info.isInitialized && <KeyValue label="Status">Uninitialized</KeyValue>}

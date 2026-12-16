@@ -12,7 +12,16 @@ const cardVariants = cva(['relative flex min-w-0 flex-col break-words'], {
         { class: 'mb-6', marginBottom: 'default', ui: 'dashkit' },
         { class: 'px-6 py-2.5', ui: 'tw', variant: 'default' },
         { class: 'px-3 py-2', ui: 'tw', variant: 'narrow' },
-        { class: '', ui: 'tw', variant: 'tight' },
+        {
+            class: 'rounded-lg border border-solid border-outer-space-800 bg-dk-gray-800-dark',
+            ui: 'dashkit',
+            variant: ['default', 'narrow', 'tight'],
+        },
+        {
+            class: 'rounded-xl border border-solid border-heavy-metal-950 bg-heavy-metal-800 text-neutral-200',
+            ui: 'tw',
+            variant: ['default', 'narrow', 'tight'],
+        },
     ],
     defaultVariants: { flex: 'default', marginBottom: 'default', ui: 'tw', variant: 'default' },
     variants: {
@@ -26,15 +35,12 @@ const cardVariants = cva(['relative flex min-w-0 flex-col break-words'], {
             none: 'mb-0',
             sm: 'mb-2',
         },
-        ui: {
-            dashkit: 'rounded-lg border border-solid border-outer-space-800 bg-dk-gray-800-dark shadow-dk-card',
-            tw: 'rounded-xl border border-solid border-heavy-metal-950 bg-heavy-metal-800 text-neutral-200',
-        },
-        // Card-level padding; only meaningful when ui="tw" (matches the legacy OKLCH Card's `variant` prop).
-        // For ui="dashkit", padding lives on <BaseCardBody> per dashkit's `.card-body` convention.
+        ui: { dashkit: '', tw: '' },
         variant: {
             default: '',
             narrow: '',
+            section: 'border-0 border-t border-solid border-white/40 bg-dark-background',
+            table: 'border-0 bg-dark-background',
             tight: '',
         },
     },

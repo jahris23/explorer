@@ -1,6 +1,6 @@
 'use client';
 
-import { FOCUS_RULE_CLASSES, focusRuleStyle, isKeyboardFocus } from '@components/shared/focus-rule';
+import { FOCUS_RULE_CLASSES } from '@components/shared/focus-rule';
 import { cn } from '@components/shared/utils';
 import Logo from '@img/logos-solana/dark-explorer-logo.svg';
 import { useClusterPath } from '@utils/url';
@@ -8,12 +8,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSelectedLayoutSegment, useSelectedLayoutSegments } from 'next/navigation';
 
-export { FOCUS_RULE_CLASSES, focusRuleStyle, isKeyboardFocus };
+import { pageContainerVariants } from '@/app/shared/ui/page-container/PageContainer';
+
+export { FOCUS_RULE_CLASSES };
 
 export const EXPLORER_REPO_URL = 'https://github.com/solana-foundation/explorer';
 
 export const BAR_CLASSES = 'border-0 border-b border-solid border-outer-space-800 bg-heavy-metal-850 text-white';
-export const GUTTER_CLASSES = 'px-4 lg:px-6';
+export const GUTTER_CLASSES = pageContainerVariants();
 
 const OUTLINED_CONTROL_BASE =
     'flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-md border border-solid border-outer-space-700 p-0 text-white transition-colors hover:border-outer-space-600';
@@ -24,14 +26,14 @@ export const FILLED_CONTROL_CLASSES = cn(OUTLINED_CONTROL_BASE, 'bg-heavy-metal-
 export function BrandLockup({ className }: { className?: string }) {
     const homePath = useClusterPath({ pathname: '/' });
     return (
-        <Link href={homePath} className={cn('flex min-w-0 shrink-0 items-center', className)}>
+        <Link href={homePath} className={cn('flex min-w-0 items-center', className)}>
             <Image
                 alt="Solana Explorer"
                 height={111}
                 src={Logo}
                 width={427}
                 priority
-                className="h-8 w-auto max-w-none"
+                className="h-auto w-[7.6875rem] max-w-full brightness-0 invert [[data-theme=light]_&]:invert-0"
             />
         </Link>
     );

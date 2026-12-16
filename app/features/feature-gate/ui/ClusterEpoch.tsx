@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import { cn } from '@/app/components/shared/utils';
 import { LINK_CLASS_NAME } from '@/app/shared/ui/link-class-name';
 import { type Cluster, clusterName, clusterSlug } from '@/app/utils/cluster';
 
@@ -17,7 +18,10 @@ export function ClusterEpoch({
     return (
         <span className="whitespace-nowrap text-outer-space-300">
             {clusterName(cluster)}:{' '}
-            <Link href={`/epoch/${epoch}?cluster=${clusterSlug(cluster)}`} className={LINK_CLASS_NAME}>
+            <Link
+                href={`/epoch/${epoch}?cluster=${clusterSlug(cluster)}`}
+                className={cn(LINK_CLASS_NAME, 'underline underline-offset-2')}
+            >
                 {epoch.toString()}
             </Link>
         </span>

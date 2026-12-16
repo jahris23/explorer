@@ -34,10 +34,11 @@ export function AccountCard({ account, title, refresh, analyticsSection, childre
                     )}
                     {rawContent && (
                         <Button
-                            variant={showRaw ? 'default' : 'outline'}
+                            variant="outline"
+                            aria-pressed={showRaw}
                             size="sm"
                             aria-label="Raw"
-                            className={showRaw ? 'shadow-active-sm' : undefined}
+                            className="aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
                             onClick={() => setShowRaw(r => !r)}
                         >
                             <Code size={12} />

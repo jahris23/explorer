@@ -153,7 +153,7 @@ const rowVariants = cva('', {
         part: {
             body: cn(
                 'relative flex flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
-                'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:rounded-none lg:border-0 lg:border-t lg:bg-transparent lg:p-0',
+                'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:rounded-none lg:border-0 lg:border-t lg:border-dark-border lg:bg-transparent lg:p-0',
             ),
             header: 'hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',
         },
@@ -166,7 +166,7 @@ const cellVariants = cva('min-w-0', {
     compoundVariants: [
         { class: 'flex-col items-start', column: ['title', 'activation', 'simd', 'key'], part: 'body' },
         // Match the Key column's type size so the epoch and key read alike.
-        { class: 'text-dk-sm', column: 'activation', part: 'body' },
+        { class: 'text-dk-sm tabular-nums', column: 'activation', part: 'body' },
         { class: 'lg:py-3.5', column: 'title', part: 'body' },
         { class: 'lg:pb-3.5 lg:pt-4', column: ['activation', 'simd', 'key'], part: 'body' },
     ],
@@ -186,7 +186,7 @@ const cellVariants = cva('min-w-0', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: '',
-            header: 'items-center whitespace-nowrap py-2.5 text-xs uppercase text-outer-space-300',
+            header: 'items-center whitespace-nowrap py-2.5 text-xs uppercase tracking-wider text-outer-space-300',
         },
     },
 });

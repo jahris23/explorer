@@ -1,5 +1,5 @@
-import { Button } from '@/app/components/shared/ui/button';
-import { Card, CardBody } from '@/app/shared/ui/Card';
+import { Card } from '@/app/shared/ui/Card';
+import { DataState } from '@/app/shared/ui/DataState';
 
 export function ErrorCard({
     retry,
@@ -12,30 +12,12 @@ export function ErrorCard({
     text: string;
     subtext?: string;
 }) {
-    const buttonText = retryText || 'Try Again';
     return (
-        <Card ui="dashkit">
-            <CardBody ui="dashkit" className="text-center">
+        <Card ui="dashkit" variant="section">
+            <DataState variant="error" retry={retry} retryText={retryText}>
                 {text}
-                {retry && (
-                    <>
-                        <Button ui="dashkit" variant="white" className="ml-3 hidden md:inline" onClick={retry} asChild>
-                            <span>{buttonText}</span>
-                        </Button>
-                        <div className="mt-6 block md:hidden">
-                            <Button ui="dashkit" variant="white" className="w-full" onClick={retry} asChild>
-                                <span>{buttonText}</span>
-                            </Button>
-                        </div>
-                        {subtext && (
-                            <div className="text-dk-gray-700">
-                                <hr></hr>
-                                {subtext}
-                            </div>
-                        )}
-                    </>
-                )}
-            </CardBody>
+                {retry && subtext && <span className="font-normal text-muted">{subtext}</span>}
+            </DataState>
         </Card>
     );
 }

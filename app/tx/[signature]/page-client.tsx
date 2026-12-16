@@ -160,13 +160,13 @@ function DetailsSection({ signature }: SignatureProps) {
                 <AccountsCard signature={signature} />
             </Suspense>
             <TokenBalancesCard signature={signature} />
-            <div className="flex flex-col space-y-9 pb-10 xxl:relative xxl:left-1/2 xxl:w-screen xxl:-translate-x-1/2 xxl:flex-row xxl:items-start xxl:gap-6 xxl:space-y-0 xxl:px-6">
+            <div className="flex flex-col space-y-section pb-10 xxl:flex-row xxl:items-start xxl:gap-6 xxl:space-y-0">
                 <div className="xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-hidden">
                     <InstructionsSection signature={signature} />
                 </div>
                 <div
                     ref={logsPanelRef}
-                    className="scrollbar-hide xxl:sticky xxl:top-[70px] xxl:max-h-[calc(100vh-90px)] xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-y-auto xxl:rounded-b-lg"
+                    className="scrollbar-hide xxl:sticky xxl:top-[4.375rem] xxl:max-h-[calc(100vh-5.625rem)] xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-y-auto xxl:rounded-b-lg"
                     id="logs"
                 >
                     <ProgramLogSection signature={signature} />

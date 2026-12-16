@@ -91,7 +91,7 @@ export function InteractInstruction({
                 <AccordionContent>
                     {/* Instruction Documentation */}
                     {instruction.docs && instruction.docs.length > 0 && (
-                        <div className="mb-4 rounded-lg bg-[#1a1b1d] p-3">
+                        <div className="mb-4 rounded-lg bg-heavy-metal-800 p-3">
                             <p className="text-xs text-neutral-400">{instruction.docs.join(' ')}</p>
                         </div>
                     )}

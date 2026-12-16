@@ -22,11 +22,8 @@ type AccountStats = {
 
 const PAGE_SIZE = 25;
 
-// Account takes the slack; the numeric columns are capped. The last column pairs Total with its % of
-// transactions in one wider track. Header + rows share this template so columns stay aligned. Inline
-// (not a `grid-cols-[…]` class) so the Storybook JIT can't purge it.
 const ACCOUNTS_GRID: React.CSSProperties = {
-    gridTemplateColumns: 'minmax(0,1fr) repeat(2, minmax(auto,5rem)) minmax(auto,8.5rem)',
+    gridTemplateColumns: 'minmax(0,3fr) repeat(2, minmax(5rem,1fr)) minmax(8.5rem,1fr)',
 };
 
 export function BlockAccountsCard({ block, blockSlot }: { block: BlockData; blockSlot: number }) {
@@ -84,7 +81,7 @@ export function BlockAccountsCard({ block, blockSlot }: { block: BlockData; bloc
     ];
 
     return (
-        <DataListCard title="Block Account Usage" breakpoint="md">
+        <DataListCard title="Block Account Usage" breakpoint="md" stickyHeader>
             <div className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={ACCOUNTS_GRID} rightAlignFrom={1} />
 
@@ -126,7 +123,7 @@ function AccountsGridRow({
     const totalPct = percentOf(total, totalTransactions);
     const accountLink = (
         <Link href={accountPath} className="block min-w-0">
-            <Address address={address} />
+            <Address address={address} wrapLabel />
         </Link>
     );
     const cells: ResponsiveCell[] = [

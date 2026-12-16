@@ -115,6 +115,7 @@ export function RawInput({
     const clearInput = React.useCallback(() => {
         if (rawInput.current) {
             rawInput.current.value = '';
+            rawInput.current.focus({ preventScroll: true });
             setHasValue(false);
             setError(undefined);
             setTransactionData(undefined);

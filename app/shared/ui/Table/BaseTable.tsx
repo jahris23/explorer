@@ -3,19 +3,18 @@ import * as React from 'react';
 
 import { cn } from '@/app/components/shared/utils';
 
-// `ui` picks the visual lineage, mirroring BaseCard. `dashkit` emits the raw Bootstrap classes the
-// rest of the app currently uses, so migrations don't change visuals; a future pass can replicate
-// them via dk-* Tailwind tokens the way BaseCard does. `tw` is the long-term Tailwind/OKLCH styling.
-//
-// `variant="card"` mirrors the dashkit `.card-table` styling: zero thead border-top, first/last
-// cell padding aligned with the card edges, and a `table-responsive` outer wrapper for horizontal
-// overflow scrolling. Use inside a `<BaseCard ui="dashkit">` body.
-//
-// Compound API — children can be plain HTML (`<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`) or the
-// matching `BaseTable.*` subcomponents. Both render byte-identical markup today; the subcomponents
-// exist so consumers don't reference raw table elements directly, opening the door to a future
-// non-`<table>` implementation (e.g. CSS grid) without changing call sites.
-const tableVariants = cva([], {
+// Descendant selectors cover both plain HTML and the compound components.
+const tableBase = [
+    'w-full text-dk-sm tabular-nums text-white',
+    '[&_thead_th]:column-heading',
+    '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
+    '[&_th]:p-4 [&_td]:p-4',
+    '[&_thead_th]:table-rule',
+    '[&_tbody_tr]:row-stripe',
+    '[&_tbody_tr]:data-row',
+];
+
+const tableVariants = cva(tableBase, {
     compoundVariants: [
         { class: '[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap', nowrap: true },
         // Plain dashkit table — .table{margin-bottom:$spacer} with dashkit $spacer = 1.5rem (24px).
@@ -93,44 +92,8 @@ const tableVariants = cva([], {
             muted: '[&_tbody_tr:not([data-section])>td:first-child:not(:only-child)]:text-outer-space-300',
         },
         nowrap: { false: '', true: '' },
-        ui: {
-            // Tailwind translation of compiled `.table.table-sm`; keeps the Dashkit `1.5rem` table margin and the `#1e2423` tbody border that the SCSS late-override pins.
-            dashkit: [
-                // mb-* intentionally omitted — per-variant compounds own bottom margin so the
-                // card variant's mb-0 isn't beaten by a base mb-6 in CSS source order
-                // (cn is clsx — it keeps all classes, so CSS source order decides).
-                'w-full text-dk-sm text-white',
-                '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
-                '[&_thead_th]:font-normal [&_thead_th]:tracking-[0.08em] [&_thead_th]:text-dark-muted-foreground',
-                '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
-                '[&_th]:p-4 [&_td]:p-4',
-                '[&_thead_th]:border-t [&_thead_th]:border-solid [&_thead_th]:border-[#282d2b]',
-                // tbody row separator visible against #1e2423 card bg — matches dashkit $card-border-color (#282d2b) on dark.
-                '[&_tbody_td]:border-t [&_tbody_td]:border-solid [&_tbody_td]:border-[#282d2b]',
-            ].join(' '),
-            // Mirrors compiled `.table.table-sm` (Bootstrap 5 + dashkit overrides).
-            tw: [
-                'w-full text-dk-sm text-white',
-                '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
-                '[&_thead_th]:font-normal [&_thead_th]:tracking-[0.08em] [&_thead_th]:text-dark-muted-foreground',
-                '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
-                '[&_th]:p-4 [&_td]:p-4',
-                '[&_thead_th]:border-b [&_thead_th]:border-dk-gray-700-dark',
-                '[&_tbody_td]:border-b [&_tbody_td]:border-dk-gray-700-dark',
-                '[&_tbody_tr:last-child_td]:border-b-0',
-            ].join(' '),
-        },
+        ui: { dashkit: '', tw: '' },
         variant: { card: '', plain: '' },
-    },
-});
-
-const wrapperVariants = cva([], {
-    defaultVariants: { ui: 'tw' },
-    variants: {
-        ui: {
-            dashkit: 'overflow-x-auto mb-0',
-            tw: 'overflow-x-auto mb-0',
-        },
     },
 });
 
@@ -147,7 +110,7 @@ const BaseTableRoot = React.forwardRef<HTMLTableElement, BaseTableProps>(
             />
         );
         if (variant === 'card') {
-            return <div className={cn(wrapperVariants({ ui }))}>{table}</div>;
+            return <div className="mb-0 overflow-x-auto">{table}</div>;
         }
         return table;
     },
@@ -179,15 +142,7 @@ Row.displayName = 'BaseTable.Row';
 
 const SectionRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
     ({ className, ...props }, ref) => (
-        <tr
-            ref={ref}
-            data-section=""
-            className={cn(
-                'bg-dark-background text-dk-xs font-semibold uppercase tracking-[0.08em] text-dark-muted-foreground',
-                className,
-            )}
-            {...props}
-        />
+        <tr ref={ref} data-section="" className={cn('column-heading', className)} {...props} />
     ),
 );
 SectionRow.displayName = 'BaseTable.SectionRow';

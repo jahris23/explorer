@@ -19,11 +19,11 @@ describe('PageHeader', () => {
         expect(screen.queryByText('Details')).not.toBeInTheDocument();
     });
 
-    it('should own its vertical padding and the gap down to the first section', () => {
+    it('should leave one section gap below the title', () => {
         render(<PageHeader title="Block" />);
         const header = screen.getByRole('banner');
 
-        expect(header).toHaveClass('mb-3', 'py-6', 'gap-1.5');
+        expect(header).toHaveClass('mb-section', 'gap-1.5');
         expect(header).not.toHaveClass('-mb-6');
     });
 

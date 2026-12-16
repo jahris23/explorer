@@ -22,12 +22,11 @@ const TabsTrigger = React.forwardRef<
         ref={ref}
         className={cn(
             'appearance-none border-solid shadow-none outline-none',
-            // Ring, not outline: the global `button:focus { outline: none !important }` would win otherwise.
-            'rounded focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2',
-            'border-b border-transparent data-[state=active]:border-b-accent',
+            'rounded focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
+            'border-b-2 border-transparent data-[state=active]:border-b-accent',
             'bg-transparent',
-            'px-0 py-4',
-            'text-sm font-normal text-outer-space-200 data-[state=active]:text-white',
+            'px-0 pb-[calc(1rem-1px)] pt-4',
+            'text-sm font-normal text-outer-space-200 hover:text-white data-[state=active]:text-white',
             'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50',
             className,
         )}

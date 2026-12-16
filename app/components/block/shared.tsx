@@ -4,19 +4,14 @@ import { HelpCircle } from 'react-feather';
 
 import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
-import { DataListRow } from '@/app/shared/ui/DataListCard';
-import { KeyValue } from '@/app/shared/ui/key-value';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
+import { KeyValue, LABEL_WIDTH } from '@/app/shared/ui/key-value';
+import { ROW_INSET, ROW_PADDING } from '@/app/shared/ui/spacing';
 
-// Data-table card surface for a single always-framed card (e.g. the Block Program Stats KeyValue card).
-// Set on a `variant="tight"` Card: `rounded-lg` (8px) tightens the tw base's `rounded-xl` (12px) and the
-// outer-space border/bg recolour it. No `!important` needed — BaseCard composes className through
-// `cnPrefixed` (tailwind-merge), so these later utilities win over the base card's own. Per-item lists
-// use `DataListCard` (its frame) + `ResponsiveGridRow` (its rows) instead.
-export const TIGHT_CARD = 'overflow-hidden rounded-lg border-outer-space-800 bg-outer-space-900';
-
-// Muted uppercase grid header cell, matching the transaction tables.
-export const GRID_HEADER_CELL = 'text-xs uppercase text-outer-space-300';
+export const BLOCK_GRID_HEADER = cnPrefixed(
+    DATA_LIST_HEADER,
+    'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-center md:grid',
+);
 
 // Column header label; when `help` is set it carries a help icon and a hover explanation. The icon is
 // inline (not a flex item) so a long label wraps naturally with the icon trailing the last word.
@@ -49,10 +44,7 @@ export function GridHeaderRow({
     rightAlignFrom: number;
 }) {
     return (
-        <div
-            style={style}
-            className={cn('hidden gap-5 border-b border-solid border-white/10 md:grid', ROW_PADDING, GRID_HEADER_CELL)}
-        >
+        <div style={style} className={cn(BLOCK_GRID_HEADER, 'gap-5')}>
             {headers.map((h, i) => (
                 <div key={i} className={cn(i >= rightAlignFrom && 'text-right')}>
                     <HeaderLabel help={h.help} label={h.label} />
@@ -66,15 +58,17 @@ export function GridHeaderRow({
 // flat (padding-less) form so the cards line up with every other detail row.
 export function LabeledField({
     label,
+    labelWidth = LABEL_WIDTH,
     children,
     align = 'baseline',
 }: {
     label: string;
+    labelWidth?: string | undefined;
     children: React.ReactNode;
     align?: 'baseline' | 'center' | 'start' | undefined;
 }) {
     return (
-        <KeyValue label={label} density="flat" divider={false} align={align}>
+        <KeyValue label={label} labelWidth={labelWidth} density="flat" divider={false} align={align}>
             {children}
         </KeyValue>
     );
@@ -96,7 +90,7 @@ export function CountWithPercent({ count, percent }: { count: React.ReactNode; p
             {count}
             {/* Non-breaking space, not a plain " ", so the gap survives the flex value column in the mobile
                 LabeledField (flexbox strips a whitespace-only node between children). */}
-            <span className="text-outer-space-300">&nbsp;({percent})</span>
+            <span className="text-outer-space-300 md:inline-block md:min-w-20">&nbsp;({percent})</span>
         </>
     );
 }
@@ -128,6 +122,7 @@ export function ResponsiveGridRow({
     gridStyle,
     pinnedTopRight,
     mobileClassName,
+    mobileLabelWidth,
     desktopClassName,
 }: {
     cells: ResponsiveCell[];
@@ -135,16 +130,22 @@ export function ResponsiveGridRow({
     // Absolutely-positioned element in the mobile card corner (e.g. the transaction index).
     pinnedTopRight?: React.ReactNode;
     mobileClassName?: string;
+    mobileLabelWidth?: string;
     desktopClassName?: string;
 }) {
     return (
-        <DataListRow>
+        <DataListRow className="md:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]">
             <div className={cnPrefixed('flex flex-col gap-1 md:hidden', ROW_PADDING, mobileClassName)}>
                 {pinnedTopRight}
                 {cells
                     .filter(cell => !cell.hideMobile)
                     .map(cell => (
-                        <LabeledField key={cell.key} label={cell.label} align={cell.mobileAlign}>
+                        <LabeledField
+                            key={cell.key}
+                            label={cell.label}
+                            labelWidth={mobileLabelWidth}
+                            align={cell.mobileAlign}
+                        >
                             {cell.mobile ?? cell.children}
                         </LabeledField>
                     ))}
@@ -152,7 +153,7 @@ export function ResponsiveGridRow({
 
             <div
                 style={gridStyle}
-                className={cnPrefixed('hidden items-start gap-5 md:grid', ROW_PADDING, desktopClassName)}
+                className={cnPrefixed('hidden items-start gap-5 md:grid', `${ROW_INSET} py-3`, desktopClassName)}
             >
                 {cells
                     .filter(cell => !cell.hideDesktop)
@@ -169,8 +170,8 @@ export function ResponsiveGridRow({
 // "Load More" footer shared by the paginated block grid cards.
 export function LoadMoreButton({ onClick }: { onClick: () => void }) {
     return (
-        <div className="px-3 py-4 md:border-t md:border-solid md:border-white/10">
-            <Button ui="dashkit" variant="primary" className="w-full" onClick={onClick}>
+        <div className="pt-3">
+            <Button ui="dashkit" variant="white" className="w-full" onClick={onClick}>
                 Load More
             </Button>
         </div>

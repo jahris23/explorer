@@ -4,10 +4,10 @@ import { RefreshButton } from '@components/shared/ui/refresh-button';
 import type { RpcMemo } from '@entities/transaction-data';
 import type { ReactNode } from 'react';
 
-import { cn } from '@/app/components/shared/utils';
-import { DataListCard } from '@/app/shared/ui/DataListCard';
+import { cnPrefixed } from '@/app/components/shared/utils';
+import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
+import { DataState } from '@/app/shared/ui/DataState';
 import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 export const STATUS_BADGE = {
     failed: { label: 'Failed', variant: 'warning' },
@@ -36,14 +36,11 @@ export type BaseTransactionHistoryCardProps = {
     renderRow: (row: TransactionHistoryRowView, hasTimeColumn: boolean) => ReactNode;
 };
 
-// Desktop (lg+) column track shared by the header and every row so they stay aligned: the signature
-// column takes the slack; Time (only when a row has a timestamp or a memo), Block and Size are fixed-share tracks
-// mirroring the previous table's column widths. Below lg the rows render as stacked cards, so this is
-// scoped to `lg:`.
+// The header and rows must reserve the same space when a memo adds the time column.
 export function historyGridCols(hasTimeColumn: boolean): string {
     return hasTimeColumn
-        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(190px,26%)_minmax(150px,19%)_minmax(120px,16%)]'
-        : 'lg:grid-cols-[minmax(0,1fr)_minmax(150px,19%)_minmax(120px,16%)]';
+        ? 'lg:grid-cols-[minmax(0,1fr)_minmax(14rem,26%)_minmax(9rem,17%)_minmax(7rem,10%)]'
+        : 'lg:grid-cols-[minmax(0,1fr)_minmax(9rem,17%)_minmax(7rem,10%)]';
 }
 
 export function BaseTransactionHistoryCard({
@@ -63,36 +60,26 @@ export function BaseTransactionHistoryCard({
 
     const header = !isEmpty ? (
         <div
-            className={cn(
-                'hidden items-baseline gap-4 border-0 border-b border-solid border-white/10 text-xs uppercase text-outer-space-300 lg:grid',
-                ROW_PADDING,
+            className={cnPrefixed(
+                DATA_LIST_HEADER,
                 historyGridCols(hasTimeColumn),
+                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 lg:grid',
             )}
         >
             <div>Transaction Signature</div>
             {hasTimeColumn && <div>{hasMemos ? 'Time / Memo' : 'Time'}</div>}
             <div>Block</div>
-            <div>Size (bytes)</div>
+            <div className="text-right">Size (bytes)</div>
         </div>
     ) : undefined;
 
     const isEmptyHistory = isEmpty && foundOldest;
 
-    const footer = (
-        <div
-            className={cn(
-                // Mobile: no outer card frame, so no top divider and no horizontal padding.
-                // Desktop: the footer sits inside the card, so add the top divider + padding.
-                'border-0 border-solid border-dark-border px-0 py-3 lg:px-3',
-                !isEmpty && 'lg:border-t',
-                isEmpty && 'py-12',
-            )}
-        >
-            {isEmptyHistory ? (
-                <div className="text-center text-outer-space-300">No transactions found</div>
-            ) : (
-                <HistoryCardFooterContent fetching={fetching} foundOldest={foundOldest} loadMore={onLoadMore} />
-            )}
+    const footer = isEmptyHistory ? (
+        <DataState>No transactions found</DataState>
+    ) : (
+        <div className={isEmpty ? 'py-12' : 'pt-3'}>
+            <HistoryCardFooterContent fetching={fetching} foundOldest={foundOldest} loadMore={onLoadMore} />
         </div>
     );
 
@@ -112,6 +99,7 @@ export function BaseTransactionHistoryCard({
                 </>
             }
             belowTitle={headerSubRow ? <div className="flex flex-wrap gap-2">{headerSubRow}</div> : undefined}
+            stickyHeader
             header={header}
             footer={footer}
         >

@@ -37,7 +37,7 @@ import { LastSimulatedAtLabel } from '@/app/features/instruction-simulation/ui/L
 import { SimulateButton } from '@/app/features/instruction-simulation/ui/SimulateButton';
 import { SimulatedBadge } from '@/app/features/instruction-simulation/ui/SimulatedBadge';
 import { FetchStatus } from '@/app/providers/cache';
-import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 import { AccountDetailDrawer } from './AccountDetailDrawer';
@@ -68,13 +68,7 @@ const ROW_GRID_DESKTOP = cn(
 const MOBILE_LABEL = 'w-16 shrink-0 text-outer-space-300';
 
 // Header row (lg+ only).
-const HEADER_GRID = cn(
-    'hidden gap-5 lg:grid',
-    ROW_PADDING,
-    COLS,
-    'text-xs uppercase text-outer-space-300',
-    'border-1 border-b border-white/10 [border-bottom-style:solid]',
-);
+const HEADER_GRID = cn('hidden gap-5 lg:grid', DATA_LIST_HEADER, COLS);
 
 export function AccountsCard({
     message,
@@ -268,7 +262,7 @@ function AccountRow({
                         </Badge>
                     )}
                     {!readOnly && (
-                        <Badge ui="dashkit" variant="destructive">
+                        <Badge ui="dashkit" variant="secondary">
                             Writable
                         </Badge>
                     )}
@@ -317,7 +311,7 @@ function AccountFromLookupTableRow({
             badges={
                 <>
                     {!readOnly && (
-                        <Badge ui="dashkit" variant="destructive">
+                        <Badge ui="dashkit" variant="secondary">
                             Writable
                         </Badge>
                     )}
@@ -404,6 +398,7 @@ function SimulatedHeaderTag({
     simulatedAt?: Date | undefined;
 }) {
     const [open, setOpen] = React.useState(false);
+    const trigger = React.useRef<HTMLButtonElement>(null);
     const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const openNow = () => {
@@ -419,17 +414,24 @@ function SimulatedHeaderTag({
 
     return (
         <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <span className="cursor-default" onMouseEnter={openNow} onMouseLeave={closeSoon}>
-                    <SimulatedBadge>S</SimulatedBadge>
-                </span>
+            <PopoverTrigger
+                ref={trigger}
+                aria-label="Simulation controls"
+                className="inline-flex cursor-pointer rounded-sm border-0 bg-transparent p-0 focus-visible:ring-1 focus-visible:ring-accent"
+                onMouseEnter={openNow}
+                onMouseLeave={closeSoon}
+            >
+                <SimulatedBadge>S</SimulatedBadge>
             </PopoverTrigger>
             <PopoverContent
                 side="top"
                 align="end"
                 onMouseEnter={openNow}
                 onMouseLeave={closeSoon}
-                onOpenAutoFocus={e => e.preventDefault()}
+                aria-label="Simulation controls"
+                onOpenAutoFocus={e => {
+                    if (!trigger.current?.matches(':focus-visible')) e.preventDefault();
+                }}
                 className="flex flex-col gap-2 p-3"
             >
                 <ChangeSimulateButton simulation={simulation} />
@@ -537,9 +539,8 @@ function AccountRowLayout({
                 onClick={() => pubkey && setDrawerOpen(true)}
             >
                 <div className="flex items-start justify-between gap-2">
-                    {/* `pointer-events-none` so a tap opens the drawer instead of following the address
-                        link; the link is recoloured green to read as a plain value (matches the TX page). */}
-                    <div className="pointer-events-none min-w-0 [&_a]:!text-[#33a382] [&_a]:!no-underline">
+                    {/* Tapping a mobile address opens the account drawer. */}
+                    <div className="pointer-events-none min-w-0 [&_a]:!text-dk-primary-dark [&_a]:!no-underline">
                         {addressSlot}
                         <span className="mt-1 flex flex-wrap items-center gap-1 empty:hidden">{badges}</span>
                     </div>

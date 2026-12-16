@@ -1,4 +1,3 @@
-import { Badge } from '@components/shared/ui/badge';
 import type { ParsedMessage, ParsedMessageAccount, PublicKey } from '@solana/web3.js';
 
 type Props = {
@@ -9,33 +8,22 @@ type Props = {
 };
 
 export function AccountBadges({ account, index, pubkey, message }: Props) {
-    return (
-        <>
-            {index === 0 && (
-                <Badge ui="dashkit" variant="success">
-                    Fee Payer
-                </Badge>
-            )}
-            {account.signer && (
-                <Badge ui="dashkit" variant="info">
-                    Signer
-                </Badge>
-            )}
-            {account.writable && (
-                <Badge ui="dashkit" variant="danger">
-                    Writable
-                </Badge>
-            )}
-            {message.instructions.find(ix => ix.programId.equals(pubkey)) && (
-                <Badge ui="dashkit" variant="warning">
-                    Program
-                </Badge>
-            )}
-            {account.source === 'lookupTable' && (
-                <Badge ui="dashkit" variant="gray">
-                    Address Table Lookup
-                </Badge>
-            )}
-        </>
+    const roles = [
+        index === 0 && 'Fee Payer',
+        account.signer && 'Signer',
+        account.writable && 'Writable',
+        message.instructions.some(ix => ix.programId.equals(pubkey)) && 'Program',
+        account.source === 'lookupTable' && 'Address Table Lookup',
+    ];
+    return roles.map(
+        role =>
+            role && (
+                <span
+                    key={role}
+                    className="text-xs leading-5 text-muted first:before:hidden sm:before:mr-1.5 sm:before:content-['·']"
+                >
+                    {role}
+                </span>
+            ),
     );
 }

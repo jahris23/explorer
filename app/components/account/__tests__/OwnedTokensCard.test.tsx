@@ -312,6 +312,12 @@ describe('should project holdings into the mobile stack', () => {
 
     // `mobile="stack"` renders the desktop grid and the mobile stack together, so counting occurrences
     // across both layouts shows the mobile projection without reaching into the DOM.
+    it('should keep the full balance and symbol in both views', () => {
+        render(<OwnedTokensCard address={OWNER} />);
+
+        expect(screen.getAllByRole('cell', { name: '1,234.56 USDC' })).toHaveLength(2);
+    });
+
     it('should inline the logo into the Mint field and drop the standalone Logo field on mobile', () => {
         render(<OwnedTokensCard address={OWNER} />);
 

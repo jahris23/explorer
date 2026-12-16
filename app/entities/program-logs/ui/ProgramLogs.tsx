@@ -44,10 +44,12 @@ export function ProgramLogs({
                                 </div>
                             )}
                             {row.lines.length > 0 && (
-                                <div className="flex flex-col items-start whitespace-pre-wrap break-all py-1.5 font-mono">
+                                <div className="flex flex-col gap-0.5 whitespace-pre-wrap pt-1.5 font-mono leading-5 [overflow-wrap:anywhere]">
                                     {row.lines.map((line, key) => (
-                                        <span key={key}>
-                                            <span className="text-dk-gray-700">{line.prefix}</span>
+                                        <span key={key} className="flex">
+                                            <span className="shrink-0 whitespace-pre text-dk-gray-700">
+                                                {line.prefix}
+                                            </span>
                                             <span className={logTextVariants({ variant: line.style })}>
                                                 {line.text}
                                             </span>
@@ -77,7 +79,7 @@ function RowHeading({ index, status, title }: { index: number; status: LogRow['s
             <Badge ui="dashkit" variant={getOwn(BADGE_VARIANT, status)} baseline className="mr-1.5">
                 #{index + 1}
             </Badge>
-            <span className="text-dk-white [overflow-wrap:anywhere]">{title}</span>
+            <span className="font-medium text-dk-white [overflow-wrap:anywhere]">{title}</span>
         </>
     );
 }

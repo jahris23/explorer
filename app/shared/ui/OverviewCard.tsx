@@ -15,12 +15,12 @@ export function OverviewCard({ title, actions, note, id, children }: OverviewCar
         <section id={id} className="flex flex-col gap-3">
             {(title || actions) && (
                 <div className="flex min-h-[1.75rem] items-center gap-2">
-                    <h2 className="m-0 flex flex-1 items-center gap-2 text-lg font-normal text-white">{title}</h2>
+                    <h2 className="section-title flex flex-1 items-center gap-2">{title}</h2>
                     {actions}
                 </div>
             )}
             {note}
-            <Card ui="dashkit" marginBottom="none">
+            <Card ui="dashkit" marginBottom="none" variant="section">
                 <div className="flex min-w-0 flex-col overflow-x-clip">{children}</div>
             </Card>
         </section>

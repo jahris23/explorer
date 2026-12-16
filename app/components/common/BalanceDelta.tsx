@@ -19,21 +19,17 @@ export function BalanceDelta({ delta, isSol = false }: { delta: DeltaValue; isSo
 
     if (deltaValue.gt(0)) {
         return (
-            <Badge ui="dashkit" variant="success" className="font-mono">
+            <Badge ui="dashkit" tone="plain" variant="success" className="font-mono">
                 +{isSol ? sols : formatUiAmount(deltaValue)}
             </Badge>
         );
     } else if (deltaValue.lt(0)) {
         return (
-            <Badge ui="dashkit" variant="warning" className="font-mono">
+            <Badge ui="dashkit" tone="plain" variant="warning" className="font-mono">
                 -{isSol ? sols : formatUiAmount(deltaValue.abs())}
             </Badge>
         );
     }
 
-    return (
-        <Badge ui="dashkit" variant="default" className="bg-outer-space-800 font-mono text-outer-space-300">
-            +0
-        </Badge>
-    );
+    return <span className="font-mono text-dk-sm text-muted">+0</span>;
 }

@@ -79,6 +79,7 @@ export function BlockOverviewCard({
         },
         epoch !== undefined && { label: 'Epoch', value: <Epoch epoch={epoch} link /> },
         {
+            className: 'border-t border-t-outer-space-800',
             label: 'Parent Blockhash',
             value: (
                 <Copyable text={block.previousBlockhash}>
@@ -99,7 +100,11 @@ export function BlockOverviewCard({
             label: 'Child Slot Leader',
             value: <Address address={childLeader} link noTruncate />,
         },
-        { label: 'Processed Transactions', value: block.transactions.length },
+        {
+            className: 'border-t border-t-outer-space-800',
+            label: 'Processed Transactions',
+            value: block.transactions.length.toLocaleString(),
+        },
         {
             label: 'Transaction Versions',
             value: (
@@ -115,8 +120,9 @@ export function BlockOverviewCard({
                 </span>
             ),
         },
-        showSuccessfulCount && { label: 'Successful Transactions', value: successfulTxs.length },
+        showSuccessfulCount && { label: 'Successful Transactions', value: successfulTxs.length.toLocaleString() },
         {
+            className: 'border-t border-t-outer-space-800',
             label: 'Total CUs Consumed',
             value: (
                 <>
@@ -129,7 +135,8 @@ export function BlockOverviewCard({
             label: 'Transaction Cost Utilization',
             value: (
                 <>
-                    {totalCostUnits.toLocaleString()} / {maxComputeUnits.toLocaleString()}
+                    {totalCostUnits.toLocaleString()}
+                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
                     <span className="ml-1 text-outer-space-300">({totalCostPercent}%)</span>
                     {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
                 </>
@@ -139,7 +146,8 @@ export function BlockOverviewCard({
             label: 'Reserved Compute Units',
             value: (
                 <>
-                    {totalRequestedCUs.toLocaleString()} / {maxComputeUnits.toLocaleString()}
+                    {totalRequestedCUs.toLocaleString()}
+                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
                     <span className="ml-1 text-outer-space-300">
                         ({Math.round((totalRequestedCUs / maxComputeUnits) * 100)}%)
                     </span>

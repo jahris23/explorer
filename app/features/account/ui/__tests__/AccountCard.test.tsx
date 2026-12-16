@@ -2,7 +2,7 @@ import { makeAccount } from '@entities/account/__fixtures__/account';
 import type { Account } from '@providers/accounts';
 import { type CacheEntry, FetchStatus } from '@providers/cache';
 import { PublicKey } from '@solana/web3.js';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AccountCard } from '../AccountCard';
@@ -16,11 +16,25 @@ vi.mock('@entities/account', async importOriginal => ({
     ...(await importOriginal<typeof import('@entities/account')>()),
     useRawAccountDataOnMount: () => ({ data: undefined, isLoading: false }),
 }));
+vi.mock('@/app/shared/ui/BaseRawAccountRows', () => ({ BaseRawAccountRows: () => <span>Raw Data</span> }));
 vi.mock('../AccountDownloadDropdown', () => ({ AccountDownloadDropdown: () => null }));
 
 describe('AccountCard', () => {
     beforeEach(() => {
         mock.entry = undefined;
+    });
+
+    it('should report the active view and restore the overview when Raw is toggled off', () => {
+        renderCard();
+        const raw = screen.getByRole('button', { name: 'Raw', pressed: false });
+
+        fireEvent.click(raw);
+        expect(raw).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('Raw Data')).toBeInTheDocument();
+
+        fireEvent.click(raw);
+        expect(raw).toHaveAttribute('aria-pressed', 'false');
+        expect(screen.getByText('Row')).toBeInTheDocument();
     });
 
     it('should disable the refresh button while the account is fetching', () => {
@@ -50,9 +64,7 @@ const ACCOUNT = makeAccount({ pubkey: new PublicKey(1), space: 0 });
 function renderCard() {
     render(
         <AccountCard title="Account" account={ACCOUNT} refresh={vi.fn()} analyticsSection="test_section">
-            <tr>
-                <td>Row</td>
-            </tr>
+            <span>Row</span>
         </AccountCard>,
     );
 }

@@ -34,7 +34,7 @@ export function Header({ address, account, tokenInfo, isTokenInfoLoading }: Head
     );
 
     return (
-        <header className="mb-3 flex flex-col items-start gap-4 py-6 lg:flex-row lg:items-end lg:justify-between lg:gap-1">
+        <header className="mb-section flex flex-col items-start gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-1">
             <AccountHeader
                 address={address}
                 account={account}

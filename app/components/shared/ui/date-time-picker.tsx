@@ -103,7 +103,7 @@ const TimeSegment = React.forwardRef<HTMLInputElement, TimeSegmentProps>(functio
                 'border-outer-space-950 bg-heavy-metal-900',
                 'font-mono text-xs text-neutral-200',
                 'outline-none focus:ring-1 focus:ring-accent',
-                typing && 'ring-accent/50 ring-1',
+                typing && 'ring-1 ring-accent/50',
             )}
         />
     );
@@ -223,7 +223,7 @@ function PickerDayButton({ day: _day, modifiers, className: _className, ...props
                 'outline-none focus-visible:ring-1 focus-visible:ring-neutral-400',
                 'disabled:pointer-events-none disabled:opacity-30',
                 selected
-                    ? 'hover:bg-accent/90 bg-accent text-gray-900'
+                    ? 'bg-accent text-gray-900 hover:bg-accent/90'
                     : outside
                       ? 'bg-transparent text-neutral-600 opacity-50 hover:bg-outer-space-800'
                       : today

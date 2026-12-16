@@ -14,11 +14,6 @@ import { cn } from '@/app/components/shared/utils';
 import { useCopyToClipboard } from '@/app/shared/lib/useCopyToClipboard';
 import { displayTimestampAbsolute, displayTimestampRelative } from '@/app/utils/date';
 
-// The global reset (`button:focus { outline: none !important }`) strips the UA ring, so — like every
-// other button in components/shared/ui — restore a visible keyboard focus indicator via ring utilities.
-const focusRing =
-    'rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-transparent';
-
 export interface TimestampProps {
     /** Unix timestamp in seconds (e.g. a block's `blockTime`). */
     unixTimestamp: number;
@@ -32,14 +27,12 @@ export interface TimestampProps {
     className?: string;
 }
 
-// Copy affordance built directly on the dk-free useCopyToClipboard hook so the component
-// stays entirely on Tailwind/design-system tokens (the shared Copyable emits text-dk-* colors).
 function CopyButton({ text }: { text: string }) {
     const [state, copy] = useCopyToClipboard(1000);
     const Icon = state === 'copied' ? CheckCircle : state === 'errored' ? XCircle : Copy;
     const color =
         state === 'copied'
-            ? 'text-success-400'
+            ? 'text-accent'
             : state === 'errored'
               ? 'text-destructive'
               : 'text-neutral-500 hover:text-neutral-200';
@@ -47,10 +40,10 @@ function CopyButton({ text }: { text: string }) {
         <button
             type="button"
             onClick={() => copy(text)}
-            title="Copy"
-            className={cn('flex cursor-pointer items-center border-0 bg-transparent p-0', focusRing, color)}
+            title={state === 'copied' ? 'Copied' : state === 'errored' ? 'Copy failed' : 'Copy'}
+            className={cn('flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0', color)}
         >
-            <Icon size={14} />
+            <Icon size="0.875rem" />
         </button>
     );
 }
@@ -92,12 +85,11 @@ function TimestampRow({
                     aria-pressed={isPinned}
                     title={isPinned ? `Unpin ${label}` : `Pin ${label} as default`}
                     className={cn(
-                        'flex cursor-pointer items-center border-0 bg-transparent p-0',
-                        focusRing,
+                        'flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0',
                         isPinned ? 'text-accent' : 'text-neutral-500 hover:text-neutral-200',
                     )}
                 >
-                    <Star size={14} fill={isPinned ? 'currentColor' : 'none'} />
+                    <Star size="0.875rem" fill={isPinned ? 'currentColor' : 'none'} />
                 </button>
                 <CopyButton text={value} />
             </div>
@@ -178,15 +170,14 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                     className={cn(
                         'inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 leading-snug [text-align:inherit]',
                         'break-normal font-[family-name:var(--explorer-default-font)]',
-                        'text-neutral-200 hover:text-white',
-                        focusRing,
+                        'rounded-sm text-neutral-200 hover:text-white',
                         className,
                     )}
                 >
                     <time dateTime={dateTime} className={cn('min-w-0', !children && 'tabular-nums')}>
                         {children ?? getOwn(labels, effective)}
                     </time>
-                    <ChevronDown size={14} className="mt-0.5 shrink-0 text-neutral-500" />
+                    <ChevronDown size="0.875rem" className="mt-0.5 shrink-0 text-neutral-500" />
                 </button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-80 p-0">

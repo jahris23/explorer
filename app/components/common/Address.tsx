@@ -18,7 +18,7 @@ import { useVisibility } from '@/app/shared/lib/visibility';
 import { Copyable } from './Copyable';
 import { useMidTruncation } from './useMidTruncation';
 
-const rowVariants = cva('relative flex w-full min-w-0 items-baseline overflow-x-clip px-px', {
+const rowVariants = cva('relative flex w-full min-w-0 items-baseline overflow-x-clip pr-px', {
     defaultVariants: {
         alignRight: false,
     },
@@ -121,7 +121,7 @@ export function Address({
 
     const wraps = wrapLabel && !nickname;
     const innerTextClassName = cn(
-        'font-mono',
+        (!wraps || addressLabel === address) && 'font-mono',
         !nickname && !noTruncate && !wraps && 'truncate',
         wraps && 'whitespace-normal [overflow-wrap:anywhere]',
         nickname && 'block min-w-0',
@@ -165,7 +165,7 @@ export function Address({
     ) : (
         <span
             data-address={address}
-            className="relative min-w-0 overflow-hidden font-mono"
+            className="relative min-w-0 overflow-hidden"
             onMouseEnter={() => handleMouseEnter(address)}
             onMouseLeave={() => handleMouseLeave(address)}
             title={nickname ? displayText : undefined}
@@ -187,7 +187,13 @@ export function Address({
                         {addressLabel}
                     </span>
                 )}
-                {noCopy ? addressDisplay : <Copyable text={address}>{addressDisplay}</Copyable>}
+                {noCopy ? (
+                    addressDisplay
+                ) : (
+                    <Copyable text={address} noun="address">
+                        {addressDisplay}
+                    </Copyable>
+                )}
                 {!noNicknameEditing && (
                     <button
                         ref={editBtnRef}

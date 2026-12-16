@@ -13,7 +13,7 @@ export function Section({
     actions,
     belowTitle,
     children,
-    className = baseCardVariants({ ui: 'dashkit' }),
+    className = baseCardVariants({ ui: 'dashkit', variant: 'section' }),
     titleClassName,
     sectionClassName,
 }: {
@@ -32,7 +32,7 @@ export function Section({
     return (
         <section id={id} aria-labelledby={headingId} className={cn('flex flex-col gap-3', sectionClassName)}>
             <div data-section-title className={cn('flex items-center justify-between', titleClassName)}>
-                <h2 id={headingId} className="m-0 text-lg font-normal text-white">
+                <h2 id={headingId} className="section-title">
                     {title}
                 </h2>
                 {actions && <div className="flex shrink-0 items-center gap-1">{actions}</div>}

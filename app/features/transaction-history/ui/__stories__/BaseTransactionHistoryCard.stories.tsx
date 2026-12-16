@@ -42,7 +42,7 @@ function renderRow(row: TransactionHistoryRowView, hasTimeColumn: boolean) {
     const badge = STATUS_BADGE[row.status];
     const signatureLink = <Signature signature={row.signature} link />;
     const statusBadge = (
-        <Badge ui="dashkit" tone="soft" variant={badge.variant}>
+        <Badge ui="dashkit" tone="dot" variant={badge.variant}>
             {badge.label}
         </Badge>
     );

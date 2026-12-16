@@ -142,7 +142,7 @@ export function BaseNavigationTabs({
                     'overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
                     'transition-[box-shadow] duration-200',
                     'bg-heavy-metal-900',
-                    stuck && 'shadow-[0_6px_16px_rgba(0,0,0,0.45)]',
+                    stuck && 'shadow-[0_1px_0_var(--border)]',
                 )}
             >
                 {tabBar}

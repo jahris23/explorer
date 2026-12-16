@@ -82,16 +82,18 @@ function EpochOverviewCard({ epoch }: OverviewProps) {
         {
             label: 'Epoch',
             value: (
-                <Copyable text={String(epoch)}>
+                <Copyable text={String(epoch)} noun="epoch">
                     <Epoch epoch={epoch} />
                 </Copyable>
             ),
+            valueClassName: 'items-baseline text-base font-medium',
         },
         epoch > 0 && { label: 'Previous Epoch', value: <Epoch epoch={epoch - 1} link /> },
         { label: 'Next Epoch', value: currentEpoch > epoch ? <Epoch epoch={epoch + 1} link /> : inProgress },
-        { label: 'First Slot', value: <Slot slot={firstSlot} /> },
+        { className: 'border-t border-t-outer-space-800', label: 'First Slot', value: <Slot slot={firstSlot} /> },
         { label: 'Last Slot', value: <Slot slot={lastSlot} /> },
         data.firstTimestamp && {
+            className: 'border-t border-t-outer-space-800',
             label: 'First Block Timestamp',
             value: <Timestamp unixTimestamp={data.firstTimestamp} />,
         },

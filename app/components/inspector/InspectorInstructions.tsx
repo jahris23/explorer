@@ -146,7 +146,7 @@ export function InspectorInstructions() {
 
     return (
         <div>
-            <h2 className="m-0 mb-1 text-lg font-normal text-white">How to get the input for the field above</h2>
+            <h2 className="section-title mb-1">How to get the input for the field above</h2>
             {/* Styled as the account and block page tab bar, without the sticky behaviour; the underline stays
                 within the content column at every width. */}
             <div className="border-0 border-b border-solid border-neutral-800">

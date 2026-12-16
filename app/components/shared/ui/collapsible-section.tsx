@@ -41,10 +41,11 @@ const bodyVariants = cva('grid transition-[grid-template-rows] duration-200 ease
 // that scrolls into the page gutter); only for a section that does not collapse. `min-w-0` takes over the clip's other
 // job: as a grid item the body would otherwise widen to its content's width.
 const bodyClipVariants = cva('', {
-    defaultVariants: { bleed: false, fill: false },
+    defaultVariants: { fill: false, overflow: 'hidden' },
     variants: {
-        bleed: { false: 'overflow-hidden', true: 'min-w-0' },
         fill: { false: '', true: 'flex flex-col' },
+        // overflow-hidden would make the card the scroll container for sticky table headings.
+        overflow: { clip: 'min-h-0 min-w-0 overflow-clip', hidden: 'overflow-hidden', visible: 'min-w-0' },
     },
 });
 
@@ -64,6 +65,7 @@ type CollapsibleSectionProps = {
     fill?: boolean;
     /** Let the body's content show past the section's sides. Only with `collapsible={false}`. Defaults to false. */
     bleed?: boolean;
+    stickyHeader?: boolean;
     className?: string;
     titleClassName?: string | undefined;
     sectionClassName?: string | undefined;
@@ -80,9 +82,13 @@ export function CollapsibleSection({
     actionsLayout = 'inline',
     fill = false,
     bleed = false,
-    className = fill
-        ? baseCardVariants({ flex: 'grow', marginBottom: 'none', ui: 'dashkit' })
-        : baseCardVariants({ ui: 'dashkit' }),
+    stickyHeader = false,
+    className = baseCardVariants({
+        flex: fill ? 'grow' : 'default',
+        marginBottom: fill ? 'none' : 'default',
+        ui: 'dashkit',
+        variant: 'section',
+    }),
     titleClassName,
     sectionClassName,
 }: CollapsibleSectionProps) {
@@ -102,13 +108,13 @@ export function CollapsibleSection({
             >
                 {belowTitle ? (
                     <div className="flex min-w-0 flex-col gap-2">
-                        <h2 id={headingId} className="m-0 text-lg font-normal text-white">
+                        <h2 id={headingId} className="section-title">
                             {title}
                         </h2>
                         {belowTitle}
                     </div>
                 ) : (
-                    <h2 id={headingId} className="m-0 text-lg font-normal text-white">
+                    <h2 id={headingId} className="section-title">
                         {title}
                     </h2>
                 )}
@@ -142,7 +148,12 @@ export function CollapsibleSection({
                 )}
             </div>
             <div className={bodyVariants({ fill, open: isOpen })}>
-                <div className={bodyClipVariants({ bleed, fill })}>
+                <div
+                    className={bodyClipVariants({
+                        fill,
+                        overflow: bleed ? 'visible' : stickyHeader ? 'clip' : 'hidden',
+                    })}
+                >
                     <div className={className}>{children}</div>
                 </div>
             </div>

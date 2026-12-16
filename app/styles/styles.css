@@ -7,6 +7,13 @@
    mark app overrides. */
 @tailwind base;
 
+/* Keep the same number of columns and characters per row as wide screens grow. */
+@media screen {
+    :root {
+        font-size: clamp(100%, 1.05vw, 170%);
+    }
+}
+
 /* App body base — dashkit set body font/size/color/bg via SCSS vars; Preflight ships stock defaults, so
    restore them explicitly. */
 body {
@@ -49,9 +56,10 @@ h5,
 h6 {
     font-weight: 500;
     line-height: 1.1;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
 }
 h1 {
+    letter-spacing: -0.035em;
     margin-bottom: 1.125rem;
     font-size: 1.5rem;
 }
@@ -61,6 +69,7 @@ h1 {
     }
 }
 h2 {
+    letter-spacing: -0.02em;
     margin-bottom: 1.125rem;
     font-size: 1.25rem;
 }
@@ -148,11 +157,11 @@ sup {
     top: -0.5em;
 }
 
-/* Dashkit hr — solid #282d2b 1px line; Preflight/Reboot render border-top currentColor at .25 opacity. */
+/* Dashkit hr — solid 1px line; Preflight/Reboot render border-top currentColor at .25 opacity. */
 hr {
     height: 1px;
     margin: 1rem 0;
-    color: #282d2b;
+    color: theme('colors.dark.border');
     background-color: currentColor;
     border: 0;
     opacity: 1;
@@ -164,8 +173,8 @@ pre {
     padding: 0.33rem;
     border-radius: 0.375rem;
     font-size: 87.5%;
-    color: #fff;
-    background-color: #141816;
+    color: var(--foreground);
+    background-color: theme('colors.dark.background');
 }
 code {
     word-wrap: break-word;
@@ -179,13 +188,14 @@ pre {
 /* Bootstrap chrome Preflight has no equivalent for. */
 mark {
     padding: 0.2em;
-    background-color: #fcf8e3;
+    color: var(--foreground);
+    background-color: rgb(var(--ui-warning) / 0.18);
 }
 kbd {
     padding: 0.2rem 0.4rem;
     font-size: 0.875em;
-    color: #fff;
-    background-color: #212529;
+    color: var(--foreground);
+    background-color: theme('colors.heavy-metal.800');
     border-radius: 0.2rem;
 }
 kbd kbd {
@@ -194,26 +204,29 @@ kbd kbd {
     font-weight: 700;
 }
 
-/* Dashkit link overrides — $link-color $primary-dark (#33a382), text-decoration none. Preflight/Reboot
-   default link color is #0d6efd (blue) with underline. The a:not([href]):not([class]) rule is a Bootstrap
-   Reboot delta: keep href-less, class-less anchors at inherit (styles.css colors every other <a>). */
 a {
-    color: #33a382;
+    color: var(--accent);
     text-decoration: none;
+    text-underline-offset: 3px;
 }
 a:hover {
-    color: #2b8a6e;
-    text-decoration: none;
+    color: theme('colors.dark.accent-hover');
+}
+p a[href],
+a[href]:focus-visible,
+a[href]:hover {
+    text-decoration-line: underline;
 }
 a:not([href]):not([class]),
 a:not([href]):not([class]):hover {
     color: inherit;
     text-decoration: none;
 }
-/* Dashkit `_type.scss` focus-outline removal on links/buttons; without it the UA blue ring leaks. */
-a:focus,
-button:focus {
-    outline: none !important;
+a:focus-visible,
+button:focus-visible,
+:where(input, textarea, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
 /* Preflight strips the UA button box model (transparent bg, color:inherit, padding:0, border-width:0);
@@ -265,7 +278,7 @@ legend + * {
 caption {
     padding-top: 1rem;
     padding-bottom: 1rem;
-    color: #698582;
+    color: theme('colors.muted');
     text-align: left;
 }
 table {
@@ -281,17 +294,21 @@ tr {
 }
 
 :root {
-    --background: oklch(21.6% 0.0081 169.6);
-    --foreground: oklch(1 0 0);
-    --accent: #13d89b;
-    --card-border: #111;
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --border: oklch(0.922 0 0);
+    --background: theme('colors.dark.background');
+    --foreground: theme('colors.dark.foreground');
+    --accent: theme('colors.accent.DEFAULT');
+    --section-gap: theme('spacing.8');
+    --label-width: clamp(5.25rem, 20%, 15rem);
+    --border: theme('colors.outer-space.800');
 
     /* Storybook canvas swatches; --background doubles as the dark swatch. */
-    --sb-bg-card: #1e2423;
-    --sb-bg-light: oklch(96.5% 0.005 86);
+    --sb-bg-card: theme('colors.dk.gray-800-dark');
+}
+
+@screen lg {
+    :root {
+        --section-gap: theme('spacing.10');
+    }
 }
 
 /* User-chosen: keep Bootstrap smooth scrolling (Preflight leaves scroll-behavior:auto). */
@@ -356,7 +373,8 @@ tr {
     @media (prefers-reduced-motion: reduce) {
         .spinner-border,
         .spinner-grow {
-            animation-duration: 1.5s;
+            animation: none;
+            opacity: 1;
         }
     }
 }
@@ -381,6 +399,59 @@ tr {
 }
 
 @layer components {
+    .page-title {
+        @apply m-0 font-[575] leading-none tracking-[-0.04em] text-white;
+    }
+
+    .eyebrow {
+        @apply text-xs font-medium uppercase tracking-wider text-muted;
+    }
+
+    .metric {
+        @apply text-3xl font-medium tabular-nums leading-none tracking-[-0.045em] md:text-4xl md:leading-none;
+    }
+
+    .field-label {
+        @apply text-sm leading-5 text-muted;
+    }
+
+    .data-value {
+        @apply text-sm font-[450] tabular-nums;
+    }
+
+    .section-title {
+        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.03em] text-white md:text-xl;
+    }
+}
+
+@layer utilities {
+    .column-heading {
+        @apply bg-dark-background text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.06em] text-outer-space-300 lg:text-xs;
+    }
+
+    .table-rule {
+        @apply border-b border-solid border-white/40;
+    }
+
+    .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
+        background-color: theme('colors.outer-space.900');
+    }
+
+    .data-row:where(:not([data-section])) {
+        @apply focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight;
+    }
+
+    .data-row[data-state='selected'] {
+        @apply bg-heavy-metal-800 shadow-[inset_2px_0_var(--accent)];
+    }
+
+    .row-highlight {
+        background-color: color-mix(in srgb, var(--foreground) 7%, theme('colors.outer-space.900'));
+        box-shadow: inset 2px 0 theme('colors.outer-space.700');
+    }
+}
+
+@layer components {
     .zigzag {
         mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/21px 100%;
     }
@@ -389,49 +460,30 @@ tr {
 /* toggled imperatively in Address.tsx to highlight identical addresses on hover */
 @layer components {
     .address-highlight {
-        @apply box-border rounded outline outline-1 outline-dashed outline-dk-primary-dark;
+        @apply box-border rounded outline outline-dashed outline-1 outline-dk-primary-dark;
     }
 }
 
-/* ported as is from _solana.scss; styles the chart.js external tooltip
-   built at runtime in LiveTransactionStatsCard (#chartjs-tooltip) */
+/* Chart.js renders its tooltip outside the React tree. */
 @layer components {
     #chartjs-tooltip {
-        opacity: 1;
         position: absolute;
-        transition: all 0.1s ease;
-        pointer-events: none;
-        transform: translate(-50%, -105%);
-    }
-    #chartjs-tooltip div.content {
-        font-size: 12px;
-        color: white;
-        margin: 0px;
-        background: rgba(0, 0, 0, 0.9);
+        z-index: 50;
+        width: max-content;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
         border-radius: 4px;
+        background: var(--background);
+        color: theme('colors.muted');
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
         text-align: center;
-        overflow: hidden;
+        pointer-events: none;
+        transform: translateX(-50%);
     }
-    #chartjs-tooltip div.label {
-        padding: 10px;
-        background: #111;
-    }
-    #chartjs-tooltip div.value {
-        padding: 10px;
-        background: black;
-        border-bottom: 1px solid #333;
-    }
-    #chartjs-tooltip:after {
-        display: block;
-        position: relative;
-        width: 0;
-        height: 0;
-        left: 50%;
-        top: -1px;
-        border-right: 10px solid transparent;
-        border-top: 10px solid #111;
-        border-left: 10px solid transparent;
-        transform: translate(-50%, 0);
-        content: '';
+
+    #chartjs-tooltip .value {
+        color: var(--accent);
+        font-weight: 500;
     }
 }

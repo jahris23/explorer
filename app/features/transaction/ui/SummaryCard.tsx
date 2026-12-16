@@ -217,7 +217,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             label: 'Status',
             value: (
                 <>
-                    <Badge ui="dashkit" variant={statusClass}>
+                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3">
                         {statusText}
                     </Badge>
                     {errorReason && (
@@ -234,7 +234,11 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             valueClassName: 'flex-wrap items-center gap-x-3 gap-y-2',
         },
         { label: 'Confirmation', value: <TextValue mono={false}>{statusFinality}</TextValue> },
-        { label: 'Signature', value: <Signature signature={signature} alignItems="start" noTruncate /> },
+        {
+            className: 'border-t border-t-outer-space-800',
+            label: 'Signature',
+            value: <Signature signature={signature} alignItems="start" className="text-balance break-all" noTruncate />,
+        },
         blockTime !== undefined && {
             label: 'Timestamp',
             value: <Timestamp unixTimestamp={blockTime} />,
@@ -263,7 +267,11 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             ),
             value: <TextValue>{blockhash}</TextValue>,
         },
-        fee !== undefined && { label: 'Fee', value: <SolBalance lamports={fee} /> },
+        fee !== undefined && {
+            className: 'border-t border-t-outer-space-800',
+            label: 'Fee',
+            value: <SolBalance lamports={fee} />,
+        },
         fee !== undefined &&
             feeProjections !== undefined && {
                 label: (
@@ -275,13 +283,13 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             },
         costUnits !== undefined && {
             label: 'Transaction cost',
-            value: <TextValue mono={false}>{costUnits.toLocaleString('en-US')}</TextValue>,
+            value: <TextValue>{costUnits.toLocaleString('en-US')}</TextValue>,
         },
         computeUnitsConsumed !== undefined &&
             reservedCUs !== undefined && {
                 label: 'CUs Consumed / Limit',
                 value: (
-                    <TextValue mono={false}>
+                    <TextValue>
                         {computeUnitsConsumed.toLocaleString('en-US')} / {reservedCUs.toLocaleString('en-US')}
                     </TextValue>
                 ),
@@ -289,7 +297,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
         computeUnitsConsumed !== undefined &&
             reservedCUs === undefined && {
                 label: 'CUs Consumed',
-                value: <TextValue mono={false}>{computeUnitsConsumed.toLocaleString('en-US')}</TextValue>,
+                value: <TextValue>{computeUnitsConsumed.toLocaleString('en-US')}</TextValue>,
             },
         v1ResourceLimits && {
             label: (
@@ -308,6 +316,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             value: <TextValue>{v1ResourceLimits.heapSizeBytes.toLocaleString('en-US')}</TextValue>,
         },
         version !== undefined && {
+            className: 'border-t border-t-outer-space-800',
             label: 'Transaction Version',
             value: formatTransactionVersion(version),
             valueClassName: 'uppercase',
@@ -320,7 +329,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             ),
             value: (
                 <>
-                    {rawTransaction.serializedSize.toLocaleString('en-US')} bytes
+                    <span className="font-mono">{rawTransaction.serializedSize.toLocaleString('en-US')} bytes</span>
                     {/* No over-limit styling here, unlike the inspector: a transaction that landed is
                         necessarily within the limit. The cap is context for headroom. */}
                     <span className="text-outer-space-300">

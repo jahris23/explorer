@@ -15,18 +15,18 @@ describe('PageLayout', () => {
         expect(screen.getByText('block')).toBeInTheDocument();
     });
 
-    it('should apply the default shell padding and max-width', () => {
+    it('should match the dashboard width and gutters', () => {
         render(<PageLayout data-testid="layout">content</PageLayout>);
         const root = screen.getByTestId('layout');
 
-        expect(root).toHaveClass('mx-auto', 'flex', 'flex-col', 'px-4', 'lg:px-6', 'pt-3', 'lg:pt-5');
-        expect(root).toHaveClass('max-w-5xl');
+        expect(root).toHaveClass('mx-auto', 'w-full', 'flex', 'flex-col', 'pt-section');
+        expect(root).toHaveClass('px-4', 'sm:px-5', 'md:px-6', 'lg:px-8', 'xl:px-10', 'xxl:px-12', 'max-w-[87.5rem]');
     });
 
     it('should not own the between-blocks rhythm (that lives in PageSections)', () => {
         render(<PageLayout data-testid="layout">content</PageLayout>);
 
-        expect(screen.getByTestId('layout')).not.toHaveClass('space-y-9', 'lg:space-y-12');
+        expect(screen.getByTestId('layout')).not.toHaveClass('space-y-section');
     });
 
     it('should span the parent when width is full', () => {
@@ -38,7 +38,7 @@ describe('PageLayout', () => {
         const root = screen.getByTestId('layout');
 
         expect(root).toHaveClass('max-w-none');
-        expect(root).not.toHaveClass('max-w-5xl');
+        expect(root).not.toHaveClass('max-w-[87.5rem]');
     });
 
     it('should merge a custom className and forward arbitrary props', () => {

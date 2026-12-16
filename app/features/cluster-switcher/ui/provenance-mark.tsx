@@ -3,10 +3,12 @@
 import { getOwn } from '@shared/lib/object';
 import { AlertTriangle, CheckCircle } from 'react-feather';
 
+import { themeColor } from '@/app/styles/palette';
+
 import type { EndpointProvenance } from '../lib/endpoint-provenance';
 
-export const KNOWN_COLOUR = '#1dd79b';
-export const UNKNOWN_COLOUR = '#e08214';
+export const KNOWN_COLOUR = themeColor('success');
+export const UNKNOWN_COLOUR = themeColor('warning');
 
 const MARK_LABEL_CLASSES = 'text-[10px] font-medium uppercase tracking-[0.12em]';
 

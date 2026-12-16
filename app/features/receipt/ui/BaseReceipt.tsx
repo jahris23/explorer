@@ -266,7 +266,7 @@ export function NoReceipt({
     }, [countdown, onRedirect]);
 
     return (
-        <PageContainer className="flex min-h-[90vh] flex-col items-center justify-center gap-6 px-5 py-10">
+        <PageContainer className="flex min-h-[90vh] flex-col items-center justify-center gap-6 py-10">
             <BlurredCircle />
 
             <div className="w-full max-w-lg">

@@ -102,6 +102,12 @@ export function clusterUrl(selection: ClusterSelection): string {
         case Cluster.Devnet:
             return process.env.NEXT_PUBLIC_DEVNET_RPC_URL || modifyUrl(DEVNET_URL);
         case Cluster.Mainnet:
+            // Private preview aliases each have their own login cookie.
+            if (process.env.NEXT_PUBLIC_MAINNET_RPC_URL === '/api/mainnet') {
+                return typeof window === 'undefined'
+                    ? modifyUrl(MAINNET_BETA_URL)
+                    : new URL('/api/mainnet', window.location.origin).href;
+            }
             return process.env.NEXT_PUBLIC_MAINNET_RPC_URL || modifyUrl(MAINNET_BETA_URL);
         case Cluster.Testnet:
             return process.env.NEXT_PUBLIC_TESTNET_RPC_URL || modifyUrl(TESTNET_URL);

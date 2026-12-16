@@ -1,129 +1,23 @@
 import type { Meta, StoryObj } from '@storybook-config/types';
-import React, { useEffect, useState } from 'react';
 
-import config, { dkColors } from '@/tailwind.config';
+import { DataState } from '@/app/shared/ui/DataState';
+import { KeyValue } from '@/app/shared/ui/key-value';
+import { PageHeader } from '@/app/shared/ui/page-layout';
+import { lightPalette, palette } from '@/app/styles/palette';
 
-// The :root custom properties from app/styles/styles.css. --tw-* internals are deliberately excluded.
-const CSS_VAR_TOKENS = [
-    '--background',
-    '--foreground',
-    '--accent',
-    '--card-border',
-    '--popover',
-    '--popover-foreground',
-    '--border',
-] as const;
-
-// next/font (Rubik) is exposed app-wide through this variable; see app/styles/index.ts.
-const FONT_VAR = '--explorer-default-font';
-// Only these weights are loaded by next/font (app/styles/index.ts) — others would render synthetic.
-const FONT_WEIGHTS = [
-    { label: 'Light', weight: 300 },
-    { label: 'Regular', weight: 400 },
-    { label: 'Bold', weight: 700 },
-] as const;
-
-type ColorScale = Record<string, string>;
-type ThemeExtend = {
-    colors: Record<string, string | ColorScale>;
-    boxShadow: Record<string, string>;
-    borderRadius: Record<string, string>;
-    fontSize: Record<string, string>;
-    spacing: Record<string, string>;
-};
-// tailwind.config keeps these inline under theme.extend; read them straight off the config object
-// so this story stays in sync with the single source of truth.
-const extend = config.theme?.extend as unknown as ThemeExtend;
-
-const BOX = { borderRadius: '0.375rem', flexShrink: 0, height: '3rem', width: '3rem' } as const;
-
-function TokenRow({ preview, label, value }: { preview: React.ReactNode; label: string; value: string }) {
-    return (
-        <div className="flex items-center gap-3">
-            {preview}
-            <div className="flex flex-col gap-0.5" style={{ minWidth: 0 }}>
-                <code className="text-dk-sm text-dk-white">{label}</code>
-                <span className="text-dk-xs text-dk-gray-600" style={{ overflowWrap: 'anywhere' }}>
-                    {value || '—'}
-                </span>
-            </div>
-        </div>
-    );
-}
-
-function ColorBox({ color }: { color: string }) {
-    return <div aria-hidden style={{ ...BOX, background: color, border: '1px solid #282d2b' }} />;
-}
-
-function Grid({ children }: { children: React.ReactNode }) {
-    return <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</div>;
-}
-
-function flattenColors(colors: Record<string, string | ColorScale>): { label: string; color: string }[] {
-    return Object.entries(colors).flatMap(([name, value]) =>
-        typeof value === 'string'
-            ? [{ color: value, label: name }]
-            : Object.entries(value).map(([shade, color]) => ({
-                  color,
-                  label: shade === 'DEFAULT' ? name : `${name}-${shade}`,
-              })),
-    );
-}
-
-// Swatch fill is driven by `var(--token)` so it reflects the live CSS variable; the label
-// shows the value resolved off :root at runtime.
-function CssVariablesPalette() {
-    const [values, setValues] = useState<Record<string, string>>({});
-    useEffect(() => {
-        const root = getComputedStyle(document.documentElement);
-        setValues(Object.fromEntries(CSS_VAR_TOKENS.map(t => [t, root.getPropertyValue(t).trim()])));
-    }, []);
-    return (
-        <Grid>
-            {CSS_VAR_TOKENS.map(token => (
-                <TokenRow
-                    key={token}
-                    preview={<ColorBox color={`var(${token})`} />}
-                    label={token}
-                    value={values[token] ?? ''}
-                />
-            ))}
-        </Grid>
-    );
-}
-
-function TypographyPalette() {
-    const [font, setFont] = useState('');
-    useEffect(() => {
-        setFont(getComputedStyle(document.documentElement).getPropertyValue(FONT_VAR).trim());
-    }, []);
-    return (
-        <div className="flex flex-col gap-3" style={{ color: '#fff', fontFamily: `var(${FONT_VAR})` }}>
-            <div className="flex flex-col gap-0.5">
-                <code className="text-dk-sm text-dk-white">{FONT_VAR}</code>
-                <span className="text-dk-xs text-dk-gray-600" style={{ overflowWrap: 'anywhere' }}>
-                    {font || '—'}
-                </span>
-            </div>
-            {FONT_WEIGHTS.map(({ label, weight }) => (
-                <div key={weight} className="flex flex-col gap-0.5">
-                    <span className="text-dk-xs text-dk-gray-600">
-                        {label} · {weight}
-                    </span>
-                    <div style={{ fontSize: '1.5rem', fontWeight: weight }}>
-                        The quick brown fox jumps over the lazy dog
-                    </div>
-                </div>
-            ))}
-        </div>
-    );
-}
+import { Badge } from './badge';
+import { Button } from './button';
+import { Input } from './input';
 
 const meta: Meta = {
     parameters: {
         a11y: { test: 'error' },
         docs: {
             canvas: { sourceState: 'none' },
+            description: {
+                component:
+                    'Use mint for actions, focus and live data. Pair status colors with words. Switch the canvas background to check both themes.',
+            },
         },
     },
     tags: ['autodocs', 'test'],
@@ -133,119 +27,73 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const CssVariables: Story = {
-    render: () => <CssVariablesPalette />,
+export const Foundation: Story = {
+    render: () => (
+        <div className="grid gap-6 sm:grid-cols-2">
+            {Object.entries({ Dark: palette, Light: lightPalette }).map(([mode, theme]) => (
+                <section key={mode} className="p-4" style={{ backgroundColor: theme.canvas, color: theme.text }}>
+                    <h2 className="mb-3 text-base">{mode}</h2>
+                    {Object.entries(theme).map(([name, value]) => (
+                        <div key={name} className="flex items-center gap-3 py-1 text-sm">
+                            <span
+                                aria-hidden
+                                className="size-5 rounded-sm border"
+                                style={{ backgroundColor: value, borderColor: theme.border }}
+                            />
+                            {name}
+                            <code className="ml-auto bg-transparent p-0" style={{ color: theme.muted }}>
+                                {value}
+                            </code>
+                        </div>
+                    ))}
+                </section>
+            ))}
+        </div>
+    ),
 };
 
 export const FontFamily: Story = {
-    name: 'Typography / font family',
-    render: () => <TypographyPalette />,
-};
-
-export const DashkitColors: Story = {
-    name: 'Colors / dk-* tokens',
     render: () => (
-        <Grid>
-            {Object.entries(dkColors).map(([name, value]) => (
-                <TokenRow key={name} preview={<ColorBox color={value} />} label={`dk-${name}`} value={value} />
-            ))}
-        </Grid>
+        <>
+            <PageHeader eyebrow="Details" title="Block" />
+            <h2 className="section-title">Processed transactions</h2>
+            <div className="metric my-3">12,856</div>
+            <KeyValue label="Slot">
+                <span className="font-mono">482,208,807</span>
+            </KeyValue>
+            <KeyValue label="Compute units">15,555,669</KeyValue>
+        </>
     ),
 };
 
-export const ThemeColors: Story = {
-    name: 'Colors / theme (OKLCH)',
+export const Controls: Story = {
     render: () => (
-        <Grid>
-            {flattenColors(Object.fromEntries(Object.entries(extend.colors).filter(([k]) => k !== 'dk'))).map(
-                ({ label, color }) => (
-                    <TokenRow key={label} preview={<ColorBox color={color} />} label={label} value={color} />
-                ),
-            )}
-        </Grid>
-    ),
-};
-
-export const BorderRadii: Story = {
-    name: 'Styles / border radius',
-    render: () => (
-        <Grid>
-            {Object.entries(extend.borderRadius).map(([name, value]) => (
-                <TokenRow
-                    key={name}
-                    preview={
-                        <div
-                            aria-hidden
-                            style={{ ...BOX, background: '#1e2423', border: '1px solid #282d2b', borderRadius: value }}
-                        />
-                    }
-                    label={name}
-                    value={value}
-                />
-            ))}
-        </Grid>
-    ),
-};
-
-export const Shadows: Story = {
-    name: 'Styles / box shadow',
-    render: () => (
-        <Grid>
-            {Object.entries(extend.boxShadow).map(([name, value]) => (
-                <TokenRow
-                    key={name}
-                    preview={<div aria-hidden style={{ ...BOX, background: '#1e2423', boxShadow: value }} />}
-                    label={name}
-                    value={value}
-                />
-            ))}
-        </Grid>
-    ),
-};
-
-export const FontSizes: Story = {
-    name: 'Styles / font size',
-    render: () => (
-        <Grid>
-            {Object.entries(extend.fontSize).map(([name, value]) => (
-                <TokenRow
-                    key={name}
-                    preview={
-                        <div style={{ color: '#fff', flexShrink: 0, fontSize: value, lineHeight: 1, width: '3rem' }}>
-                            Aa
-                        </div>
-                    }
-                    label={name}
-                    value={value}
-                />
-            ))}
-        </Grid>
-    ),
-};
-
-export const Spacing: Story = {
-    name: 'Styles / spacing',
-    render: () => (
-        <div className="flex flex-col gap-3">
-            {Object.entries(extend.spacing).map(([name, value]) => (
-                <TokenRow
-                    key={name}
-                    preview={
-                        <div
-                            aria-hidden
-                            style={{
-                                background: '#13d89b',
-                                borderRadius: '2px',
-                                flexShrink: 0,
-                                height: '1rem',
-                                width: value,
-                            }}
-                        />
-                    }
-                    label={name}
-                    value={value}
-                />
-            ))}
+        <div className="flex flex-wrap items-center gap-3">
+            <Button active aria-pressed>
+                30m
+            </Button>
+            <Button aria-pressed={false}>2h</Button>
+            <Button disabled>Refresh</Button>
+            <Badge ui="dashkit" tone="dot" variant="success">
+                Success
+            </Badge>
+            <Badge ui="dashkit" tone="dot" variant="warning">
+                Failed
+            </Badge>
+            <Input className="max-w-56" aria-label="Slot" placeholder="Slot" />
+            <Input className="max-w-56" aria-label="Invalid slot" aria-invalid defaultValue="-1" />
         </div>
+    ),
+};
+
+export const States: Story = {
+    render: () => (
+        <>
+            <DataState variant="loading">Loading transactions</DataState>
+            <DataState>No transactions found</DataState>
+            <DataState variant="error" retry={() => {}}>
+                Failed to fetch transactions
+            </DataState>
+        </>
     ),
 };

@@ -23,7 +23,7 @@ const LABELS = {
 } as const;
 
 const cardVariants = cva(
-    'flex w-full items-center justify-between gap-[7px] border border-[#000000] bg-[#282D2B] px-3 py-2 shadow-[3px_12px_24px_0px_rgba(20,24,22,0.5)]',
+    'flex w-full items-center justify-between gap-[7px] border border-outer-space-800 bg-outer-space-900 px-3 py-2',
     {
         defaultVariants: {
             clickable: false,
@@ -31,7 +31,7 @@ const cardVariants = cva(
         },
         variants: {
             clickable: {
-                true: 'cursor-pointer hover:bg-[#2A2F2D]',
+                true: 'cursor-pointer hover:bg-heavy-metal-800',
             },
             disabled: {
                 true: 'opacity-50 cursor-not-allowed',

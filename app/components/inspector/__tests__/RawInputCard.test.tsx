@@ -69,7 +69,12 @@ describe('RawInput', () => {
             'Input must be base58/base64 encoded or a valid account address',
         );
 
-        fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+        expect(input).toHaveAccessibleDescription('Input must be base58/base64 encoded or a valid account address');
+        const clear = screen.getByRole('button', { name: 'Clear' });
+        clear.focus();
+        fireEvent.click(clear);
+        expect(input).toHaveFocus();
+        expect(input).not.toHaveAttribute('aria-describedby');
         expect(input.value).toBe('');
         expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
         expect(screen.queryByRole('alert')).toBeNull();

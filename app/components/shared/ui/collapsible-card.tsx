@@ -24,6 +24,7 @@ export const CollapsibleCard = forwardRef<HTMLDivElement, CollapsibleCardProps>(
             <BaseCard
                 ref={ref}
                 ui="dashkit"
+                variant="table"
                 className={className}
                 style={{ scrollMarginTop: 'var(--sticky-header-height, 0px)' }}
             >
@@ -75,7 +76,7 @@ export const CollapsibleCard = forwardRef<HTMLDivElement, CollapsibleCardProps>(
 );
 CollapsibleCard.displayName = 'CollapsibleCard';
 
-const headerVariants = cva('gap-2', {
+const headerVariants = cva('gap-3 bg-outer-space-900', {
     defaultVariants: { density: 'default' },
     variants: {
         density: {

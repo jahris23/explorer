@@ -24,7 +24,9 @@ export function RawDataSizeField({ state, filename }: { state: RowTransactionSta
                     <PopoverTrigger asChild>
                         <Button variant="ghost" size="inline" className={ROW_BASELINE}>
                             <Code size={14} />
-                            <span>{state.messageBytes.length.toLocaleString('en-US')}</span>
+                            <span className="font-mono font-normal tabular-nums">
+                                {state.messageBytes.length.toLocaleString('en-US')}
+                            </span>
                         </Button>
                     </PopoverTrigger>
                     <PopoverContent className="w-auto !rounded-lg border-none p-0" align="end">

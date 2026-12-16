@@ -17,11 +17,8 @@ const HEADERS = [
     { label: '% Change' },
 ];
 
-// Address takes the slack (`1fr`); the numeric columns are capped so long balances can't squeeze the
-// address column to nothing. Header and rows share this template so columns stay aligned. Inline (not a
-// `grid-cols-[…]` class) so the Storybook JIT can't purge it.
 const GRID_TEMPLATE: React.CSSProperties = {
-    gridTemplateColumns: 'minmax(0,1fr) minmax(auto,4rem) minmax(auto,6.5rem) minmax(auto,8.5rem) minmax(auto,7.5rem)',
+    gridTemplateColumns: 'minmax(0,3fr) 4rem minmax(6.5rem,1fr) minmax(8.5rem,1fr) minmax(7.5rem,1fr)',
 };
 
 // Share of the pre-reward balance that this reward moved.
@@ -52,7 +49,7 @@ export function BlockRewardsCard({ block }: { block: BlockData }) {
     const visible = rewards.slice(0, displayed);
 
     return (
-        <DataListCard title="Block Rewards" breakpoint="md">
+        <DataListCard title="Block Rewards" breakpoint="md" stickyHeader>
             <div className="text-sm text-white">
                 <GridHeaderRow headers={HEADERS} style={GRID_TEMPLATE} rightAlignFrom={2} />
 

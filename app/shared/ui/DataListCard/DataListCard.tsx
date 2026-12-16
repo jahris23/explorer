@@ -1,31 +1,27 @@
 'use client';
 
 import { getOwn } from '@shared/lib/object';
+import { cva } from 'class-variance-authority';
 import { createContext, forwardRef, type ReactNode, useContext } from 'react';
 
 import { CollapsibleSection } from '@/app/components/shared/ui/collapsible-section';
 import { cn } from '@/app/components/shared/utils';
 
-// Shared responsive "list card": a framed table on desktop that becomes a stack of per-item cards on
+// Shared responsive "list card": a ruled table on desktop that becomes a stack of per-item cards on
 // mobile. `DataListCard` owns the outer frame, `DataListRow` owns each row's chrome; the inner row
 // layout (grid / flex / KeyValue) stays with the caller. Breakpoint is a prop (both variants ship as
 // static strings) because Tailwind's JIT can't interpolate `${bp}:` — `lg` for address/tx/inspector,
 // `md` for the block grids.
 export type ListBreakpoint = 'md' | 'lg';
 
-// No surface on mobile (the rows are their own cards), a dashkit card at/above the breakpoint. Section
-// spacing is owned by the page layout, so no margin here — a caller that needs one passes `className`.
-const SECTION_FRAME: Record<ListBreakpoint, string> = {
-    lg: 'overflow-hidden rounded-lg border-0 bg-transparent lg:border lg:border-solid lg:border-outer-space-800 lg:bg-dk-gray-800-dark lg:shadow-dk-card',
-    md: 'overflow-hidden rounded-lg border-0 bg-transparent md:border md:border-solid md:border-outer-space-800 md:bg-dk-gray-800-dark md:shadow-dk-card',
+const ROW_CHROME: Record<ListBreakpoint, string> = {
+    lg: 'lg:mb-0 lg:bg-transparent lg:row-stripe',
+    md: 'md:mb-0 md:bg-transparent md:row-stripe',
 };
 
-// A standalone card on mobile, reverting to a borderless bottom-divider row at/above the breakpoint.
-// Content padding stays with the caller (layouts differ per page).
-const ROW_CHROME: Record<ListBreakpoint, string> = {
-    lg: 'mb-2 rounded-lg border border-solid border-outer-space-800 bg-dk-gray-800-dark last:mb-0 lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-solid lg:border-white/10 lg:bg-transparent lg:last:border-b-0',
-    md: 'mb-2 rounded-lg border border-solid border-outer-space-800 bg-dk-gray-800-dark last:mb-0 md:mb-0 md:rounded-none md:border-0 md:border-b md:border-solid md:border-white/10 md:bg-transparent md:last:border-b-0',
-};
+const listFrame = cva('bg-dark-background', {
+    variants: { stickyHeader: { false: 'overflow-hidden', true: 'overflow-clip' } },
+});
 
 const BreakpointContext = createContext<ListBreakpoint>('lg');
 
@@ -38,6 +34,7 @@ export function DataListCard({
     defaultExpanded,
     breakpoint = 'lg',
     header,
+    stickyHeader = false,
     footer,
     className,
     titleClassName,
@@ -53,6 +50,7 @@ export function DataListCard({
     breakpoint?: ListBreakpoint;
     /** Desktop column-header row, rendered above the rows (caller sets its own `hidden <bp>:grid`). */
     header?: ReactNode;
+    stickyHeader?: boolean;
     footer?: ReactNode;
     className?: string;
     titleClassName?: string;
@@ -67,8 +65,9 @@ export function DataListCard({
                 actions={actions}
                 belowTitle={belowTitle}
                 collapsible={collapsible}
+                stickyHeader={stickyHeader}
                 defaultExpanded={defaultExpanded}
-                className={cn(getOwn(SECTION_FRAME, breakpoint), className)}
+                className={cn(listFrame({ stickyHeader }), className)}
                 titleClassName={titleClassName}
                 sectionClassName={sectionClassName}
             >
@@ -86,7 +85,15 @@ export const DataListRow = forwardRef<
 >(function DataListRow({ className, onClick, children }, ref) {
     const breakpoint = useContext(BreakpointContext);
     return (
-        <div ref={ref} onClick={onClick} className={cn(getOwn(ROW_CHROME, breakpoint), className)}>
+        <div
+            ref={ref}
+            onClick={onClick}
+            className={cn(
+                'data-row mb-2 bg-outer-space-900 tabular-nums last:mb-0',
+                getOwn(ROW_CHROME, breakpoint),
+                className,
+            )}
+        >
             {children}
         </div>
     );

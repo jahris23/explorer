@@ -12,7 +12,7 @@ export function Epoch({ epoch, link }: Props) {
     return (
         <span className="font-mono">
             {link ? (
-                <Copyable text={epoch.toString()}>
+                <Copyable text={epoch.toString()} noun="epoch">
                     <Link href={epochPath}>{epoch.toLocaleString('en-US')}</Link>
                 </Copyable>
             ) : (

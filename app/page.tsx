@@ -29,12 +29,10 @@ import { StakingSection } from './components/StakingSection';
 export default function Page() {
     return (
         <StatsProvider>
-            {/* The top padding doubles the transaction page's; the bottom one adds to the root layout's 24px so the last
-                section ends 80px above the footer, as on the other pages. */}
-            <PageContainer className="flex flex-col gap-9 pb-14 pt-6 lg:pt-10">
+            <PageContainer className="flex flex-col gap-section pb-14 pt-section">
                 <StakingSection />
 
-                <div className="grid gap-x-6 gap-y-9 md:grid-cols-2">
+                <div className="grid gap-x-6 gap-y-section md:grid-cols-2">
                     <StatsCardBody />
                     <LiveTransactionStatsCard />
                 </div>
