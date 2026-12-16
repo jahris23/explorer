@@ -24,6 +24,7 @@ import { Button } from '@/app/components/shared/ui/button';
 import { ExternalLink } from '@/app/components/shared/ui/external-link';
 import { useReducedMotion } from '@/app/shared/lib/use-reduced-motion';
 import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
+import { palette } from '@/app/styles/palette';
 
 Chart.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -45,10 +46,6 @@ const SERIES_INFO = {
 // A time tick under every fifth bar: six per series, an hour apart on 6h and five minutes apart on 30m. The latest
 // bar reads "now", by the TPS scale on the right.
 const BARS_PER_TICK = 5;
-// The canvas needs the colour value of the surrounding `outer-space-300` labels.
-const TICK_COLOR = '#b4b4b4';
-// The hovered bar's time takes the primary text colour, white, as the values in the card do.
-const HOVERED_TICK_COLOR = '#ffffff';
 // The space between bars, drawn as a transparent right border: each bar fills its whole slot, so the first one starts
 // at the canvas edge, in line with the text above and below the chart.
 const BAR_GAP = 2;
@@ -157,32 +154,31 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartO
                     // The hovered bar's own time is drawn over these by `TIME_SCALE_PLUGIN`.
                     callback: (_value, index) =>
                         index === BAR_COUNT - 1 || index % BARS_PER_TICK === 0 ? barTime(index, minutesPerBar) : '',
-                    color: TICK_COLOR,
+                    color: palette.muted,
                     display: true,
                     font: {
-                        size: 10,
+                        size: 11,
                     },
                     maxRotation: 0,
                 },
             },
             y: {
                 grid: {
-                    color: '#2b2b2b',
+                    color: palette.divider,
                     tickColor: 'transparent',
                 },
                 min: 0,
                 position: 'right',
                 suggestedMax: historyMaxTps,
                 ticks: {
-                    color: TICK_COLOR,
+                    color: palette.muted,
                     count: 5,
                     display: true,
                     font: {
-                        size: 10,
+                        size: 11,
                     },
                     precision: 0,
                     stepSize: 500,
-                    textStrokeColor: '#EEE',
                 },
             },
         },
@@ -198,7 +194,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
     const { perfHistory, avgTps, historyMaxTps } = performanceInfo;
     const averageTps = Math.round(avgTps != null ? avgTps : 0.0).toLocaleString('en-US');
     const transactionCount = <AnimatedTransactionCount info={performanceInfo} />;
-    const { minutesPerBar } = getOwn(SERIES_INFO, series);
+    const { interval, minutesPerBar } = getOwn(SERIES_INFO, series);
     // A node with less history than the interval returns fewer bars; the empty slots in front keep the axis at the
     // full interval instead of stretching the bars it has across it.
     const seriesData = padStart(getOwn(perfHistory, series), BAR_COUNT);
@@ -214,14 +210,14 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
     const chartData: ChartData<'bar'> = {
         datasets: [
             {
-                backgroundColor: '#bdbdbd',
+                backgroundColor: palette.series,
                 barPercentage: 1,
                 borderColor: 'transparent',
                 borderSkipped: false,
                 borderWidth: { bottom: 0, left: 0, right: BAR_GAP, top: 0 },
                 categoryPercentage: 1,
                 data: seriesData.map(val => (val === undefined ? null : val || 0)),
-                hoverBackgroundColor: '#ffffff',
+                hoverBackgroundColor: palette.hover,
                 hoverBorderColor: 'transparent',
             },
         ],
@@ -234,7 +230,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
             <KeyValue label="Transaction count" labelWidth={STATS_LABEL_WIDTH}>
                 <TextValue mono={false}>{transactionCount}</TextValue>
             </KeyValue>
-            <KeyValue label="Transactions per second (TPS)" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Transactions per second (TPS)" labelWidth={STATS_LABEL_WIDTH} valueClassName="text-accent">
                 <TextValue mono={false}>{averageTps}</TextValue>
             </KeyValue>
 
@@ -247,7 +243,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                             <Button
                                 key={key}
                                 variant="outline"
-                                className="aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-black aria-pressed:hover:bg-white aria-pressed:hover:text-black"
+                                className="aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
                                 size="sm"
                                 aria-pressed={series === key}
                                 onClick={() => setSeries(key)}
@@ -263,6 +259,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                     into the row; the 120px floor keeps it readable if the cluster card comes up short. */}
                 <div id="perf-history" className="relative h-[200px] md:h-auto md:min-h-[120px] md:grow">
                     <Bar
+                        aria-label={`TPS history · ${interval}`}
                         className="absolute inset-0"
                         data={chartData}
                         options={chartOptions}
@@ -366,7 +363,7 @@ const TIME_SCALE_PLUGIN: Plugin<'bar'> = {
         ctx.clearRect(left - HOVERED_TIME_GAP, scale.top, textWidth + 2 * HOVERED_TIME_GAP, scale.height);
         renderText(ctx, text, 0, item.textOffset, item.font, {
             ...item.options,
-            color: HOVERED_TICK_COLOR,
+            color: palette.text,
             textAlign: 'left',
             translation: [left, y],
         });

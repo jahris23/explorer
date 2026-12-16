@@ -5,6 +5,7 @@ import { Bar } from 'react-chartjs-2';
 
 import { Logger } from '@/app/shared/lib/logger';
 import { baseCardVariants, CardBody } from '@/app/shared/ui/Card';
+import { palette } from '@/app/styles/palette';
 
 import { formatTooltipTitle, toInstructionCUDisplay } from '../lib/instruction-display';
 import type { InstructionCUData } from '../lib/types';
@@ -28,11 +29,10 @@ type ExtendedBarDataset = ChartData<'bar'>['datasets'][number] & {
     programName?: string | undefined;
 };
 
-function getInstructionColor(index: number): string | undefined {
-    const colors = ['#20D79B', '#19A97A', '#137C5A', '#0C503A', '#093A2A'];
+const INSTRUCTION_COLORS = [palette.series, '#358e78', palette.hover, '#619f94', '#83ceb5'];
 
-    // Use % to cycle through colors if there are more instructions than colors
-    return colors[index % colors.length];
+function getInstructionColor(index: number): string | undefined {
+    return INSTRUCTION_COLORS[index % INSTRUCTION_COLORS.length];
 }
 
 function useCUTooltipCleanup() {

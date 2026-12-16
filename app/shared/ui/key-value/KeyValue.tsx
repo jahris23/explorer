@@ -51,7 +51,9 @@ export function KeyValue({
     return (
         <div className={cn(rowVariants({ align, density, divider }), className)} {...rest}>
             <div className={cn(LABEL_CLASS, labelWidth)}>{label}</div>
-            <div className={cn('flex min-w-0 flex-1 text-sm [overflow-wrap:anywhere]', valueClassName)}>{children}</div>
+            <div className={cn('flex min-w-0 flex-1 text-sm tabular-nums [overflow-wrap:anywhere]', valueClassName)}>
+                {children}
+            </div>
             {trailing}
         </div>
     );

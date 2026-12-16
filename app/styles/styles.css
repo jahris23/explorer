@@ -194,21 +194,17 @@ kbd kbd {
     font-weight: 700;
 }
 
-/* Use the same colours for plain links and address links. */
 a {
-    color: theme('colors.dk.primary-dark');
-    text-decoration: underline;
-    text-decoration-color: #707070;
+    color: var(--accent);
+    text-decoration: none;
     text-underline-offset: 3px;
 }
 a:hover {
     color: theme('colors.dark.accent-hover');
-    text-decoration-color: currentColor;
 }
-nav a,
-a[data-slot="badge"],
-a:not([href]) {
-    text-decoration: none;
+p a[href],
+a[href]:hover {
+    text-decoration-line: underline;
 }
 a:not([href]):not([class]),
 a:not([href]):not([class]):hover {
@@ -287,7 +283,7 @@ tr {
 
 :root {
     --background: theme('colors.dark.background');
-    --foreground: oklch(1 0 0);
+    --foreground: theme('colors.dark.foreground');
     --accent: theme('colors.accent.DEFAULT');
     --card-border: #111;
     --popover: oklch(1 0 0);
@@ -394,17 +390,17 @@ tr {
 /* toggled imperatively in Address.tsx to highlight identical addresses on hover */
 @layer components {
     .address-highlight {
-        @apply box-border rounded outline outline-1 outline-dashed outline-dk-primary-dark;
+        @apply box-border rounded outline outline-dashed outline-1 outline-dk-primary-dark;
     }
 }
 
-/* ported as is from _solana.scss; styles the chart.js external tooltip
-   built at runtime in LiveTransactionStatsCard (#chartjs-tooltip) */
+/* Chart.js renders its tooltip outside the React tree. */
 @layer components {
     #chartjs-tooltip {
         opacity: 1;
         position: absolute;
-        transition: all 0.1s ease;
+        transition: opacity 0.1s ease;
+        font-variant-numeric: tabular-nums;
         pointer-events: none;
         transform: translate(-50%, -105%);
     }
@@ -412,19 +408,19 @@ tr {
         font-size: 12px;
         color: white;
         margin: 0px;
-        background: rgba(0, 0, 0, 0.9);
+        background: theme('colors.dark.background');
         border-radius: 4px;
         text-align: center;
         overflow: hidden;
     }
     #chartjs-tooltip div.label {
         padding: 10px;
-        background: #111;
+        background: theme('colors.heavy-metal.800');
     }
     #chartjs-tooltip div.value {
         padding: 10px;
-        background: black;
-        border-bottom: 1px solid #333;
+        color: var(--accent);
+        border-bottom: 1px solid theme('colors.dark.border');
     }
     #chartjs-tooltip:after {
         display: block;
@@ -434,7 +430,7 @@ tr {
         left: 50%;
         top: -1px;
         border-right: 10px solid transparent;
-        border-top: 10px solid #111;
+        border-top: 10px solid theme('colors.heavy-metal.800');
         border-left: 10px solid transparent;
         transform: translate(-50%, 0);
         content: '';

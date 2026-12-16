@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import type { ChartData, ChartOptions } from 'chart.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { palette } from '@/app/styles/palette';
+
 import { cuData } from '../../__fixtures__/cu-data';
 import type { InstructionCUData } from '../../lib/types';
 
@@ -127,8 +129,8 @@ describe('BaseCUProfilingCard', () => {
             // eslint-disable-next-line testing-library/no-node-access -- imperative Chart.js DOM, not a render
             const swatch = showTooltip().tooltip.querySelector<HTMLElement>('.cu-tooltip-swatch');
 
-            // jsdom serializes a hex color as rgb().
-            expect(swatch?.style.backgroundColor).toBe('rgb(32, 215, 155)');
+            expect(datasets()[0]?.backgroundColor).toBe(palette.series);
+            expect(swatch).toHaveStyle({ backgroundColor: palette.series });
         });
 
         it('should qualify the instruction name with its program', () => {

@@ -114,8 +114,8 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 /** The figure in the primary colour, the total it is measured against and the caption in the secondary one. */
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
-        <div className="flex flex-col gap-2 px-3 py-4">
-            <div className="text-3xl leading-none">
+        <div className="flex flex-col gap-2 px-3 py-4 tabular-nums">
+            <div className="text-3xl leading-none tracking-tight">
                 {displayLamports(value)}{' '}
                 <span className="text-base text-outer-space-300">/ {displayLamports(total)}</span>
             </div>

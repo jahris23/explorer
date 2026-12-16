@@ -3,6 +3,8 @@ import colors from 'tailwindcss/colors';
 import plugin from 'tailwindcss/plugin';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
+import { palette } from './app/styles/palette';
+
 export const breakpoints = new Map([
     ['xxs', 320],
     ['xs', 375],
@@ -24,23 +26,23 @@ const dkSpacer = '1.5rem';
 export const dkColors = {
     white: '#ffffff',
     black: '#232323',
-    'black-dark': '#0c0c0c',
+    'black-dark': palette.canvas,
     'gray-100': '#f9fdfc', // light — unused at runtime; rename when light theme lands
     'gray-200': '#f1f8f6', // light — unused at runtime
     'gray-300': '#e5ebe9', // light — unused at runtime
     'gray-400': '#c6e6de', // light — unused at runtime
     'gray-500': '#abd5c6', // light — unused at runtime
-    'gray-600': '#b4b4b4', // shared light+dark (solana keeps this value in dark)
+    'gray-600': palette.muted,
     'gray-700': '#698582', // light — unused at runtime
     'gray-800': '#387462', // light — unused at runtime
     'gray-900': '#1b4e3f', // light — unused at runtime
     'gray-600-dark': '#3a3a3a',
-    'gray-700-dark': '#292929',
-    'gray-800-dark': '#151515',
+    'gray-700-dark': palette.divider,
+    'gray-800-dark': palette.surface,
     'gray-900-dark': '#262626', // used for $table-striped-bg, $pagination-hover-bg, $list-group-hover-bg, $lighter
     primary: '#42ba96', // light — unused at runtime; dark uses `primary-on-dark`
-    'primary-dark': '#eeeeee', // active/link color (both themes)
-    'primary-on-dark': '#f5f5f5',
+    'primary-dark': palette.accent,
+    'primary-on-dark': palette.accent,
     success: '#19be56', // light — unused at runtime; dark uses `success-on-dark`
     'success-on-dark': '#26e97e',
     info: '#43b5c5', // shared light+dark
@@ -75,8 +77,8 @@ const config: Config = {
         extend: {
             boxShadow: {
                 // border for active states from Dashkit
-                active: '0 0 0 0.15rem #e5e5e5',
-                'active-sm': '0 0 0 1px #e5e5e5',
+                active: `0 0 0 0.15rem ${palette.accent}`,
+                'active-sm': `0 0 0 1px ${palette.accent}`,
                 'dk-card': 'none',
                 'dk-lift': '0 1rem 2.5rem rgba(35, 35, 35, 0.1), 0 0.5rem 1rem -0.75rem rgba(35, 35, 35, 0.1)',
             },
@@ -114,34 +116,33 @@ const config: Config = {
             colors: {
                 dk: dkColors,
                 dark: {
-                    accent: colors.neutral[100],
-                    'accent-hover': colors.white,
-                    background: dkColors['black-dark'],
-                    border: dkColors['gray-700-dark'],
-                    foreground: colors.neutral[100],
-                    'muted-foreground': colors.neutral[400],
+                    accent: palette.accent,
+                    'accent-hover': palette.hover,
+                    background: palette.canvas,
+                    border: palette.divider,
+                    foreground: palette.text,
+                    'muted-foreground': palette.muted,
                 },
-                muted: colors.neutral[400],
+                muted: palette.muted,
                 'heavy-metal': {
                     ...colors.neutral,
-                    DEFAULT: dkColors['gray-800-dark'],
-                    100: '#cccccc',
-                    200: '#bfbfbf',
-                    300: '#b0b0b0',
-                    400: colors.neutral[400],
-                    800: '#1c1c1c',
-                    850: '#111111',
+                    DEFAULT: palette.surface,
+                    100: '#d0d5d3',
+                    200: '#bfc6c4',
+                    300: palette.muted,
+                    800: palette.control,
+                    850: '#121414',
                 },
                 'outer-space': {
                     ...colors.neutral,
-                    DEFAULT: dkColors['gray-800-dark'],
-                    100: '#d8d8d8',
-                    200: '#c4c4c4',
-                    300: '#b4b4b4',
-                    700: '#464646',
-                    800: '#303030',
-                    850: dkColors['gray-700-dark'],
-                    900: dkColors['gray-800-dark'],
+                    DEFAULT: palette.surface,
+                    100: '#d0d5d3',
+                    200: '#bfc6c4',
+                    300: palette.muted,
+                    700: '#464c4a',
+                    800: palette.border,
+                    850: palette.divider,
+                    900: palette.surface,
                 },
                 success: {
                     DEFAULT: 'oklch(81.199% 0.21286 150.43)',
@@ -158,12 +159,12 @@ const config: Config = {
                     950: 'oklch(14.75% 0.02671 160.13)',
                 },
                 accent: {
-                    ...colors.neutral,
-                    DEFAULT: colors.neutral[100],
-                    500: colors.white,
-                    600: colors.neutral[200],
-                    700: colors.neutral[300],
-                    900: colors.neutral[800],
+                    ...colors.emerald,
+                    DEFAULT: palette.accent,
+                    500: palette.hover,
+                    600: palette.accent,
+                    700: palette.series,
+                    900: '#15372d',
                 },
                 destructive: {
                     DEFAULT: 'oklch(73.321% 0.26321 327.1)',
@@ -198,9 +199,8 @@ const config: Config = {
                     from: { transform: 'translateY(0)' },
                     to: { transform: 'translateY(100%)' },
                 },
-                // One-shot green blink over a copy tile the moment the copy lands.
                 'copy-flash': {
-                    '0%': { backgroundColor: 'rgba(29, 215, 155, 0.45)', borderColor: '#1dd79b' },
+                    '0%': { backgroundColor: `${palette.accent}40`, borderColor: palette.accent },
                     '100%': { backgroundColor: 'transparent', borderColor: 'transparent' },
                 },
             },

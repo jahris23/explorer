@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook-config/types';
 import React, { useEffect, useState } from 'react';
 
+import { palette } from '@/app/styles/palette';
 import config, { dkColors } from '@/tailwind.config';
 
 // The :root custom properties from app/styles/styles.css. --tw-* internals are deliberately excluded.
@@ -52,7 +53,7 @@ function TokenRow({ preview, label, value }: { preview: React.ReactNode; label: 
 }
 
 function ColorBox({ color }: { color: string }) {
-    return <div aria-hidden style={{ ...BOX, background: color, border: '1px solid #282d2b' }} />;
+    return <div aria-hidden style={{ ...BOX, background: color, border: `1px solid ${palette.border}` }} />;
 }
 
 function Grid({ children }: { children: React.ReactNode }) {
@@ -133,6 +134,23 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+export const Foundation: Story = {
+    parameters: {
+        docs: {
+            description: {
+                story: 'Mint marks links, focus and live data. Use tabular digits for numbers, monospace for addresses and one divider per row.',
+            },
+        },
+    },
+    render: () => (
+        <Grid>
+            {Object.entries(palette).map(([name, value]) => (
+                <TokenRow key={name} preview={<ColorBox color={value} />} label={name} value={value} />
+            ))}
+        </Grid>
+    ),
+};
+
 export const CssVariables: Story = {
     render: () => <CssVariablesPalette />,
 };
@@ -154,7 +172,7 @@ export const DashkitColors: Story = {
 };
 
 export const ThemeColors: Story = {
-    name: 'Colors / theme (OKLCH)',
+    name: 'Colors / theme',
     render: () => (
         <Grid>
             {flattenColors(Object.fromEntries(Object.entries(extend.colors).filter(([k]) => k !== 'dk'))).map(

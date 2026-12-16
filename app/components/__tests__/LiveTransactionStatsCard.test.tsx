@@ -1,5 +1,6 @@
 import { ClusterStatsStatus } from '@providers/stats/solanaClusterStats';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { ChartOptions } from 'chart.js';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -19,6 +20,17 @@ vi.mock('@providers/stats/solanaClusterStats', async importOriginal => ({
 import { LiveTransactionStatsCard } from '../LiveTransactionStatsCard';
 
 describe('LiveTransactionStatsCard', () => {
+    it('should label the chart with the selected range', async () => {
+        const user = userEvent.setup();
+        render(<LiveTransactionStatsCard />);
+
+        expect(screen.getByRole('button', { name: '30m', pressed: true })).toBeVisible();
+        await user.click(screen.getByRole('button', { name: '2h' }));
+
+        expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('2h');
+        expect(Bar.mock.calls.at(-1)?.[0]).toMatchObject({ 'aria-label': 'TPS history · 2h' });
+    });
+
     it('should show the TPS of the hovered bar and its age', () => {
         render(<LiveTransactionStatsCard />);
 

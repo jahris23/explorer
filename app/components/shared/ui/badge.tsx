@@ -178,48 +178,15 @@ const badgeVariants = cva([], {
         // → ≈10px). Useful when rendering a dashkit badge OUTSIDE a table while still wanting the compact look.
         { class: 'text-dk-xs', size: 'sm', ui: 'dashkit' },
         {
-            class: 'bg-green-800 text-green-400 [&[href]]:hover:bg-green-900 [&[href]]:focus:bg-green-900',
+            class: '[&[href]]:hover:underline [&[href]]:focus-visible:underline',
             tone: 'soft',
             ui: 'dashkit',
-            variant: 'success',
         },
-        {
-            class: 'bg-teal-900 text-teal-400 [&[href]]:hover:bg-teal-950 [&[href]]:focus:bg-teal-950',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'info',
-        },
-        {
-            class: 'bg-fuchsia-900 text-fuchsia-400 [&[href]]:hover:bg-fuchsia-950 [&[href]]:focus:bg-fuchsia-950',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'warning',
-        },
-        // `destructive` (TW-flavored) and `danger` (Bootstrap-flavored) both resolve to the danger-soft palette in dashkit mode.
-        {
-            class: 'bg-purple-900 text-purple-500 [&[href]]:hover:bg-purple-950 [&[href]]:focus:bg-purple-950',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'destructive',
-        },
-        {
-            class: 'bg-purple-900 text-purple-500 [&[href]]:hover:bg-purple-950 [&[href]]:focus:bg-purple-950',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'danger',
-        },
-        {
-            class: 'bg-gray-800 text-gray-500 [&[href]]:hover:bg-gray-900 [&[href]]:focus:bg-gray-900',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'secondary',
-        },
-        {
-            class: 'bg-gray-700 text-gray-400 [&[href]]:hover:bg-gray-800 [&[href]]:focus:bg-gray-800',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'gray',
-        },
+        { class: 'bg-green-400/10 text-green-300', tone: 'soft', ui: 'dashkit', variant: 'success' },
+        { class: 'bg-teal-400/10 text-teal-300', tone: 'soft', ui: 'dashkit', variant: 'info' },
+        { class: 'bg-fuchsia-400/10 text-fuchsia-300', tone: 'soft', ui: 'dashkit', variant: 'warning' },
+        { class: 'bg-purple-400/10 text-purple-300', tone: 'soft', ui: 'dashkit', variant: ['danger', 'destructive'] },
+        { class: 'bg-neutral-800 text-neutral-300', tone: 'soft', ui: 'dashkit', variant: ['gray', 'secondary'] },
         {
             class: 'bg-green-950 text-green-900 [&[href]]:hover:bg-green-950 [&[href]]:focus:bg-green-950',
             tone: 'soft',

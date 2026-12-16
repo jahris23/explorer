@@ -15,7 +15,16 @@ import { cn } from '@/app/components/shared/utils';
 // matching `BaseTable.*` subcomponents. Both render byte-identical markup today; the subcomponents
 // exist so consumers don't reference raw table elements directly, opening the door to a future
 // non-`<table>` implementation (e.g. CSS grid) without changing call sites.
-const tableVariants = cva([], {
+const tableBase = [
+    'w-full text-dk-sm tabular-nums text-white',
+    '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
+    '[&_thead_th]:font-normal [&_thead_th]:tracking-wider [&_thead_th]:text-dark-muted-foreground',
+    '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
+    '[&_th]:p-4 [&_td]:p-4',
+    '[&_thead_th]:border-dark-border [&_tbody_td]:border-dark-border',
+];
+
+const tableVariants = cva(tableBase, {
     compoundVariants: [
         { class: '[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap', nowrap: true },
         // Plain dashkit table — .table{margin-bottom:$spacer} with dashkit $spacer = 1.5rem (24px).
@@ -94,31 +103,8 @@ const tableVariants = cva([], {
         },
         nowrap: { false: '', true: '' },
         ui: {
-            // Tailwind translation of compiled `.table.table-sm`; keeps the Dashkit `1.5rem` table margin and the `#1e2423` tbody border that the SCSS late-override pins.
-            dashkit: [
-                // mb-* intentionally omitted — per-variant compounds own bottom margin so the
-                // card variant's mb-0 isn't beaten by a base mb-6 in CSS source order
-                // (cn is clsx — it keeps all classes, so CSS source order decides).
-                'w-full text-dk-sm text-white',
-                '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
-                '[&_thead_th]:font-normal [&_thead_th]:tracking-[0.08em] [&_thead_th]:text-dark-muted-foreground',
-                '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
-                '[&_th]:p-4 [&_td]:p-4',
-                '[&_thead_th]:border-t [&_thead_th]:border-solid [&_thead_th]:border-[#282d2b]',
-                // tbody row separator visible against #1e2423 card bg — matches dashkit $card-border-color (#282d2b) on dark.
-                '[&_tbody_td]:border-t [&_tbody_td]:border-solid [&_tbody_td]:border-[#282d2b]',
-            ].join(' '),
-            // Mirrors compiled `.table.table-sm` (Bootstrap 5 + dashkit overrides).
-            tw: [
-                'w-full text-dk-sm text-white',
-                '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
-                '[&_thead_th]:font-normal [&_thead_th]:tracking-[0.08em] [&_thead_th]:text-dark-muted-foreground',
-                '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
-                '[&_th]:p-4 [&_td]:p-4',
-                '[&_thead_th]:border-b [&_thead_th]:border-dk-gray-700-dark',
-                '[&_tbody_td]:border-b [&_tbody_td]:border-dk-gray-700-dark',
-                '[&_tbody_tr:last-child_td]:border-b-0',
-            ].join(' '),
+            dashkit: '[&_thead_th]:border-t [&_thead_th]:border-solid [&_tbody_td]:border-t [&_tbody_td]:border-solid',
+            tw: '[&_thead_th]:border-b [&_tbody_td]:border-b [&_tbody_tr:last-child_td]:border-b-0',
         },
         variant: { card: '', plain: '' },
     },

@@ -9,18 +9,18 @@ import { ClusterStatus } from '@utils/cluster';
 import React from 'react';
 import { ChevronDown } from 'react-feather';
 
+import { palette } from '@/app/styles/palette';
+
 import { endpointName } from '../lib/endpoint-name';
 import { endpointProvenance } from '../lib/endpoint-provenance';
 import { ClusterMenu } from './ClusterMenu';
-import { KNOWN_COLOUR, PROVENANCE_MARK, UNKNOWN_COLOUR } from './provenance-mark';
+import { PROVENANCE_MARK, UNKNOWN_COLOUR } from './provenance-mark';
 
 const STATUS_STYLE: Record<ClusterStatus, { colour: string; label: string }> = {
-    [ClusterStatus.Connected]: { colour: KNOWN_COLOUR, label: 'Connected' },
+    [ClusterStatus.Connected]: { colour: palette.muted, label: 'Connected' },
     [ClusterStatus.Connecting]: { colour: UNKNOWN_COLOUR, label: 'Connecting' },
     [ClusterStatus.Failure]: { colour: '#e0526e', label: 'Not connected' },
 };
-
-const CONNECTED_GREY = '#b4b4b4';
 
 export interface ClusterDropdownProps {
     align?: 'end' | 'start';
@@ -34,12 +34,11 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
     const [focused, setFocused] = React.useState(false);
 
     const label = endpoint ? endpointName(endpoint) : name;
-    const { label: statusLabel } = getOwn(STATUS_STYLE, status);
+    const { colour: factsColour, label: statusLabel } = getOwn(STATUS_STYLE, status);
 
     const provenance = endpointProvenance(endpoint?.href);
     const lead = provenance ? getOwn(PROVENANCE_MARK, provenance) : undefined;
     const LeadGlyph = lead?.glyph;
-    const factsColour = status === ClusterStatus.Connected ? CONNECTED_GREY : getOwn(STATUS_STYLE, status).colour;
     // The mark is colour and an aria-hidden glyph, so the name has to say it too.
     const described = lead ? `${label} (${lead.label} endpoint)` : label;
 
