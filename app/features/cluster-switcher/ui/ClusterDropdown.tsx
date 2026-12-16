@@ -1,15 +1,14 @@
 'use client';
 
-import { FOCUS_RULE_CLASSES, focusRuleStyle, isKeyboardFocus } from '@components/shared/focus-rule';
+import { FOCUS_RULE_CLASSES } from '@components/shared/focus-rule';
 import { Popover, PopoverContent, PopoverTrigger } from '@components/shared/ui/popover';
 import { cn } from '@components/shared/utils';
 import { useCluster } from '@entities/cluster';
 import { getOwn } from '@shared/lib/object';
 import { ClusterStatus } from '@utils/cluster';
-import React from 'react';
 import { ChevronDown } from 'react-feather';
 
-import { palette } from '@/app/styles/palette';
+import { themeColor } from '@/app/styles/palette';
 
 import { endpointName } from '../lib/endpoint-name';
 import { endpointProvenance } from '../lib/endpoint-provenance';
@@ -17,9 +16,9 @@ import { ClusterMenu } from './ClusterMenu';
 import { PROVENANCE_MARK, UNKNOWN_COLOUR } from './provenance-mark';
 
 const STATUS_STYLE: Record<ClusterStatus, { colour: string; label: string }> = {
-    [ClusterStatus.Connected]: { colour: palette.muted, label: 'Connected' },
+    [ClusterStatus.Connected]: { colour: themeColor('muted'), label: 'Connected' },
     [ClusterStatus.Connecting]: { colour: UNKNOWN_COLOUR, label: 'Connecting' },
-    [ClusterStatus.Failure]: { colour: '#e0526e', label: 'Not connected' },
+    [ClusterStatus.Failure]: { colour: themeColor('danger'), label: 'Not connected' },
 };
 
 export interface ClusterDropdownProps {
@@ -31,7 +30,6 @@ export interface ClusterDropdownProps {
 
 export function ClusterDropdown({ align = 'end', className, onOpenChange, open }: ClusterDropdownProps) {
     const { status, name, endpoint } = useCluster();
-    const [focused, setFocused] = React.useState(false);
 
     const label = endpoint ? endpointName(endpoint) : name;
     const { colour: factsColour, label: statusLabel } = getOwn(STATUS_STYLE, status);
@@ -49,11 +47,8 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     type="button"
                     aria-label={`Cluster: ${described}. ${statusLabel}. Change cluster`}
                     title={`${described} · ${statusLabel}`}
-                    style={focusRuleStyle(focused || Boolean(open))}
-                    onFocus={event => setFocused(isKeyboardFocus(event.currentTarget))}
-                    onBlur={() => setFocused(false)}
                     className={cn(
-                        'group flex h-[38px] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1.5 text-left leading-none transition-colors hover:border-outer-space-600 data-[state=open]:border-outer-space-500 sm:px-2',
+                        'group flex h-[38px] min-w-0 cursor-pointer items-center gap-1 overflow-hidden rounded-md border border-solid border-outer-space-700 bg-heavy-metal-800 px-1.5 text-left leading-none hover:border-outer-space-600 motion-safe:transition-colors sm:px-2',
                         FOCUS_RULE_CLASSES,
                         className,
                     )}
@@ -79,7 +74,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     <ChevronDown
                         size={14}
                         aria-hidden
-                        className="shrink-0 translate-y-px text-neutral-400 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                        className="shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150"
                     />
                 </button>
             </PopoverTrigger>
@@ -88,7 +83,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                 align={align}
                 sideOffset={4}
                 collisionPadding={16}
-                className="flex max-h-[var(--radix-popover-content-available-height)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-y-auto overscroll-contain p-1.5 shadow-[0_16px_48px_-16px_rgba(0,0,0,0.9)]"
+                className="flex max-h-[var(--radix-popover-content-available-height)] w-[360px] max-w-[calc(100vw-2rem)] flex-col overflow-y-auto overscroll-contain p-1.5 shadow-lg"
             >
                 <ClusterMenu onDismiss={() => onOpenChange?.(false)} />
             </PopoverContent>

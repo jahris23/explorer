@@ -12,27 +12,27 @@ export function AccountBadges({ account, index, pubkey, message }: Props) {
     return (
         <>
             {index === 0 && (
-                <Badge ui="dashkit" variant="success">
+                <Badge ui="dashkit" variant="secondary">
                     Fee Payer
                 </Badge>
             )}
             {account.signer && (
-                <Badge ui="dashkit" variant="info">
+                <Badge ui="dashkit" variant="secondary">
                     Signer
                 </Badge>
             )}
             {account.writable && (
-                <Badge ui="dashkit" variant="danger">
+                <Badge ui="dashkit" variant="secondary">
                     Writable
                 </Badge>
             )}
             {message.instructions.find(ix => ix.programId.equals(pubkey)) && (
-                <Badge ui="dashkit" variant="warning">
+                <Badge ui="dashkit" variant="secondary">
                     Program
                 </Badge>
             )}
             {account.source === 'lookupTable' && (
-                <Badge ui="dashkit" variant="gray">
+                <Badge ui="dashkit" variant="secondary">
                     Address Table Lookup
                 </Badge>
             )}

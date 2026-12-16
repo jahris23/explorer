@@ -6,7 +6,7 @@ import type { PublicKey, VersionedMessage } from '@solana/web3.js';
 import React from 'react';
 
 import { Badge } from '@/app/components/shared/ui/badge';
-import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 // Desktop-only grid (lg+): a single 4-column row driven by the header labels. Below lg the row uses the
@@ -19,13 +19,7 @@ const ROW_GRID_DESKTOP = cn(
     "[grid-template-areas:'table_index_resolved_details']",
     COLS,
 );
-const HEADER_GRID = cn(
-    'hidden gap-5 lg:grid',
-    ROW_PADDING,
-    COLS,
-    'text-xs uppercase text-outer-space-300',
-    'border-1 border-b border-white/10 [border-bottom-style:solid]',
-);
+const HEADER_GRID = cn('hidden gap-5 lg:grid', DATA_LIST_HEADER, COLS);
 // Fixed-width per-row field label for the mobile layout.
 const MOBILE_LABEL = 'w-24 shrink-0 text-outer-space-300';
 
@@ -109,7 +103,7 @@ function LookupRow({
     }
 
     const writableBadge = !readOnly ? (
-        <Badge ui="dashkit" variant="destructive">
+        <Badge ui="dashkit" variant="secondary">
             Writable
         </Badge>
     ) : undefined;

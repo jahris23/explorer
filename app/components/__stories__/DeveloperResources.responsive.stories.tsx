@@ -3,7 +3,6 @@ import type { Meta, StoryObj } from '@storybook-config/types';
 
 import { DeveloperResources } from '../DeveloperResources';
 
-// The phone width is where the cards overflow the row and the dots under it show which ones are on screen.
 const meta = {
     component: DeveloperResources,
     decorators: [withViewportFromGlobal],

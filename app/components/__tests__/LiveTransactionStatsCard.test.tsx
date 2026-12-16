@@ -1,5 +1,5 @@
 import { ClusterStatsStatus } from '@providers/stats/solanaClusterStats';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ChartOptions } from 'chart.js';
 import { describe, expect, it, vi } from 'vitest';
@@ -11,11 +11,13 @@ vi.mock('@providers/stats/solanaClusterStats', async importOriginal => ({
     usePerformanceInfo: () => ({
         avgTps: 1000,
         historyMaxTps: 2000,
-        perfHistory: { long: [], medium: [], short: [] },
+        perfHistory: { long: [], medium: [], short: [null, 0, 1234] },
         status: ClusterStatsStatus.Ready,
         transactionCount: 0n,
     }),
 }));
+
+import { lightPalette, palette } from '@/app/styles/palette';
 
 import { LiveTransactionStatsCard } from '../LiveTransactionStatsCard';
 
@@ -27,8 +29,34 @@ describe('LiveTransactionStatsCard', () => {
         expect(screen.getByRole('button', { name: '30m', pressed: true })).toBeVisible();
         await user.click(screen.getByRole('button', { name: '2h' }));
 
+        expect(textOf(showTooltip({ dataIndex: 5, raw: 1000 }), '.label')).toBe('1h 40m ago');
         expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('2h');
         expect(Bar.mock.calls.at(-1)?.[0]).toMatchObject({ 'aria-label': 'TPS history · 2h' });
+    });
+
+    it('should expose only the available samples as text', () => {
+        render(<LiveTransactionStatsCard />);
+
+        expect(screen.getByRole('list', { name: 'TPS history · 30m' })).toHaveTextContent('1m ago: 1,234 TPS');
+        expect(screen.getByText('2m ago: 0 TPS')).toBeInTheDocument();
+        expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    });
+
+    it('should redraw the selected range when the theme changes', async () => {
+        const user = userEvent.setup();
+        render(<LiveTransactionStatsCard />);
+        await user.click(screen.getByRole('button', { name: '2h' }));
+
+        for (const [theme, colors] of Object.entries({ dark: palette, light: lightPalette })) {
+            document.documentElement.dataset['theme'] = theme;
+            await waitFor(() =>
+                expect(Bar.mock.calls.at(-1)?.[0]).toMatchObject({
+                    'aria-label': 'TPS history · 2h',
+                    data: { datasets: [{ backgroundColor: colors.series }] },
+                }),
+            );
+        }
+        delete document.documentElement.dataset['theme'];
     });
 
     it('should show the TPS of the hovered bar and its age', () => {
@@ -36,8 +64,8 @@ describe('LiveTransactionStatsCard', () => {
 
         const tooltip = showTooltip({ dataIndex: 27, raw: 1234 });
 
-        expect(textOf(tooltip, '.value')).toBe('1234 TPS');
-        expect(textOf(tooltip, '.label')).toBe('3min ago');
+        expect(textOf(tooltip, '.value')).toBe('1,234 TPS');
+        expect(textOf(tooltip, '.label')).toBe('3m ago');
     });
 });
 

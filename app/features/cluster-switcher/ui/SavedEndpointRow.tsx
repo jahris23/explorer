@@ -205,7 +205,7 @@ function RowControl({
             className={cn(
                 'pointer-events-auto cursor-pointer !text-neutral-300 opacity-0 transition-[opacity,color] [&_svg]:!size-3.5',
                 'focus-visible:opacity-100 [@media(hover:hover)]:group-hover/row:opacity-100 [@media(hover:none)]:opacity-100',
-                danger ? '[@media(hover:hover)]:hover:!text-[#b45be1]' : '[@media(hover:hover)]:hover:!text-white',
+                danger ? '[@media(hover:hover)]:hover:!text-dk-danger' : '[@media(hover:hover)]:hover:!text-white',
             )}
             data-testid={testId}
             icon={children}

@@ -164,7 +164,7 @@ pre {
     padding: 0.33rem;
     border-radius: 0.375rem;
     font-size: 87.5%;
-    color: #fff;
+    color: var(--foreground);
     background-color: theme('colors.dark.background');
 }
 code {
@@ -203,6 +203,7 @@ a:hover {
     color: theme('colors.dark.accent-hover');
 }
 p a[href],
+a[href]:focus-visible,
 a[href]:hover {
     text-decoration-line: underline;
 }
@@ -266,7 +267,7 @@ legend + * {
 caption {
     padding-top: 1rem;
     padding-bottom: 1rem;
-    color: #698582;
+    color: theme('colors.muted');
     text-align: left;
 }
 table {
@@ -285,14 +286,21 @@ tr {
     --background: theme('colors.dark.background');
     --foreground: theme('colors.dark.foreground');
     --accent: theme('colors.accent.DEFAULT');
+    --section-gap: theme('spacing.8');
     --card-border: #111;
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --border: oklch(0.922 0 0);
+    --border: theme('colors.outer-space.800');
 
     /* Storybook canvas swatches; --background doubles as the dark swatch. */
     --sb-bg-card: theme('colors.dk.gray-800-dark');
     --sb-bg-light: oklch(96.5% 0.005 86);
+}
+
+@screen lg {
+    :root {
+        --section-gap: theme('spacing.10');
+    }
 }
 
 /* User-chosen: keep Bootstrap smooth scrolling (Preflight leaves scroll-behavior:auto). */
@@ -357,7 +365,8 @@ tr {
     @media (prefers-reduced-motion: reduce) {
         .spinner-border,
         .spinner-grow {
-            animation-duration: 1.5s;
+            animation: none;
+            opacity: 1;
         }
     }
 }
@@ -381,6 +390,17 @@ tr {
     }
 }
 
+@layer utilities {
+    .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
+        background-color: var(--background);
+    }
+
+    .row-highlight {
+        background-color: theme('colors.heavy-metal.800');
+        box-shadow: inset 2px 0 theme('colors.outer-space.700');
+    }
+}
+
 @layer components {
     .zigzag {
         mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50%/21px 100%;
@@ -397,42 +417,23 @@ tr {
 /* Chart.js renders its tooltip outside the React tree. */
 @layer components {
     #chartjs-tooltip {
-        opacity: 1;
         position: absolute;
-        transition: opacity 0.1s ease;
-        font-variant-numeric: tabular-nums;
-        pointer-events: none;
-        transform: translate(-50%, -105%);
-    }
-    #chartjs-tooltip div.content {
-        font-size: 12px;
-        color: white;
-        margin: 0px;
-        background: theme('colors.dark.background');
+        z-index: 50;
+        width: max-content;
+        padding: 6px 10px;
+        border: 1px solid var(--border);
         border-radius: 4px;
+        background: var(--background);
+        color: theme('colors.muted');
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
         text-align: center;
-        overflow: hidden;
+        pointer-events: none;
+        transform: translateX(-50%);
     }
-    #chartjs-tooltip div.label {
-        padding: 10px;
-        background: theme('colors.heavy-metal.800');
-    }
-    #chartjs-tooltip div.value {
-        padding: 10px;
+
+    #chartjs-tooltip .value {
         color: var(--accent);
-        border-bottom: 1px solid theme('colors.dark.border');
-    }
-    #chartjs-tooltip:after {
-        display: block;
-        position: relative;
-        width: 0;
-        height: 0;
-        left: 50%;
-        top: -1px;
-        border-right: 10px solid transparent;
-        border-top: 10px solid theme('colors.heavy-metal.800');
-        border-left: 10px solid transparent;
-        transform: translate(-50%, 0);
-        content: '';
+        font-weight: 500;
     }
 }

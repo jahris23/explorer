@@ -99,7 +99,7 @@ export function CodeCard({
                     <div
                         aria-hidden
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                        style={{ backgroundImage: 'linear-gradient(to bottom, #0D121100 0%, #0D1211 92%)' }}
+                        style={{ backgroundImage: 'linear-gradient(to bottom, transparent 0%, var(--background) 92%)' }}
                     />
                 )}
             </div>

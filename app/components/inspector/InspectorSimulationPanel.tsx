@@ -58,13 +58,13 @@ export function InspectorSimulationPanel({ simulation }: { simulation: Simulatio
     const logRows = useSimulationLogRows(result, namedInstructions);
 
     return (
-        <div className="flex flex-col space-y-9 lg:space-y-12">
+        <div className="flex flex-col space-y-section">
             {/* Simulation — the heading sits OUTSIDE the card; the guidance + Simulate button live INSIDE a
                 card carrying the green noise backing (SIM_ZONE_STYLE) and outer-space border.
                 `overflow-hidden` keeps the tiled noise and the full-bleed failure band within the rounded
                 corners. */}
             <section id="simulation" aria-label="Simulation" className="flex flex-col gap-3">
-                <h2 className="m-0 text-lg font-normal text-white">Simulation</h2>
+                <h2 className="m-0 text-lg font-medium text-white">Simulation</h2>
                 <div
                     style={SIM_ZONE_STYLE}
                     className="flex flex-col gap-3 overflow-hidden rounded-lg border border-solid border-outer-space-800 p-4 lg:p-6"

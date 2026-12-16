@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook-config/types';
 import React, { useEffect, useState } from 'react';
 
-import { palette } from '@/app/styles/palette';
+import { lightPalette, palette } from '@/app/styles/palette';
 import config, { dkColors } from '@/tailwind.config';
 
 // The :root custom properties from app/styles/styles.css. --tw-* internals are deliberately excluded.
@@ -53,7 +53,7 @@ function TokenRow({ preview, label, value }: { preview: React.ReactNode; label: 
 }
 
 function ColorBox({ color }: { color: string }) {
-    return <div aria-hidden style={{ ...BOX, background: color, border: `1px solid ${palette.border}` }} />;
+    return <div aria-hidden style={{ ...BOX, background: color, border: '1px solid var(--border)' }} />;
 }
 
 function Grid({ children }: { children: React.ReactNode }) {
@@ -138,15 +138,22 @@ export const Foundation: Story = {
     parameters: {
         docs: {
             description: {
-                story: 'Mint marks links, focus and live data. Use tabular digits for numbers, monospace for addresses and one divider per row.',
+                story: 'Green marks links, focus and live data. Use tabular digits for numbers, monospace for addresses and one divider per row.',
             },
         },
     },
     render: () => (
         <Grid>
-            {Object.entries(palette).map(([name, value]) => (
-                <TokenRow key={name} preview={<ColorBox color={value} />} label={name} value={value} />
-            ))}
+            {Object.entries({ Dark: palette, Light: lightPalette }).map(([mode, theme]) =>
+                Object.entries(theme).map(([name, value]) => (
+                    <TokenRow
+                        key={name}
+                        preview={<ColorBox color={value} />}
+                        label={`${mode} · ${name}`}
+                        value={value}
+                    />
+                )),
+            )}
         </Grid>
     ),
 };

@@ -102,13 +102,13 @@ export function CollapsibleSection({
             >
                 {belowTitle ? (
                     <div className="flex min-w-0 flex-col gap-2">
-                        <h2 id={headingId} className="m-0 text-lg font-normal text-white">
+                        <h2 id={headingId} className="m-0 text-lg font-medium text-white">
                             {title}
                         </h2>
                         {belowTitle}
                     </div>
                 ) : (
-                    <h2 id={headingId} className="m-0 text-lg font-normal text-white">
+                    <h2 id={headingId} className="m-0 text-lg font-medium text-white">
                         {title}
                     </h2>
                 )}

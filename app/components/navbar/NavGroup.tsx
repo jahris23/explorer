@@ -9,8 +9,7 @@ import {
 } from '@components/shared/ui/dropdown-menu';
 import { cn } from '@components/shared/utils';
 import Link from 'next/link';
-import React from 'react';
-import { Menu } from 'react-feather';
+import { Menu, Moon, Sun } from 'react-feather';
 
 import { ExternalLink } from '@/app/components/shared/ui/external-link';
 
@@ -18,12 +17,26 @@ import {
     EXPLORER_REPO_URL,
     FILLED_CONTROL_CLASSES,
     FOCUS_RULE_CLASSES,
-    focusRuleStyle,
     GitHubMark,
-    isKeyboardFocus,
     type NavRoute,
     OUTLINED_CONTROL_CLASSES,
 } from './shared';
+import { toggleTheme } from './theme';
+
+function ThemeAction() {
+    return (
+        <>
+            <span className="flex items-center gap-2 [[data-theme=dark]_&]:hidden">
+                <Moon size={17} aria-hidden />
+                <span className="lg:sr-only">Switch to dark theme</span>
+            </span>
+            <span className="hidden items-center gap-2 [[data-theme=dark]_&]:flex">
+                <Sun size={17} aria-hidden />
+                <span className="lg:sr-only">Switch to light theme</span>
+            </span>
+        </>
+    );
+}
 
 /** The destinations as plain text links, with the repo glyph after them. Shown in the wide bar. */
 export function NavLinks({ className, routes }: { className?: string; routes: NavRoute[] }) {
@@ -52,6 +65,16 @@ export function NavLinks({ className, routes }: { className?: string; routes: Na
                     <GitHubMark className="h-[18px] w-[18px]" />
                 </ExternalLink>
             </li>
+            <li>
+                <button
+                    type="button"
+                    title="Switch theme"
+                    onClick={toggleTheme}
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted hover:bg-heavy-metal-800 hover:text-white"
+                >
+                    <ThemeAction />
+                </button>
+            </li>
         </ul>
     );
 }
@@ -69,8 +92,6 @@ export function NavMenu({
     open?: boolean;
     routes: NavRoute[];
 }) {
-    const [focused, setFocused] = React.useState(false);
-
     return (
         <DropdownMenu
             modal={false}
@@ -81,9 +102,6 @@ export function NavMenu({
                 <button
                     type="button"
                     aria-label="Open navigation"
-                    style={filled ? focusRuleStyle(focused || Boolean(open)) : undefined}
-                    onFocus={event => setFocused(isKeyboardFocus(event.currentTarget))}
-                    onBlur={() => setFocused(false)}
                     className={cn(
                         filled ? FILLED_CONTROL_CLASSES : OUTLINED_CONTROL_CLASSES,
                         filled ? FOCUS_RULE_CLASSES : 'data-[state=open]:border-outer-space-500',
@@ -113,6 +131,9 @@ export function NavMenu({
                     </DropdownMenuItem>
                 ))}
                 <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={toggleTheme} className="cursor-pointer px-3 py-2 text-outer-space-300">
+                    <ThemeAction />
+                </DropdownMenuItem>
                 <DropdownMenuItem asChild>
                     <ExternalLink
                         href={EXPLORER_REPO_URL}

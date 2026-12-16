@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook-config/types';
 import React from 'react';
 
 import { Switch } from '@/app/components/shared/ui/switch';
+import { PageContainer } from '@/app/shared/ui/page-container/PageContainer';
 
 import { PageHeader } from '../PageHeader';
 import { PageLayout } from '../PageLayout';
@@ -19,16 +20,15 @@ const meta = {
                 component: [
                     'Layout primitives for a detail page (Transaction / Block / Account).',
                     '',
-                    '- `PageLayout` — the page shell: content max-width + horizontal/top padding. The wide',
-                    '  values switch at `lg` (992px). It does not own the between-blocks rhythm.',
+                    '- `PageLayout` shares the dashboard width and gutters and adds one section gap above the title.',
                     '- `PageSections` — the between-blocks vertical rhythm, as a stack that wraps the blocks.',
                     '- `PageHeader` — the eyebrow + title. It sits above `PageSections` as a direct child of',
-                    '  `PageLayout`, owning its own padding and the gap down to the first block.',
+                    '  `PageLayout`, with one section gap below the title.',
                     '',
                     '## References',
                     '',
                     '- [Card](?path=/docs/components-shared-card-basecard--docs) — the block surface the example blocks stand in for.',
-                    '- [PageContainer](?path=/docs/components-shared-pagecontainer--docs) — the Bootstrap-container replacement for list/legacy pages.',
+                    '- [PageContainer](?path=/docs/components-shared-pagecontainer--docs) — shared page width and gutters.',
                 ].join('\n'),
             },
         },
@@ -58,10 +58,14 @@ const TIERS = [
 ] as const;
 
 const SPACING_REFERENCE: { name: string; label: string; values: Record<'mobile' | 'desktop', string> }[] = [
-    { label: 'Page padding (horizontal)', name: 'px-4 lg:px-6', values: { desktop: '24px', mobile: '16px' } },
-    { label: 'Before header (page top)', name: 'pt-3 lg:pt-5', values: { desktop: '20px', mobile: '12px' } },
+    {
+        label: 'Page padding (horizontal)',
+        name: 'PageContainer',
+        values: { desktop: '32 / 40 / 48px', mobile: '16 / 20 / 24px' },
+    },
+    { label: 'Before header (page top)', name: 'pt-section', values: { desktop: '40px', mobile: '32px' } },
     { label: 'Eyebrow → title', name: 'gap-1.5', values: { desktop: '6px', mobile: '6px' } },
-    { label: 'Between blocks', name: 'space-y-9 lg:space-y-12', values: { desktop: '48px', mobile: '36px' } },
+    { label: 'Between blocks', name: 'space-y-section', values: { desktop: '40px', mobile: '32px' } },
 ];
 
 // The detail-page shape, shared by every page: the header sits above <PageSections> as a direct child
@@ -81,14 +85,13 @@ export const Default = {
     ),
 } satisfies Story;
 
-// `width="full"` spans the parent instead of capping at max-w-5xl.
 export const FullWidth: Story = {
     render: () => (
         <div className="min-h-screen bg-heavy-metal-900 py-8">
             <PageLayout width="full">
                 <PageHeader eyebrow="width=full" title="Full-width column" />
                 <PageSections>
-                    <Block>Spans the parent instead of capping at max-w-5xl.</Block>
+                    <Block>Spans the parent beyond 1,400px.</Block>
                 </PageSections>
             </PageLayout>
         </div>
@@ -99,7 +102,7 @@ export const FullWidth: Story = {
 function ReferenceView() {
     return (
         <div className="min-h-screen bg-heavy-metal-900 py-8">
-            <div className="mx-auto w-full max-w-5xl px-4">
+            <PageContainer>
                 <h2 className="m-0 mb-3 text-xs font-medium uppercase tracking-wide text-outer-space-300">
                     Page spacing — per tier
                 </h2>
@@ -131,7 +134,7 @@ function ReferenceView() {
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </PageContainer>
         </div>
     );
 }
@@ -147,10 +150,10 @@ function AnnotatedView() {
     const ring = outline ? 'outline outline-1 outline-dashed outline-accent/50' : '';
     return (
         <div className="min-h-screen bg-heavy-metal-900 py-8">
-            <div className="mx-auto mb-6 flex w-full max-w-5xl items-center gap-3 px-4">
+            <PageContainer className="mb-6 flex items-center gap-3">
                 <Switch aria-label="Show layout outlines" checked={outline} onCheckedChange={setOutline} />
                 <span className="select-none text-sm text-white">Show layout outlines</span>
-            </div>
+            </PageContainer>
             <PageLayout className={ring}>
                 <PageHeader className={ring} eyebrow="Details" title="Transaction" />
                 <PageSections className={ring}>

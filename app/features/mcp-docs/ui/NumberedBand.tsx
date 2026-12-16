@@ -24,7 +24,7 @@ export function NumberedBand({
                 !flushTop && BAND_RULE,
             )}
         >
-            <div className="flex w-full flex-row items-center gap-3 sm:gap-3.5 lg:w-[20vw] lg:flex-col lg:items-start lg:gap-1.5">
+            <div className="flex w-full flex-row items-center gap-3 sm:gap-3.5 lg:w-1/5 lg:flex-col lg:items-start lg:gap-1.5">
                 <Icon
                     aria-hidden
                     strokeWidth={1.5}

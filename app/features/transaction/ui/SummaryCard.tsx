@@ -234,7 +234,10 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             valueClassName: 'flex-wrap items-center gap-x-3 gap-y-2',
         },
         { label: 'Confirmation', value: <TextValue mono={false}>{statusFinality}</TextValue> },
-        { label: 'Signature', value: <Signature signature={signature} alignItems="start" noTruncate /> },
+        {
+            label: 'Signature',
+            value: <Signature signature={signature} alignItems="start" className="text-balance break-all" noTruncate />,
+        },
         blockTime !== undefined && {
             label: 'Timestamp',
             value: <Timestamp unixTimestamp={blockTime} />,

@@ -12,7 +12,7 @@ export function Slot({ slot, link }: Props) {
     return (
         <span className="font-mono">
             {link ? (
-                <Copyable text={slot.toString()}>
+                <Copyable text={slot.toString()} noun="slot">
                     <Link href={slotPath}>{slot.toLocaleString('en-US')}</Link>
                 </Copyable>
             ) : (

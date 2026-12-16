@@ -130,6 +130,7 @@ describe('BaseCUProfilingCard', () => {
             const swatch = showTooltip().tooltip.querySelector<HTMLElement>('.cu-tooltip-swatch');
 
             expect(datasets()[0]?.backgroundColor).toBe(palette.series);
+            expect(datasets()[1]?.backgroundColor).toBe(palette.text);
             expect(swatch).toHaveStyle({ backgroundColor: palette.series });
         });
 

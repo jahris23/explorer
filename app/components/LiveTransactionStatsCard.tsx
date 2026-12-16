@@ -24,7 +24,8 @@ import { Button } from '@/app/components/shared/ui/button';
 import { ExternalLink } from '@/app/components/shared/ui/external-link';
 import { useReducedMotion } from '@/app/shared/lib/use-reduced-motion';
 import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
-import { palette } from '@/app/styles/palette';
+import type { Palette } from '@/app/styles/palette';
+import { currentPalette, usePalette } from '@/app/styles/use-palette';
 
 Chart.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -43,8 +44,7 @@ const SERIES_INFO = {
     medium: { interval: '2h', minutesPerBar: 4 },
     short: { interval: '30m', minutesPerBar: 1 },
 };
-// A time tick under every fifth bar: six per series, an hour apart on 6h and five minutes apart on 30m. The latest
-// bar reads "now", by the TPS scale on the right.
+// Narrow charts skip alternate time labels so longer ticks like "1h 40m" stay legible.
 const BARS_PER_TICK = 5;
 // The space between bars, drawn as a transparent right border: each bar fills its whole slot, so the first one starts
 // at the canvas edge, in line with the text above and below the chart.
@@ -69,7 +69,7 @@ function TpsCardBody({ series, setSeries }: { series: Series; setSeries: SetSeri
     return <TpsBarChart performanceInfo={performanceInfo} series={series} setSeries={setSeries} />;
 }
 
-const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartOptions<'bar'> => {
+const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette: Palette): ChartOptions<'bar'> => {
     return {
         animation: false,
         interaction: {
@@ -80,58 +80,38 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartO
         plugins: {
             tooltip: {
                 enabled: false, // Disable the on-canvas tooltip
-                external(context) {
-                    // Tooltip Element
-                    let tooltipEl = document.getElementById('chartjs-tooltip');
-
-                    // Create element on first render
-                    if (!tooltipEl) {
-                        tooltipEl = document.createElement('div');
-                        tooltipEl.id = 'chartjs-tooltip';
-                        const contentEl = document.createElement('div');
-                        contentEl.className = 'content';
-                        tooltipEl.append(contentEl);
-                        document.body.appendChild(tooltipEl);
-                    }
-
-                    // Hide if no tooltip, or over an empty slot the node had no history for
-                    const tooltipModel = context.tooltip;
-                    if (tooltipModel.opacity === 0 || tooltipModel.dataPoints[0]?.raw == null) {
-                        tooltipEl.style.opacity = '0';
+                external({ chart, tooltip }) {
+                    let panel = document.getElementById('chartjs-tooltip');
+                    const point = tooltip.dataPoints[0];
+                    if (tooltip.opacity === 0 || point?.raw == null) {
+                        if (panel) panel.hidden = true;
                         return;
                     }
 
-                    // Set caret Position
-                    tooltipEl.classList.remove('above', 'below', 'no-transform');
-                    if (tooltipModel.yAlign) {
-                        tooltipEl.classList.add(tooltipModel.yAlign);
-                    } else {
-                        tooltipEl.classList.add('no-transform');
+                    if (!panel) {
+                        panel = document.createElement('div');
+                        panel.id = 'chartjs-tooltip';
+                        panel.setAttribute('aria-hidden', 'true');
+                        document.body.appendChild(panel);
                     }
+                    const value = document.createElement('div');
+                    value.className = 'value';
+                    value.textContent = formatTps(Number(point.raw));
+                    const age = document.createElement('div');
+                    age.className = 'label';
+                    age.textContent = barAge(point.dataIndex, minutesPerBar);
+                    panel.replaceChildren(value, age);
+                    panel.hidden = false;
 
-                    // Set Text
-                    if (tooltipModel.body) {
-                        const { dataIndex, raw } = tooltipModel.dataPoints[0];
-                        const tooltipContent = tooltipEl.querySelector('div');
-                        if (tooltipContent) {
-                            const valueEl = document.createElement('div');
-                            valueEl.className = 'value';
-                            valueEl.textContent = `${raw} TPS`;
-                            const labelEl = document.createElement('div');
-                            labelEl.className = 'label';
-                            labelEl.textContent = `${(BAR_COUNT - dataIndex) * minutesPerBar}min ago`;
-                            tooltipContent.replaceChildren(valueEl, labelEl);
-                        }
-                    }
-
-                    const position = context.chart.canvas.getBoundingClientRect();
-
-                    // Display, position, and set styles for font
-                    tooltipEl.style.opacity = '1';
-                    tooltipEl.style.position = 'absolute';
-                    tooltipEl.style.left = `${position.left + window.pageXOffset + tooltipModel.caretX}px`;
-                    tooltipEl.style.top = `${position.top + window.pageYOffset + tooltipModel.caretY}px`;
-                    tooltipEl.style.pointerEvents = 'none';
+                    const bounds = chart.canvas.getBoundingClientRect();
+                    const x = bounds.left + tooltip.caretX;
+                    const y = bounds.top + tooltip.caretY;
+                    const margin = 8;
+                    const half = panel.offsetWidth / 2 + margin;
+                    const left = Math.max(half, Math.min(x, document.documentElement.clientWidth - half));
+                    const above = y - panel.offsetHeight - margin;
+                    panel.style.left = `${window.scrollX + left}px`;
+                    panel.style.top = `${window.scrollY + (above < margin ? y + margin : above)}px`;
                 },
                 intersect: false,
             },
@@ -146,23 +126,27 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartO
                     scale.paddingLeft = 0;
                     scale.paddingRight = 0;
                 },
+                border: { display: false },
                 grid: {
                     display: false,
                 },
                 ticks: {
                     autoSkip: false,
                     // The hovered bar's own time is drawn over these by `TIME_SCALE_PLUGIN`.
-                    callback: (_value, index) =>
-                        index === BAR_COUNT - 1 || index % BARS_PER_TICK === 0 ? barTime(index, minutesPerBar) : '',
+                    callback(_value, index) {
+                        const step = this.chart.width < 340 ? BARS_PER_TICK * 2 : BARS_PER_TICK;
+                        return index === BAR_COUNT - 1 || index % step === 0 ? barTime(index, minutesPerBar) : '';
+                    },
                     color: palette.muted,
                     display: true,
                     font: {
-                        size: 11,
+                        size: 12,
                     },
                     maxRotation: 0,
                 },
             },
             y: {
+                border: { display: false },
                 grid: {
                     color: palette.divider,
                     tickColor: 'transparent',
@@ -175,7 +159,7 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number): ChartO
                     count: 5,
                     display: true,
                     font: {
-                        size: 11,
+                        size: 12,
                     },
                     precision: 0,
                     stepSize: 500,
@@ -191,6 +175,7 @@ type TpsBarChartProps = {
     setSeries: SetSeries;
 };
 function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
+    const palette = usePalette();
     const { perfHistory, avgTps, historyMaxTps } = performanceInfo;
     const averageTps = Math.round(avgTps != null ? avgTps : 0.0).toLocaleString('en-US');
     const transactionCount = <AnimatedTransactionCount info={performanceInfo} />;
@@ -199,8 +184,8 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
     // full interval instead of stretching the bars it has across it.
     const seriesData = padStart(getOwn(perfHistory, series), BAR_COUNT);
     const chartOptions = React.useMemo<ChartOptions<'bar'>>(
-        () => TPS_CHART_OPTIONS(historyMaxTps, minutesPerBar),
-        [historyMaxTps, minutesPerBar],
+        () => TPS_CHART_OPTIONS(historyMaxTps, minutesPerBar, palette),
+        [historyMaxTps, minutesPerBar, palette],
     );
 
     // The external tooltip div is appended to document.body, outside React; without mouseout (e.g. keyboard
@@ -216,7 +201,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 borderSkipped: false,
                 borderWidth: { bottom: 0, left: 0, right: BAR_GAP, top: 0 },
                 categoryPercentage: 1,
-                data: seriesData.map(val => (val === undefined ? null : val || 0)),
+                data: seriesData.map(value => value ?? null),
                 hoverBackgroundColor: palette.hover,
                 hoverBorderColor: 'transparent',
             },
@@ -238,12 +223,12 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 <div className="flex w-full items-center justify-between gap-3">
                     <span className="text-sm text-outer-space-300">TPS history</span>
 
-                    <div className="flex gap-1.5">
+                    <div role="group" aria-label="TPS history range" className="flex gap-1.5">
                         {SERIES.map(key => (
                             <Button
                                 key={key}
                                 variant="outline"
-                                className="aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+                                className="min-w-10 tabular-nums aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
                                 size="sm"
                                 aria-pressed={series === key}
                                 onClick={() => setSeries(key)}
@@ -266,6 +251,18 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                         plugins={[TIME_SCALE_PLUGIN]}
                     />
                 </div>
+
+                <ol className="sr-only" aria-label={`TPS history · ${interval}`}>
+                    {seriesData.map((value, index) => {
+                        if (value == null) return null;
+                        const age = barAge(index, minutesPerBar);
+                        return (
+                            <li key={age}>
+                                {age}: {formatTps(value)}
+                            </li>
+                        );
+                    })}
+                </ol>
 
                 <p className="m-0 text-sm text-outer-space-300">
                     Transaction confirmation stats are available on{' '}
@@ -338,7 +335,7 @@ function padStart<T>(series: T[], length: number): (T | undefined)[] {
  *
  * 1. The first label starts at the first bar's left edge, in line with the text above and below the chart; centred
  *    under a bar at the canvas edge it would be cut.
- * 2. The hovered bar's time is written under it, in white, over the regular ticks: the labels it covers are cleared
+ * 2. The hovered bar's time is written under it over the regular ticks: the labels it covers are cleared
  *    first, and the canvas is transparent, so the card shows through instead of a painted patch. The ticks themselves
  *    never change, so neither does the layout.
  */
@@ -363,7 +360,7 @@ const TIME_SCALE_PLUGIN: Plugin<'bar'> = {
         ctx.clearRect(left - HOVERED_TIME_GAP, scale.top, textWidth + 2 * HOVERED_TIME_GAP, scale.height);
         renderText(ctx, text, 0, item.textOffset, item.font, {
             ...item.options,
-            color: palette.text,
+            color: currentPalette().text,
             textAlign: 'left',
             translation: [left, y],
         });
@@ -383,6 +380,14 @@ const TIME_SCALE_PLUGIN: Plugin<'bar'> = {
 
 // Clear space either side of the hovered time, so a covered tick never shows a sliver against it.
 const HOVERED_TIME_GAP = 4;
+
+function formatTps(value: number) {
+    return `${value.toLocaleString('en-US')} TPS`;
+}
+
+function barAge(index: number, minutesPerBar: number) {
+    return `${formatMinutesAgo((BAR_COUNT - index) * minutesPerBar)} ago`;
+}
 
 /** A bar's place on the time scale: "now" for the latest, otherwise how long ago it starts. */
 function barTime(index: number, minutesPerBar: number) {

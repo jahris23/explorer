@@ -39,7 +39,7 @@ export function SectionTabs() {
             )}
         >
             <div className="flex lg:items-center lg:gap-14">
-                <span className={cn(MONO_LABEL, 'hidden text-heavy-metal-300 lg:block lg:w-[20vw] lg:shrink-0')}>
+                <span className={cn(MONO_LABEL, 'hidden text-heavy-metal-300 lg:block lg:w-1/5 lg:shrink-0')}>
                     Sections
                 </span>
                 <div

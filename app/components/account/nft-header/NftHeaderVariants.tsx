@@ -175,7 +175,7 @@ function NftArt({ uri, onCard = false }: { uri?: string | undefined; onCard?: bo
 function NftArtFallback({ onCard, reason }: { onCard: boolean; reason?: string | undefined }) {
     return (
         <div
-            className={cn(nftArtPlaceholderVariants({ onCard }), 'overflow-hidden bg-[#212b2a]')}
+            className={cn(nftArtPlaceholderVariants({ onCard }), 'overflow-hidden bg-heavy-metal-800')}
             data-testid="nft-art-fallback"
         >
             {/* eslint-disable-next-line @next/next/no-img-element -- the fallback carries the failure reason, as in `ProxiedImage` */}
@@ -201,7 +201,7 @@ function OriginalLink({ uri }: { uri?: string }) {
     const trigger = (
         <button
             type="button"
-            className="inline-flex border-0 bg-transparent p-0 text-left text-sm text-[#33a382] hover:text-[#2b8a6e]"
+            className="inline-flex border-0 bg-transparent p-0 text-left text-sm text-accent hover:text-dark-accent-hover"
         >
             {/* One flex item, so the button's baseline is its first line's once the site wraps. */}
             <span>

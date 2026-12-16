@@ -183,7 +183,7 @@ export function IdlCard({ programId }: { programId: string }) {
                 <Tooltip>
                     <TooltipTrigger asChild>
                         <span
-                            className="inline-flex cursor-help items-center text-[#fa62fc]"
+                            className="inline-flex cursor-help items-center text-dk-warning-on-dark"
                             aria-label="Fallback IDL source"
                         >
                             <AlertCircle size={14} />

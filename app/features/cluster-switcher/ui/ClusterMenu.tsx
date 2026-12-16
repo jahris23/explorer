@@ -21,6 +21,8 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Plus } from 'react-feather';
 
+import { themeColor } from '@/app/styles/palette';
+
 import { describeSaveError } from '../lib/cluster-storage';
 import {
     ACTIVE_ROW,
@@ -36,9 +38,9 @@ import { KnownMark } from './provenance-mark';
 import { SavedEndpointRow } from './SavedEndpointRow';
 
 const STATUS_LABEL: Record<ClusterStatus, { colour: string; label: string }> = {
-    [ClusterStatus.Connected]: { colour: '#1dd79b', label: 'connected' },
-    [ClusterStatus.Connecting]: { colour: '#fa62fc', label: 'connecting' },
-    [ClusterStatus.Failure]: { colour: '#b45be1', label: 'not connected' },
+    [ClusterStatus.Connected]: { colour: themeColor('success'), label: 'connected' },
+    [ClusterStatus.Connecting]: { colour: themeColor('warning'), label: 'connecting' },
+    [ClusterStatus.Failure]: { colour: themeColor('danger'), label: 'not connected' },
 };
 
 const SECTION_CAPTION = 'px-3 text-xs font-normal uppercase text-outer-space-300';

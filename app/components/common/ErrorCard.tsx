@@ -19,14 +19,15 @@ export function ErrorCard({
                 {text}
                 {retry && (
                     <>
-                        <Button ui="dashkit" variant="white" className="ml-3 hidden md:inline" onClick={retry} asChild>
-                            <span>{buttonText}</span>
+                        <Button
+                            type="button"
+                            ui="dashkit"
+                            variant="white"
+                            className="mt-6 w-full md:ml-3 md:mt-0 md:w-auto"
+                            onClick={retry}
+                        >
+                            {buttonText}
                         </Button>
-                        <div className="mt-6 block md:hidden">
-                            <Button ui="dashkit" variant="white" className="w-full" onClick={retry} asChild>
-                                <span>{buttonText}</span>
-                            </Button>
-                        </div>
                         {subtext && (
                             <div className="text-dk-gray-700">
                                 <hr></hr>

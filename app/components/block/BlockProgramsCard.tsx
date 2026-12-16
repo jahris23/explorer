@@ -116,11 +116,8 @@ function ProgramStatsCollapsible({ stats }: { stats: ProgramStats }) {
 function ProgramsCollapsible({ stats }: { stats: ProgramStats }) {
     const { ixFrequency, programEntries, showSuccessRate, totalInstructions, totalTransactions, txSuccesses } = stats;
 
-    // Program takes the slack; the count+percentage columns are a fixed 8.5rem track (wide enough for a
-    // "count (percent)" pair), the single-value Success column narrower (5rem). Fixed (not `auto`) so the
-    // header and each row resolve identical track widths. Inline so the Storybook JIT can't purge it.
     const gridStyle: React.CSSProperties = {
-        gridTemplateColumns: `minmax(0,1fr) 8.5rem 8.5rem${showSuccessRate ? ' 5rem' : ''}`,
+        gridTemplateColumns: `minmax(0,3fr) repeat(2, minmax(8.5rem,1fr))${showSuccessRate ? ' minmax(5rem,1fr)' : ''}`,
     };
     const txPctHelp = `Share of the block's ${totalTransactions.toLocaleString('en-US')} processed transactions that invoked this program.`;
     const ixPctHelp = `Share of the block's ${totalInstructions.toLocaleString('en-US')} total instructions that invoked this program.`;
@@ -182,7 +179,7 @@ function ProgramRow({
     const successRate = showSuccessRate ? percentOf(successes, txFreq, 0) : undefined;
     const cells: ResponsiveCell[] = [
         {
-            children: <Address address={programId} link />,
+            children: <Address address={programId} link wrapLabel />,
             desktopClassName: 'min-w-0',
             key: 'program',
             label: 'Program',

@@ -17,11 +17,13 @@ import { cn } from '@/app/components/shared/utils';
 // non-`<table>` implementation (e.g. CSS grid) without changing call sites.
 const tableBase = [
     'w-full text-dk-sm tabular-nums text-white',
-    '[&_thead_th]:bg-dark-background [&_thead_th]:uppercase [&_thead_th]:text-dk-xs',
-    '[&_thead_th]:font-normal [&_thead_th]:tracking-wider [&_thead_th]:text-dark-muted-foreground',
+    '[&_thead_th]:bg-heavy-metal-800 [&_thead_th]:uppercase [&_thead_th]:text-xs',
+    '[&_thead_th]:font-medium [&_thead_th]:tracking-wide [&_thead_th]:text-muted',
     '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
     '[&_th]:p-4 [&_td]:p-4',
-    '[&_thead_th]:border-dark-border [&_tbody_td]:border-dark-border',
+    '[&_thead_th]:border-outer-space-800 [&_tbody_td]:border-dark-border',
+    '[&_tbody_tr]:row-stripe',
+    '[&_tbody_tr:focus-within]:row-highlight [@media(hover:hover)]:[&_tbody_tr:hover]:row-highlight',
 ];
 
 const tableVariants = cva(tableBase, {
@@ -168,10 +170,7 @@ const SectionRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HT
         <tr
             ref={ref}
             data-section=""
-            className={cn(
-                'bg-dark-background text-dk-xs font-semibold uppercase tracking-[0.08em] text-dark-muted-foreground',
-                className,
-            )}
+            className={cn('bg-heavy-metal-800 text-xs font-medium uppercase tracking-wide text-muted', className)}
             {...props}
         />
     ),

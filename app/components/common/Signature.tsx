@@ -18,6 +18,7 @@ export function Signature({ signature, link, noTruncate, ...rest }: Props) {
     return (
         <TruncatedValue
             value={signature}
+            noun="signature"
             href={link ? transactionPath : undefined}
             truncation={{ enabled: !noTruncate, midTruncateChars: SIGNATURE_MID_TRUNCATE_CHARS }}
             {...rest}

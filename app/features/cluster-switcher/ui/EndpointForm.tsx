@@ -62,7 +62,7 @@ export function EndpointForm({
                 {host}
             </span>
             {error && (
-                <span className="text-xs leading-snug text-[#b45be1]" data-testid="save-cluster-error">
+                <span className="text-xs leading-snug text-dk-danger" data-testid="save-cluster-error">
                     {error}
                 </span>
             )}

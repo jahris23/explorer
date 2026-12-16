@@ -10,7 +10,7 @@ export const INSPECTOR_INPUT_LABEL = 'Inspector input';
 const textareaVariants = cva(
     [
         'block min-h-[126px] w-full resize-none rounded-lg border border-solid bg-heavy-metal-900 px-4 py-3',
-        'font-mono text-sm text-white placeholder:text-outer-space-300',
+        'font-mono text-base text-white placeholder:text-outer-space-300 sm:text-sm',
         'focus:outline-none focus-visible:outline-none',
     ],
     {

@@ -20,7 +20,7 @@ const sourceBorderVariants = cva('flex rounded border border-solid p-px opacity-
 
 const buttonVariants = cva(
     [
-        'flex w-full shrink-0 items-center rounded border border-solid bg-[#1C2120] p-2',
+        'flex w-full shrink-0 items-center rounded border border-solid bg-heavy-metal-800 p-2',
         'md:h-[stretch] md:max-h-fit md:min-h-[69px] md:w-[160px] md:flex-col md:items-start md:px-3 md:py-2',
     ],
     {

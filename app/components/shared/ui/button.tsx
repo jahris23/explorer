@@ -5,10 +5,6 @@ import * as React from 'react';
 
 import { cn } from '@/app/components/shared/utils';
 
-// `ui` picks the visual lineage, mirroring Badge / BaseCard / BaseTable. `dashkit` emits the raw
-// Bootstrap `.btn` + `.btn-<variant>` classes the rest of the app currently uses, so migrations
-// don't change visuals; the dashkit branch + the dashkit-only variant values get deleted once the
-// dashkit SCSS is gone.
 const buttonVariants = cva([], {
     compoundVariants: [
         // ===== ui="tw" =====
@@ -17,7 +13,7 @@ const buttonVariants = cva([], {
                 'border-solid',
                 'inline-flex items-center justify-center',
                 'whitespace-nowrap text-sm font-medium',
-                'transition-colors',
+                'motion-safe:transition-colors motion-safe:duration-100',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-accent',
                 'disabled:pointer-events-none disabled:opacity-50',
                 '[&_svg]:pointer-events-none [&_svg]:shrink-0',
@@ -26,13 +22,13 @@ const buttonVariants = cva([], {
         },
         // gap/rounding/svg sizing live on the size compounds (not the shared base) so a size
         // can redefine them without fighting stylesheet order — cn() here does not dedupe.
-        { class: 'h-6 gap-2 rounded px-2 !text-[11px] !font-normal [&_svg]:size-3', size: 'compact', ui: 'tw' },
+        { class: 'h-6 gap-2 rounded px-2 !text-xs !font-normal [&_svg]:size-3', size: 'compact', ui: 'tw' },
         { class: 'h-9 gap-2 rounded px-2 text-xs [&_svg]:size-3', size: 'default', ui: 'tw' },
         { class: 'h-7 w-7 gap-2 rounded [&_svg]:size-3', size: 'icon', ui: 'tw' },
         // Icon button that fits one line of text (20px leading plus its padding), e.g. per-row copy.
         { class: 'h-6 w-6 gap-2 rounded [&_svg]:size-3', size: 'icon-sm', ui: 'tw' },
         { class: 'h-10 gap-2 rounded px-8 [&_svg]:size-3', size: 'lg', ui: 'tw' },
-        { class: 'h-7 gap-2 rounded px-2 text-xs [&_svg]:size-3', size: 'sm', ui: 'tw' },
+        { class: 'h-7 gap-2 rounded px-2 text-xs font-normal [&_svg]:size-3', size: 'sm', ui: 'tw' },
         // Toolbar action row (pairs with variant="quiet"): tighter box than `sm` so a bare
         // label + icon sits close to its neighbours without a fill to separate them.
         { class: 'h-7 gap-1.5 rounded px-0 text-sm font-normal [&_svg]:size-4', size: 'toolbar', ui: 'tw' },
@@ -42,12 +38,12 @@ const buttonVariants = cva([], {
         { class: 'h-16 flex-col gap-1 rounded-lg px-2 text-xs [&_svg]:size-4', size: 'tile', ui: 'tw' },
         { class: 'border-0 bg-accent text-gray-900 hover:bg-accent/90', ui: 'tw', variant: 'accent' },
         {
-            class: 'border border-outer-space-800 bg-outer-space-900 text-neutral-200 rounded-sm leading-none tracking-[-0.44px]',
+            class: 'border border-outer-space-800 bg-outer-space-900 text-neutral-200 rounded-sm leading-none',
             ui: 'tw',
             variant: 'compact',
         },
         {
-            class: 'border bg-neutral-900 text-neutral-50 shadow hover:bg-neutral-900/90',
+            class: 'border bg-heavy-metal-800 text-dark-foreground hover:bg-neutral-800',
             ui: 'tw',
             variant: 'default',
         },
@@ -56,7 +52,7 @@ const buttonVariants = cva([], {
         { active: true, class: 'border-accent', ui: 'tw', variant: 'default' },
         {
             // border-0 (here and below): UA buttons carry a 2px border and @tailwind base is skipped
-            class: 'border-0 bg-red-500 text-neutral-50 shadow-sm hover:bg-red-500/90',
+            class: 'border-0 bg-dk-danger text-neutral-950 hover:bg-dk-danger/90',
             ui: 'tw',
             variant: 'destructive',
         },
@@ -65,9 +61,9 @@ const buttonVariants = cva([], {
             ui: 'tw',
             variant: 'ghost',
         },
-        { class: 'border-0 text-neutral-900 underline-offset-4 hover:underline', ui: 'tw', variant: 'link' },
+        { class: 'border-0 bg-transparent text-accent underline-offset-4 hover:underline', ui: 'tw', variant: 'link' },
         {
-            class: 'border border-neutral-600 bg-transparent text-white hover:bg-neutral-600/10 hover:text-white focus-visible:ring-1 focus-visible:ring-offset-1',
+            class: 'border border-outer-space-700 bg-transparent text-dark-foreground hover:border-neutral-500 hover:bg-heavy-metal-800 active:bg-neutral-800 data-[state=open]:border-accent data-[state=open]:bg-heavy-metal-800',
             ui: 'tw',
             variant: 'outline',
         },
@@ -83,7 +79,7 @@ const buttonVariants = cva([], {
             variant: 'quiet',
         },
         {
-            class: 'border-0 bg-neutral-100 text-neutral-900 shadow-sm hover:bg-neutral-100/80',
+            class: 'border-0 bg-neutral-100 text-neutral-900 hover:bg-neutral-100/80',
             ui: 'tw',
             variant: 'secondary',
         },
@@ -98,7 +94,7 @@ const buttonVariants = cva([], {
                 'inline-block text-center align-middle cursor-pointer select-none',
                 'border border-solid',
                 'font-normal',
-                'transition-[color,background-color,border-color,box-shadow] duration-150 ease-in-out',
+                'motion-safe:transition-colors motion-safe:duration-100',
                 'disabled:pointer-events-none disabled:opacity-[0.65]',
             ),
             ui: 'dashkit',
@@ -127,7 +123,7 @@ const buttonVariants = cva([], {
             variant: 'white',
         },
         {
-            class: 'bg-[#232323] border-[#232323] text-white hover:bg-[#1e1e1e] hover:border-[#1c1c1c]',
+            class: 'bg-heavy-metal-800 border-outer-space-800 text-white hover:bg-neutral-800 hover:border-outer-space-700',
             ui: 'dashkit',
             variant: 'black',
         },
@@ -142,22 +138,22 @@ const buttonVariants = cva([], {
             variant: 'outline-primary',
         },
         {
-            class: 'bg-transparent border-[#b45be1] text-[#b45be1] hover:bg-[#b45be1] hover:border-[#b45be1] hover:text-white disabled:bg-transparent disabled:text-[#b45be1]',
+            class: 'bg-transparent border-dk-danger text-dk-danger hover:bg-dk-danger hover:text-neutral-950',
             ui: 'dashkit',
             variant: 'outline-danger',
         },
         {
-            class: 'bg-transparent border-[#fa62fc] text-[#fa62fc] hover:bg-[#fa62fc] hover:border-[#fa62fc] hover:text-white disabled:bg-transparent disabled:text-[#fa62fc]',
+            class: 'bg-transparent border-dk-warning-on-dark text-dk-warning-on-dark hover:bg-dk-warning-on-dark hover:text-neutral-950',
             ui: 'dashkit',
             variant: 'outline-warning',
         },
         {
-            class: 'bg-[#fa62fc] border-[#fa62fc] text-white hover:bg-[#d553d6] hover:border-[#c84eca]',
+            class: 'bg-dk-warning-on-dark border-dk-warning-on-dark text-neutral-950 hover:bg-dk-warning-on-dark/90',
             ui: 'dashkit',
             variant: 'warning',
         },
         {
-            class: 'bg-[#b45be1] border-[#b45be1] text-white hover:bg-[#994dbf] hover:border-[#9049b4]',
+            class: 'bg-dk-danger border-dk-danger text-neutral-950 hover:bg-dk-danger/90',
             ui: 'dashkit',
             variant: 'danger',
         },

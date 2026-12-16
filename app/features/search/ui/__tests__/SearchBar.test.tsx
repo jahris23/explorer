@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
 
 import { searchAnalytics } from '@/app/shared/lib/analytics';
@@ -111,9 +112,21 @@ describe('SearchBar', () => {
         const input = typeAndSettle('token');
         expect(input).toHaveValue('token');
 
-        fireEvent.mouseDown(screen.getByRole('button', { name: 'Clear search' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
 
         expect(input).toHaveValue('');
+    });
+
+    it('should clear from the keyboard and return focus to search', async () => {
+        const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+        setup();
+        const input = typeAndSettle('token');
+        screen.getByRole('button', { name: 'Clear search' }).focus();
+        await user.keyboard('{Enter}');
+
+        expect(input).toHaveValue('');
+        expect(input).toHaveFocus();
+        expect(mockNavigate).not.toHaveBeenCalled();
     });
 
     it('should show "No Results" when search returns empty', () => {

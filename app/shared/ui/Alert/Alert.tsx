@@ -8,37 +8,45 @@ import { cn } from '@/app/components/shared/utils';
 // Base keeps `mb-6`; callers managing their own spacing pass `!mb-0`.
 const alertVariants = cva(['relative', 'mb-6', 'rounded-dk', 'border', 'border-solid', 'px-4', 'py-3', 'text-sm'], {
     compoundVariants: [
-        { appearance: 'filled', class: 'border-dk-danger bg-dk-danger text-dk-white', variant: 'danger' },
-        { appearance: 'filled', class: 'border-transparent', variant: 'default' },
-        { appearance: 'filled', class: 'border-dk-info bg-dk-info text-dk-white', variant: 'info' },
-        { appearance: 'filled', class: 'border-[red] bg-[red] text-dk-white', variant: 'scam' },
         {
             appearance: 'filled',
-            class: 'border-dk-success-on-dark bg-dk-success-on-dark text-dk-gray-900',
+            class: 'text-neutral-950 [&_a]:text-inherit [&_a]:underline',
+            variant: ['danger', 'info', 'scam', 'success', 'warning'],
+        },
+        {
+            appearance: 'filled',
+            class: 'border-dk-danger bg-dk-danger',
+            variant: ['danger', 'scam'],
+        },
+        { appearance: 'filled', class: 'border-transparent', variant: 'default' },
+        {
+            appearance: 'filled',
+            class: 'border-dk-info bg-dk-info',
+            variant: 'info',
+        },
+        {
+            appearance: 'filled',
+            class: 'border-dk-success-on-dark bg-dk-success-on-dark',
             variant: 'success',
         },
         {
             appearance: 'filled',
-            class: 'border-dk-warning-on-dark bg-dk-warning-on-dark text-dk-white',
+            class: 'border-dk-warning-on-dark bg-dk-warning-on-dark',
             variant: 'warning',
         },
-        { appearance: 'outlined', class: 'border-dk-danger text-dk-danger', variant: 'danger' },
+        { appearance: 'outlined', class: 'border-dk-danger text-dk-danger', variant: ['danger', 'scam'] },
         { appearance: 'outlined', class: 'border-outer-space-800', variant: 'default' },
         {
             appearance: 'outlined',
-            class: cn(
-                'border-blue-500/25 bg-blue-500/10 text-blue-100 [&_.alert-icon]:text-blue-300',
-                '[&_a]:text-blue-300 [&_a]:underline hover:[&_a]:text-blue-200',
-            ),
+            class: cn('border-outer-space-800 bg-dk-gray-800-dark text-dark-foreground', '[&_a]:underline'),
             variant: 'info',
         },
-        { appearance: 'outlined', class: 'border-[red] text-[red]', variant: 'scam' },
         { appearance: 'outlined', class: 'border-dk-success-on-dark text-dk-success-on-dark', variant: 'success' },
         {
             appearance: 'outlined',
             class: cn(
-                'border-dk-warning-on-dark/25 bg-dk-warning-on-dark/10 text-destructive-200 [&_.alert-icon]:text-dk-warning-on-dark',
-                '[&_a]:text-destructive-300 [&_a]:underline hover:[&_a]:text-destructive-200',
+                'border-dk-warning-on-dark/25 bg-dk-warning-on-dark/10 text-dk-warning-on-dark',
+                '[&_a]:text-inherit [&_a]:underline',
             ),
             variant: 'warning',
         },

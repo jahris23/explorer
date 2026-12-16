@@ -14,7 +14,7 @@ describe('PageSections', () => {
         );
         const root = screen.getByTestId('sections');
 
-        expect(root).toHaveClass('flex', 'flex-col', 'space-y-9', 'lg:space-y-12');
+        expect(root).toHaveClass('flex', 'flex-col', 'space-y-section');
         expect(screen.getByText('first')).toBeInTheDocument();
         expect(screen.getByText('second')).toBeInTheDocument();
     });

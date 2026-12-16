@@ -2,15 +2,15 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 
 import { cnPrefixed } from '@/app/components/shared/utils';
+import { pageContainerVariants } from '@/app/shared/ui/page-container/PageContainer';
 
 const pageLayoutVariants = cva(
-    'mx-auto flex flex-col px-4 pt-3 selection:bg-neutral-200 selection:text-neutral-950 lg:px-6 lg:pt-5',
+    [pageContainerVariants(), 'flex flex-col pt-section selection:bg-neutral-200 selection:text-neutral-950'],
     {
         defaultVariants: { width: 'default' },
         variants: {
-            // Content column max-width. `default` caps at the detail-page width; `full` spans the parent.
             width: {
-                default: 'max-w-5xl',
+                default: '',
                 full: 'max-w-none',
             },
         },

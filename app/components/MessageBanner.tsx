@@ -68,7 +68,7 @@ export function MessageBanner() {
     }
 
     return (
-        <div className="bg-dk-info text-white">
+        <div className="bg-heavy-metal-800 text-white">
             <PageContainer>
                 <div className="flex flex-col items-center justify-center py-3 text-center">
                     <h3 className="mb-0 leading-6">

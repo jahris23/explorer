@@ -5,9 +5,8 @@ import type { RpcMemo } from '@entities/transaction-data';
 import type { ReactNode } from 'react';
 
 import { cn } from '@/app/components/shared/utils';
-import { DataListCard } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 export const STATUS_BADGE = {
     failed: { label: 'Failed', variant: 'warning' },
@@ -62,17 +61,11 @@ export function BaseTransactionHistoryCard({
     const isEmpty = rows.length === 0;
 
     const header = !isEmpty ? (
-        <div
-            className={cn(
-                'hidden items-baseline gap-4 border-0 border-b border-solid border-white/10 text-xs uppercase text-outer-space-300 lg:grid',
-                ROW_PADDING,
-                historyGridCols(hasTimeColumn),
-            )}
-        >
+        <div className={cn('hidden items-baseline gap-4 lg:grid', DATA_LIST_HEADER, historyGridCols(hasTimeColumn))}>
             <div>Transaction Signature</div>
             {hasTimeColumn && <div>{hasMemos ? 'Time / Memo' : 'Time'}</div>}
             <div>Block</div>
-            <div>Size (bytes)</div>
+            <div className="text-right">Size (bytes)</div>
         </div>
     ) : undefined;
 

@@ -7,7 +7,7 @@ import { cn } from '@components/shared/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 import Link from 'next/link';
 
-const truncatedValueVariants = cva('relative flex w-full min-w-0 justify-start overflow-x-hidden', {
+const truncatedValueVariants = cva('relative flex w-full min-w-0 justify-start overflow-x-clip', {
     defaultVariants: {
         alignItems: 'center',
         alignRight: false,
@@ -31,6 +31,7 @@ export type TruncationOptions = {
 
 export type TruncatedValueProps = {
     value: string;
+    noun?: string;
     href?: string | undefined;
     truncation?: TruncationOptions;
     className?: string;
@@ -50,6 +51,7 @@ export type TruncatedValueProps = {
  */
 export function TruncatedValue({
     value,
+    noun,
     href,
     truncation = { enabled: true },
     alignItems,
@@ -73,7 +75,7 @@ export function TruncatedValue({
                     {value}
                 </span>
             )}
-            <Copyable text={value}>
+            <Copyable text={value} noun={noun}>
                 <Tooltip>
                     <TooltipTrigger asChild>
                         {/* A link is already focusable, so only the plain variant needs a tab stop, and only once truncation hides part of the value. */}

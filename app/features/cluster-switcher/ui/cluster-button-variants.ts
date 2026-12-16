@@ -15,17 +15,17 @@ export const clusterButtonVariants = cva(cn(buttonVariants({ size: 'default', ui
     compoundVariants: [
         {
             active: true,
-            className: 'border-[#1dd79b] text-[#1dd79b] hover:text-[#1dd79b]',
+            className: 'border-dk-success-on-dark text-dk-success-on-dark hover:text-dk-success-on-dark',
             status: ClusterStatus.Connected,
         },
         {
             active: true,
-            className: 'border-[#fa62fc] text-[#fa62fc] hover:text-[#fa62fc]',
+            className: 'border-dk-warning-on-dark text-dk-warning-on-dark hover:text-dk-warning-on-dark',
             status: ClusterStatus.Connecting,
         },
         {
             active: true,
-            className: 'border-[#b45be1] text-[#b45be1] hover:text-[#b45be1]',
+            className: 'border-dk-danger text-dk-danger hover:text-dk-danger',
             status: ClusterStatus.Failure,
         },
     ],
@@ -34,7 +34,7 @@ export const clusterButtonVariants = cva(cn(buttonVariants({ size: 'default', ui
     },
     variants: {
         active: {
-            false: 'bg-[#1e2423] border-[#343a37] text-white hover:bg-[#1a1f1e] hover:border-[#2a2e2c] hover:text-white',
+            false: 'bg-heavy-metal-800 border-outer-space-800 text-white hover:bg-outer-space-800 hover:text-white',
             true: '',
         },
         status: {

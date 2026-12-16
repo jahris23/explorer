@@ -47,7 +47,7 @@ import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from '@/app/comp
 import { Input } from '@/app/components/shared/ui/input';
 import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
-import { DataListCard } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
@@ -271,10 +271,10 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
             // The record count rides in the title as a muted, smaller run.
             title={
                 <>
-                    <span className="mr-2">Block Transactions</span>
+                    <span className="mr-1 sm:mr-2">Block Transactions</span>
                     {/* `inline-block` keeps the count atomic: it wraps to the next line whole rather than
                         breaking mid-phrase when it can't sit beside the title. */}
-                    <span className="inline-block text-sm font-normal text-outer-space-300">
+                    <span className="inline-block text-sm font-normal tabular-nums tracking-normal text-outer-space-300">
                         {filteredTransactions.length} {isFilterSet ? 'filtered records' : 'records'}
                     </span>
                 </>
@@ -368,6 +368,7 @@ function isFailed(tx: Pick<TransactionWithInvocations, 'meta' | 'signature'>): b
 }
 
 // One shared formatter instance — constructing `Intl.NumberFormat` per call is needlessly expensive.
+const HISTORY_GRID_GAP = 'gap-3 lg:gap-4';
 const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
 const numberFmt = (n: number | bigint) => NUMBER_FORMAT.format(n);
 
@@ -386,13 +387,8 @@ function BlockHistoryGrid({
     sortMode: SortMode;
     sortDirection: SortDirection;
 }) {
-    // Signature takes the slack; the numeric columns are capped wide enough for their label + sort
-    // chevrons. The Compute column only exists when compute data is available. Inline (not a
-    // `grid-cols-[…]` class) so the Storybook JIT can't purge it.
     const gridStyle: React.CSSProperties = {
-        gridTemplateColumns: `minmax(auto,2.5rem) minmax(0,1fr) minmax(auto,7rem) minmax(auto,7.5rem) ${
-            showComputeUnits ? 'minmax(auto,7.5rem) ' : ''
-        }minmax(auto,4rem)`,
+        gridTemplateColumns: `2.5rem minmax(0,3fr) 7rem repeat(${showComputeUnits ? 2 : 1}, minmax(7.5rem,1fr)) minmax(4rem,1fr)`,
     };
 
     // `sortKey` maps the header to the URL sort param (undefined = not sortable). The active column's
@@ -412,35 +408,30 @@ function BlockHistoryGrid({
 
     return (
         <div className="text-sm text-white">
-            <div
-                style={gridStyle}
-                className={cn(
-                    'hidden gap-4 border-b border-solid border-white/10 text-xs uppercase text-outer-space-300 md:grid',
-                    ROW_PADDING,
-                )}
-            >
+            <div style={gridStyle} className={cn('hidden md:grid', DATA_LIST_HEADER, HISTORY_GRID_GAP)}>
                 {headers.map(header => {
                     const sortKey = header.sortKey;
-                    const active = sortKey !== undefined && sortMode === sortKey;
+                    if (sortKey === undefined) return <div key={header.label}>{header.label}</div>;
+                    const active = sortMode === sortKey;
+                    const label = sortKey === 'index' ? 'Index' : header.label;
+                    const direction = sortDirection === 'asc' ? 'ascending' : 'descending';
                     return (
-                        <div
+                        <button
                             key={header.label}
+                            type="button"
+                            aria-label={active ? `${label}, sorted ${direction}` : label}
                             className={cn(
-                                header.numeric && 'text-right',
-                                sortKey !== undefined && 'cursor-pointer select-none',
-                                active && 'text-white',
+                                'relative cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
+                                header.numeric ? 'text-right' : 'text-left',
+                                active ? 'text-white' : 'text-muted',
                             )}
-                            onClick={sortKey !== undefined ? () => onSort(sortKey) : undefined}
+                            onClick={() => onSort(sortKey)}
                         >
-                            {/* The chevron pair always follows the label (right-aligned numeric columns keep it
-                                to the right of the label too). */}
-                            <span className="inline-flex items-center gap-2">
+                            <span className="inline-flex items-center gap-1">
                                 {header.label}
-                                {sortKey !== undefined && (
-                                    <SortIndicator direction={active ? sortDirection : undefined} />
-                                )}
+                                <SortIndicator direction={active ? sortDirection : undefined} />
                             </span>
-                        </div>
+                        </button>
                     );
                 })}
             </div>
@@ -481,7 +472,7 @@ function BlockHistoryGridRow({
         </Badge>
     );
     const signatureNode = tx.signature ? <Signature signature={tx.signature} link /> : '-';
-    const feeNode = tx.meta !== null ? <SolBalance lamports={tx.meta.fee} /> : 'Unknown';
+    const feeNode = tx.meta !== null ? <SolBalance lamports={tx.meta.fee} alignDecimals /> : 'Unknown';
     const reserved = tx.reservedComputeUnits !== undefined ? numberFmt(tx.reservedComputeUnits) : 'Unknown';
     const compute = `${tx.computeUnitsFromTruncatedLogs ? '>' : ''}${tx.computeUnits !== undefined ? numberFmt(tx.computeUnits) : 'Unknown'}`;
     const txnCost = tx.costUnits !== undefined ? numberFmt(tx.costUnits) : 'Unknown';
@@ -493,13 +484,16 @@ function BlockHistoryGridRow({
         ) : (
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
-            <div className="grid items-center gap-x-1.5 gap-y-0.5" style={{ gridTemplateColumns: 'auto 1fr' }}>
+            <div
+                className="grid items-baseline gap-x-1.5 gap-y-0.5 text-dk-sm leading-5 md:text-sm [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                style={{ gridTemplateColumns: 'auto 1fr' }}
+            >
                 {entries.map(([programId, count]) => (
                     <React.Fragment key={programId}>
                         <span className="whitespace-nowrap text-right tabular-nums text-outer-space-300">
                             {count} ×
                         </span>
-                        <Address address={address(programId)} link />
+                        <Address address={address(programId)} link wrapLabel />
                     </React.Fragment>
                 ))}
             </div>
@@ -510,8 +504,10 @@ function BlockHistoryGridRow({
     const signatureHeader = (
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="min-w-0">{signatureNode}</span>
-            {badge}
-            {versionBadge}
+            <span className="inline-flex items-center gap-1">
+                {badge}
+                {versionBadge}
+            </span>
         </div>
     );
     // Signature cell: on desktop the invoked programs stack beneath the signature+badge header; on mobile
@@ -550,7 +546,7 @@ function BlockHistoryGridRow({
             cells={cells}
             gridStyle={gridStyle}
             mobileClassName="relative gap-1.5"
-            desktopClassName="gap-4"
+            desktopClassName={HISTORY_GRID_GAP}
             pinnedTopRight={<span className="absolute right-3 top-2.5 text-outer-space-300">#{tx.index + 1}</span>}
         />
     );
@@ -847,7 +843,7 @@ function FilterChip({
     }, [applyReset, currentPathname, currentSearchParams]);
 
     return (
-        <div className="inline-flex max-w-full items-center rounded-full border border-solid border-outer-space-800 bg-outer-space-900 py-0.5 pl-2.5 pr-0.5 text-sm text-white">
+        <div className="inline-flex max-w-full items-center rounded-md border border-solid border-outer-space-800 bg-outer-space-900 py-0.5 pl-2.5 pr-0.5 text-sm text-white">
             <span className="mr-1.5 shrink-0 text-outer-space-300">{field}</span>
             <span className="min-w-0 truncate">{label}</span>
             <Link

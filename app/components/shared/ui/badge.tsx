@@ -5,11 +5,10 @@ import * as React from 'react';
 
 import { cn } from '@/app/components/shared/utils';
 
-// `ui` picks the visual lineage, mirroring BaseCard / BaseTable. `dashkit` emits the raw Bootstrap
-// `.badge` + `.bg-*-soft` / `.bg-*` classes that the rest of the app currently uses so migrations don't
-// change visuals; the dashkit branch + the dashkit-only variant values get deleted once the dashkit
-// SCSS is gone.
-const badgeVariants = cva([], {
+// Keep existing size and spacing variants. Both layouts share status colours.
+const badgeBase =
+    'border-transparent [&_a]:text-inherit [&_a]:hover:text-inherit [&[href]]:hover:underline [&[href]]:focus-visible:underline';
+const badgeVariants = cva(badgeBase, {
     compoundVariants: [
         // ===== ui="tw" =====
         {
@@ -38,174 +37,41 @@ const badgeVariants = cva([], {
         { class: 'text-sm', size: 'sm', ui: 'tw' },
         { class: 'text-xs', size: 'xs', ui: 'tw' },
         { class: 'shadow-active', status: 'active', ui: 'tw' },
-        // --- tw / tone="original" — the standard Tailwind-palette treatment (default for tw). ---
+        { class: 'text-neutral-200', variant: ['default', 'transparent'] },
         {
-            class: 'border-transparent text-neutral-200 [&_a]:text-neutral-200 [&[href]]:hover:text-neutral-200 [&_a]:hover:text-neutral-200',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'default',
-        },
-        {
-            class: 'border-transparent bg-destructive text-white [&_a]:text-white [&[href]]:hover:text-white [&_a]:hover:text-white',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'destructive',
-        },
-        {
-            class: 'border-transparent bg-red-950 text-red-400 [&_a]:text-red-400 [&[href]]:hover:text-red-400 [&_a]:hover:text-red-400',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'danger',
-        },
-        {
-            class: 'border-transparent bg-teal-900 text-teal-400 [&_a]:text-teal-400 [&[href]]:hover:text-teal-400 [&_a]:hover:text-teal-400',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'info',
-        },
-        {
-            class: 'border-transparent bg-neutral-400 text-neutral-800 [&_a]:text-neutral-800 [&[href]]:hover:text-neutral-800 [&_a]:hover:text-neutral-800',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'secondary',
-        },
-        {
-            class: 'border-transparent bg-green-900 text-green-400 [&_a]:text-green-400 [&[href]]:hover:text-green-400 [&_a]:hover:text-green-400',
-            tone: 'original',
-            ui: 'tw',
+            class: 'bg-dk-success-on-dark/10 text-dk-success-on-dark',
+            tone: ['original', 'soft'],
             variant: 'success',
         },
+        { class: 'bg-dk-danger/10 text-dk-danger', tone: ['original', 'soft'], variant: ['danger', 'destructive'] },
         {
-            class: 'border-transparent bg-transparent text-neutral-200 [&_a]:text-neutral-200 [&[href]]:hover:text-neutral-200 [&_a]:hover:text-neutral-200',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'transparent',
-        },
-        {
-            class: 'border-transparent bg-orange-950 text-orange-400 [&_a]:text-orange-400 [&[href]]:hover:text-orange-400 [&_a]:hover:text-orange-400',
-            tone: 'original',
-            ui: 'tw',
+            class: 'bg-dk-warning-on-dark/10 text-dk-warning-on-dark',
+            tone: ['original', 'soft'],
             variant: 'warning',
         },
         {
-            class: 'border-transparent bg-green-950 text-green-900 [&_a]:text-green-900 [&[href]]:hover:text-green-900 [&_a]:hover:text-green-900',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'dark',
+            class: 'bg-white/[0.06] text-outer-space-200',
+            tone: ['original', 'soft'],
+            variant: ['gray', 'secondary', 'info'],
         },
-        {
-            class: 'border-transparent bg-gray-700 text-gray-400 [&_a]:text-gray-400 [&[href]]:hover:text-gray-400 [&_a]:hover:text-gray-400',
-            tone: 'original',
-            ui: 'tw',
-            variant: 'gray',
-        },
-
-        {
-            class: 'border-transparent text-neutral-200 [&_a]:text-neutral-200 [&[href]]:hover:text-neutral-200 [&_a]:hover:text-neutral-200',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'default',
-        },
-        {
-            class: 'border-transparent bg-purple-900 text-purple-500 [&_a]:text-purple-500 [&[href]]:hover:text-purple-500 [&_a]:hover:text-purple-500',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'destructive',
-        },
-        {
-            class: 'border-transparent bg-purple-900 text-purple-500 [&_a]:text-purple-500 [&[href]]:hover:text-purple-500 [&_a]:hover:text-purple-500',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'danger',
-        },
-        {
-            class: 'border-transparent bg-teal-900 text-teal-400 [&_a]:text-teal-400 [&[href]]:hover:text-teal-400 [&_a]:hover:text-teal-400',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'info',
-        },
-        {
-            class: 'border-transparent bg-gray-800 text-gray-500 [&_a]:text-gray-500 [&[href]]:hover:text-gray-500 [&_a]:hover:text-gray-500',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'secondary',
-        },
-        {
-            class: 'border-transparent bg-gray-700 text-gray-400 [&_a]:text-gray-400 [&[href]]:hover:text-gray-400 [&_a]:hover:text-gray-400',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'gray',
-        },
-        {
-            class: 'border-transparent bg-green-950 text-green-900 [&_a]:text-green-900 [&[href]]:hover:text-green-900 [&_a]:hover:text-green-900',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'dark',
-        },
-        {
-            class: 'border-transparent bg-green-800 text-green-400 [&_a]:text-green-400 [&[href]]:hover:text-green-400 [&_a]:hover:text-green-400',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'success',
-        },
-        {
-            class: 'border-transparent bg-transparent text-neutral-200 [&_a]:text-neutral-200 [&[href]]:hover:text-neutral-200 [&_a]:hover:text-neutral-200',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'transparent',
-        },
-        {
-            class: 'border-transparent bg-fuchsia-900 text-fuchsia-400 [&_a]:text-fuchsia-400 [&[href]]:hover:text-fuchsia-400 [&_a]:hover:text-fuchsia-400',
-            tone: 'soft',
-            ui: 'tw',
-            variant: 'warning',
-        },
+        { class: 'bg-dark-background text-outer-space-200', variant: 'dark' },
+        { class: 'bg-dk-success-on-dark text-neutral-950', tone: 'solid', variant: 'success' },
+        { class: 'bg-dk-danger text-neutral-950', tone: 'solid', variant: ['danger', 'destructive'] },
+        { class: 'bg-dk-warning-on-dark text-neutral-950', tone: 'solid', variant: 'warning' },
+        { class: 'bg-outer-space-200 text-neutral-950', tone: 'solid', variant: ['gray', 'secondary', 'info'] },
 
         // ===== ui="dashkit" =====
-        // Base `.badge` layout, matching dashkit `_badge.scss` + Bootstrap `.badge`:
-        // 76% font-size, line-height 1, vertical-align middle, em-based padding (0.33em y, 0.5em x).
-        // Padding-x and rounded live on per-pill compounds — cn (clsx) keeps all classes, so
-        // non-pill horizontal padding/rounded would beat the pill compound's
-        // arbitrary values in CSS source order if listed here.
         {
-            class: 'inline-block align-middle text-center whitespace-nowrap font-normal leading-none text-[76%] py-[0.33em] empty:hidden',
+            class: 'inline-block align-middle text-center whitespace-nowrap font-normal leading-4 empty:hidden',
             ui: 'dashkit',
         },
-        { baseline: true, class: 'pt-[calc(0.33em_+_1.5px)] pb-[calc(0.33em_-_1.5px)]', ui: 'dashkit' },
-        // pill=false: dashkit default — em-based horizontal padding + Bootstrap radius.
-        { class: 'px-[0.5em] rounded-[0.375rem]', pill: false, ui: 'dashkit' },
-        // size="sm" in dashkit mode mirrors the in-table appearance (parent `<td>` with 13px font
-        // → ≈10px). Useful when rendering a dashkit badge OUTSIDE a table while still wanting the compact look.
-        { class: 'text-dk-xs', size: 'sm', ui: 'dashkit' },
-        {
-            class: '[&[href]]:hover:underline [&[href]]:focus-visible:underline',
-            tone: 'soft',
-            ui: 'dashkit',
-        },
-        { class: 'bg-green-400/10 text-green-300', tone: 'soft', ui: 'dashkit', variant: 'success' },
-        { class: 'bg-teal-400/10 text-teal-300', tone: 'soft', ui: 'dashkit', variant: 'info' },
-        { class: 'bg-fuchsia-400/10 text-fuchsia-300', tone: 'soft', ui: 'dashkit', variant: 'warning' },
-        { class: 'bg-purple-400/10 text-purple-300', tone: 'soft', ui: 'dashkit', variant: ['danger', 'destructive'] },
-        { class: 'bg-neutral-800 text-neutral-300', tone: 'soft', ui: 'dashkit', variant: ['gray', 'secondary'] },
-        {
-            class: 'bg-green-950 text-green-900 [&[href]]:hover:bg-green-950 [&[href]]:focus:bg-green-950',
-            tone: 'soft',
-            ui: 'dashkit',
-            variant: 'dark',
-        },
-        { class: 'bg-green-400 text-green-900', tone: 'solid', ui: 'dashkit', variant: 'success' },
-        { class: 'bg-teal-400 text-white', tone: 'solid', ui: 'dashkit', variant: 'info' },
-        { class: 'bg-fuchsia-400 text-green-900', tone: 'solid', ui: 'dashkit', variant: 'warning' },
-        { class: 'bg-purple-500 text-white', tone: 'solid', ui: 'dashkit', variant: 'destructive' },
-        { class: 'bg-purple-500 text-white', tone: 'solid', ui: 'dashkit', variant: 'danger' },
-        { class: 'bg-gray-500 text-white', tone: 'solid', ui: 'dashkit', variant: 'secondary' },
-        { class: 'bg-green-900 text-white', tone: 'solid', ui: 'dashkit', variant: 'dark' },
-        // Pill must follow base so `px-[0.6em]` wins over the umbrella `px-2`.
+        { class: 'text-xs', size: ['xs', 'md', 'lg'], ui: 'dashkit' },
+        { class: 'text-[0.6875rem]', size: 'sm', ui: 'dashkit' },
+        { baseline: false, class: 'py-px', ui: 'dashkit' },
+        { baseline: true, class: 'pt-0.5', ui: 'dashkit' },
+        { class: 'px-1.5 rounded', pill: false, ui: 'dashkit' },
         { class: 'rounded-[50rem] px-[0.6em]', pill: true, ui: 'dashkit' },
     ],
-    // cva default tone is `original` (the tw default, and what bare `badgeVariants(...)` callers
-    // get). The dashkit lineage's historical `soft` default is applied in the Badge component
-    // below, which resolves tone per-`ui` before handing it to cva.
     defaultVariants: {
         as: 'badge',
         baseline: false,
@@ -254,17 +120,12 @@ function Badge({
 }: React.ComponentProps<'span'> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
     const Comp = asChild ? Slot : 'span';
 
-    // Per-lineage tone default: the tw badge is "original" unless asked for "soft"; the dashkit
-    // badge stays "soft" (its historical default). Solid remains opt-in for both.
-    const resolvedUi = ui ?? 'tw';
-    const resolvedTone = tone ?? (resolvedUi === 'dashkit' ? 'soft' : 'original');
-
     return (
         <Comp
             data-slot="badge"
             data-variant={variant ?? 'default'}
             className={cn(
-                badgeVariants({ as, baseline, pill, size, status, tone: resolvedTone, ui: resolvedUi, variant }),
+                badgeVariants({ as, baseline, pill, size, status, tone: tone ?? 'soft', ui: ui ?? 'tw', variant }),
                 className,
             )}
             {...props}

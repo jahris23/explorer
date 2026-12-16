@@ -291,7 +291,7 @@ function SquadsProposalInspectorCard({ account, onClear }: { account: string; on
         <>
             {messages.length > 1 && (
                 <section className="flex flex-col gap-3">
-                    <h2 className="m-0 text-lg font-normal text-white">Batch · {messages.length} transactions</h2>
+                    <h2 className="m-0 text-lg font-medium text-white">Batch · {messages.length} transactions</h2>
                     <div className="flex flex-wrap gap-2">
                         {messages.map((_unused, i) => (
                             <Button
@@ -525,7 +525,7 @@ const BASE_TABS: {
 
 // The loaded-transaction view, shared by the permalink, parsed raw-input and Squads modes. It is arranged
 // to MATCH THE TRANSACTION DETAILS PAGE (app/tx/[signature]/page-client.tsx): Overview (= Summary) → a
-// scroll-spy tab bar → a full-width stack (Signatures, Accounts, Address Lookups) → a full-bleed
+// scroll-spy tab bar → a full-width stack (Signatures, Accounts, Address Lookups) → a
 // two-column "Programs & Logs" row at xxl, with Instructions (Programs) on the left and the Simulation
 // control + Logs + CU profiling in the sticky right column. Simulation state is owned here (not inside a
 // section) so the tab bar can gate the simulation-derived tabs and the Account List's "Change" column and
@@ -620,10 +620,7 @@ function LoadedView({
                     the gated Tokens tab above). */}
             {tokenBalanceRows && tokenBalanceRows.length > 0 && <TokenBalancesCardInner rows={tokenBalanceRows} />}
             <AddressTableLookupsCard message={message} />
-            {/* Programs & Logs — the two-column row copied from the TX details page. At xxl it goes
-                    full-bleed to the viewport: Instructions (Programs) on the left, and the Simulation
-                    control + Logs + CU profiling in the sticky right column. */}
-            <div className="flex flex-col space-y-9 pb-10 xxl:relative xxl:left-1/2 xxl:w-screen xxl:-translate-x-1/2 xxl:flex-row xxl:items-start xxl:gap-6 xxl:space-y-0 xxl:px-6">
+            <div className="flex flex-col space-y-section pb-10 xxl:flex-row xxl:items-start xxl:gap-6 xxl:space-y-0">
                 <div id="programs" className="xxl:min-w-0 xxl:flex-[1_1_0%] xxl:overflow-hidden">
                     <InstructionsSection decodedMessage={decodedMessage} />
                 </div>

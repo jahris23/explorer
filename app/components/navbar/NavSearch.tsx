@@ -1,6 +1,5 @@
 'use client';
 
-import { focusRuleStyle } from '@components/shared/focus-rule';
 import { cn } from '@components/shared/utils';
 import { useHotkeys } from '@mantine/hooks';
 import React, { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from 'react';
@@ -8,18 +7,18 @@ import { flushSync } from 'react-dom';
 import { Search, X } from 'react-feather';
 
 const BELOW_DOCK =
-    '[@media(max-width:575px)]:[&_kbd]:hidden [@media(max-width:575px)]:[&_[data-search-frame]]:!pr-[38px] [@media(max-width:575px)]:[&_[data-search-frame]>button]:!hidden';
+    'max-sm:[&_kbd]:hidden max-sm:[&_[data-search-frame]]:!pr-[38px] max-sm:[&_[data-search-frame]>button]:!hidden';
 
 const STRIP_SEARCH_FRAME =
-    '[&_[data-search-frame]]:!border-0 [&_[data-search-frame]]:!bg-transparent [&_[data-search-frame]]:!shadow-none [&_[data-search-frame]]:focus-within:!shadow-none [&_[data-search-frame]>svg]:!text-white';
+    '[&_[data-search-frame]]:!border-0 [&_[data-search-frame]]:!bg-transparent [&_[data-search-frame]>svg]:!text-white';
 
 const ALIGN_SEARCH_PANEL =
     '[&_[data-search-panel]]:!-ml-px [&_[data-search-panel]]:!w-[calc(var(--radix-popover-trigger-width)+2px)]';
 
 const FILL_SEARCH_HEIGHT = '[&>div]:h-full [&_[cmdk-root]]:h-full [&_[data-search-frame]]:!h-full';
 
-// Keep in step with the frame's duration-300.
-const SLIDE_MS = 300;
+// Keep in step with the frame's duration-200.
+const SLIDE_MS = 200;
 
 export interface NavSearchProps {
     children: ReactNode;
@@ -36,7 +35,6 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
     const wasOpen = useRef(false);
     const [slotInsets, setSlotInsets] = useState<{ right: number; width: number } | undefined>(undefined);
     const [focused, setFocused] = useState(false);
-    const [ringVisible, setRingVisible] = useState(false);
     const [hasText, setHasText] = useState(false);
     // left/right animate only for SLIDE_MS after `open` flips. Animating them on every change made the
     // button trail the window edge while the window resized. Set during render, so the transition is
@@ -53,15 +51,6 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
         const timer = setTimeout(() => setSliding(false), SLIDE_MS);
         return () => clearTimeout(timer);
     }, [open, sliding]);
-
-    useEffect(() => {
-        if (focused) {
-            setRingVisible(true);
-            return;
-        }
-        const timer = setTimeout(() => setRingVisible(false), 400);
-        return () => clearTimeout(timer);
-    }, [focused]);
 
     useEffect(() => {
         const slot = slotRef?.current;
@@ -81,21 +70,6 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
         observer.observe(slot);
         return () => observer.disconnect();
     }, [slotRef]);
-
-    const borderMs = focused ? 100 : 400;
-    const litRule: React.CSSProperties | undefined =
-        open || ringVisible
-            ? {
-                  ...focusRuleStyle(focused || open),
-                  transitionDuration: sliding ? `${SLIDE_MS}ms, ${SLIDE_MS}ms, ${borderMs}ms` : `${borderMs}ms`,
-                  transitionProperty: sliding ? 'left, right, border-color' : 'border-color',
-              }
-            : undefined;
-
-    const frameClasses = cn(
-        'rounded-md border border-solid border-outer-space-700',
-        open ? 'bg-heavy-metal-800' : 'bg-heavy-metal-800 hover:border-outer-space-600',
-    );
 
     useEffect(() => {
         const field = fieldRef.current;
@@ -152,7 +126,6 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
                 if (open && !fieldRef.current?.querySelector('input')?.value) onOpenChange(false);
             }}
             style={{
-                ...litRule,
                 // Fed to classes, not set as left/right, so sm:inset-auto still docks the field once the window widens.
                 // Anchored to the right like the slot, so the button keeps up with a window resize between measurements.
                 ...(slotInsets
@@ -165,12 +138,12 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
             className={cn(
                 'absolute bottom-0 top-0 z-10 flex items-center overflow-hidden',
                 sliding
-                    ? 'transition-[left,right,background-color,border-color]'
-                    : 'transition-[background-color,border-color]',
-                'duration-300 ease-out motion-reduce:transition-none',
+                    ? 'motion-safe:transition-[left,right,background-color,border-color] motion-safe:duration-200'
+                    : 'motion-safe:transition-[background-color,border-color] motion-safe:duration-100',
+                'rounded-md border border-solid bg-heavy-metal-800 ease-out',
+                open || focused ? 'border-accent' : 'border-outer-space-700 hover:border-outer-space-600',
                 slotRef && !slotInsets && !restClassName && 'invisible',
-                frameClasses,
-                'sm:relative sm:inset-auto sm:h-[38px] sm:min-w-0 sm:flex-1 sm:bg-heavy-metal-800',
+                'sm:relative sm:inset-auto sm:h-[38px] sm:min-w-0 sm:flex-1',
                 dockClassName,
                 open
                     ? 'left-4 right-4 lg:left-6 lg:right-6 [@media(max-width:328px)]:left-2 [@media(max-width:328px)]:right-2'
@@ -201,7 +174,7 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
                 onMouseDown={event => open && event.preventDefault()}
                 onClick={() => (open ? clearOrClose() : openNow())}
                 className={cn(
-                    'absolute inset-y-0 right-0 z-10 flex w-9 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white transition-colors hover:text-heavy-metal-100',
+                    'absolute inset-y-0 right-0 z-10 flex w-9 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-white hover:text-heavy-metal-100 motion-safe:transition-colors',
                     'sm:hidden',
                 )}
             >
@@ -210,16 +183,16 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
                         size={18}
                         aria-hidden
                         className={cn(
-                            'absolute inset-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none',
-                            open ? 'rotate-90 opacity-0' : 'rotate-0 opacity-100',
+                            'absolute inset-0 motion-safe:transition-opacity motion-safe:duration-100',
+                            open ? 'opacity-0' : 'opacity-100',
                         )}
                     />
                     <X
                         size={18}
                         aria-hidden
                         className={cn(
-                            'absolute inset-0 transition-[opacity,transform] duration-200 motion-reduce:transition-none',
-                            open ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0',
+                            'absolute inset-0 motion-safe:transition-opacity motion-safe:duration-100',
+                            open ? 'opacity-100' : 'opacity-0',
                         )}
                     />
                 </span>

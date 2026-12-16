@@ -37,7 +37,7 @@ import { LastSimulatedAtLabel } from '@/app/features/instruction-simulation/ui/L
 import { SimulateButton } from '@/app/features/instruction-simulation/ui/SimulateButton';
 import { SimulatedBadge } from '@/app/features/instruction-simulation/ui/SimulatedBadge';
 import { FetchStatus } from '@/app/providers/cache';
-import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 import { AccountDetailDrawer } from './AccountDetailDrawer';
@@ -68,13 +68,7 @@ const ROW_GRID_DESKTOP = cn(
 const MOBILE_LABEL = 'w-16 shrink-0 text-outer-space-300';
 
 // Header row (lg+ only).
-const HEADER_GRID = cn(
-    'hidden gap-5 lg:grid',
-    ROW_PADDING,
-    COLS,
-    'text-xs uppercase text-outer-space-300',
-    'border-1 border-b border-white/10 [border-bottom-style:solid]',
-);
+const HEADER_GRID = cn('hidden gap-5 lg:grid', DATA_LIST_HEADER, COLS);
 
 export function AccountsCard({
     message,
@@ -268,7 +262,7 @@ function AccountRow({
                         </Badge>
                     )}
                     {!readOnly && (
-                        <Badge ui="dashkit" variant="destructive">
+                        <Badge ui="dashkit" variant="secondary">
                             Writable
                         </Badge>
                     )}
@@ -317,7 +311,7 @@ function AccountFromLookupTableRow({
             badges={
                 <>
                     {!readOnly && (
-                        <Badge ui="dashkit" variant="destructive">
+                        <Badge ui="dashkit" variant="secondary">
                             Writable
                         </Badge>
                     )}

@@ -171,7 +171,7 @@ function TransactionRow({
             >
                 <div className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
                     <MobileField label="Signature">
-                        <div className="flex min-w-0 items-start gap-2">
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                             <span className="min-w-0">{signatureLink}</span>
                             {statusBadge}
                         </div>
@@ -217,7 +217,7 @@ function TransactionRow({
                     </div>
 
                     {isLg && (
-                        <div>
+                        <div className="flex justify-end">
                             <RawDataSizeField state={rowTransaction} filename={signature} />
                         </div>
                     )}

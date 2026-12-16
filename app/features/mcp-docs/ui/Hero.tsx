@@ -56,7 +56,7 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                         </GravityCta>
                     </div>
 
-                    <div className="flex w-full flex-col lg:w-[30vw]">
+                    <div className="flex w-full flex-col lg:w-[30%]">
                         <div className="flex w-full items-stretch gap-2.5 border-0 border-b border-solid border-dark-border pb-3.5 lg:max-w-sm">
                             <span
                                 aria-hidden

@@ -1,6 +1,8 @@
 import { BookOpen, MessageSquare, Terminal, Tool } from 'react-feather';
 
-export const GUTTER = 'px-5 sm:px-8 lg:px-10 xxl:px-14';
+import { pageContainerVariants } from '@/app/shared/ui/page-container/PageContainer';
+
+export const GUTTER = pageContainerVariants();
 
 export const BAND_RULE = 'border-0 border-t border-solid border-dark-border';
 

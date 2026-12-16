@@ -96,7 +96,7 @@ const DropdownMenu = React.forwardRef<HTMLDivElement, DropdownMenuProps>(
             <div
                 ref={ref}
                 className={cn(
-                    'absolute top-full z-[1000] min-w-40 animate-dropdown-menu list-none rounded-dk border border-solid border-dk-black bg-dk-gray-800-dark bg-clip-padding px-0 py-2 text-left text-dk-base text-white',
+                    'absolute top-full z-[1000] min-w-40 animate-dropdown-menu list-none rounded-dk border border-solid border-outer-space-800 bg-dk-gray-800-dark bg-clip-padding px-0 py-2 text-left text-dk-base text-white',
                     context?.open ? 'block' : 'hidden',
                     align === 'end' ? 'left-auto right-0' : 'left-0',
                     className,
@@ -110,11 +110,7 @@ DropdownMenu.displayName = 'DropdownMenu';
 
 const DropdownHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
     ({ className, ...props }, ref) => (
-        <div
-            ref={ref}
-            className={cn('mb-0 whitespace-nowrap px-6 py-2 text-dk-sm text-[#abd5c6]', className)}
-            {...props}
-        />
+        <div ref={ref} className={cn('mb-0 whitespace-nowrap px-6 py-2 text-dk-sm text-muted', className)} {...props} />
     ),
 );
 DropdownHeader.displayName = 'DropdownHeader';
@@ -131,7 +127,7 @@ const DropdownItem = React.forwardRef<HTMLDivElement, DropdownItemProps>(
             <Comp
                 ref={ref}
                 className={cn(
-                    'clear-both block w-full whitespace-nowrap border-0 bg-transparent px-6 py-1.5 text-left font-normal text-dark-muted-foreground no-underline hover:text-white focus:text-white active:text-white disabled:pointer-events-none disabled:text-[#abd5c6] [&.active]:text-white [&.disabled]:pointer-events-none [&.disabled]:text-[#abd5c6]',
+                    'clear-both block w-full whitespace-nowrap border-0 bg-transparent px-6 py-1.5 text-left font-normal text-dark-muted-foreground no-underline hover:text-white focus:text-white active:text-white disabled:pointer-events-none disabled:text-muted [&.active]:text-white [&.disabled]:pointer-events-none [&.disabled]:text-muted',
                     className,
                 )}
                 onClick={event => {

@@ -2,7 +2,7 @@ import * as React from 'react';
 
 import { cnPrefixed } from '@/app/components/shared/utils';
 
-export const PAGE_SECTION_GAP = 'space-y-9 lg:space-y-12';
+export const PAGE_SECTION_GAP = 'space-y-section';
 
 const PageSections = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
     ({ className, ...props }, ref) => (

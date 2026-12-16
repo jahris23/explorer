@@ -56,9 +56,9 @@ export function BaseSearch({
     );
 
     const handleClear = useCallback(() => {
+        inputRef.current?.focus();
         onValueChange('');
         onOpenChange(false);
-        inputRef.current?.blur();
     }, [onValueChange, onOpenChange]);
 
     const handleKeyDown = useCallback(
@@ -69,13 +69,11 @@ export function BaseSearch({
                 return;
             }
             if (open && e.key === 'Tab' && visibleTabs.length > 1) {
+                const current = visibleTabs.findIndex(t => t.id === activeFilter);
+                const next = visibleTabs[current + (e.shiftKey ? -1 : 1)];
+                if (!next) return;
                 e.preventDefault();
-                const currentIndex = visibleTabs.findIndex(t => t.id === activeFilter);
-                const nextIndex = e.shiftKey
-                    ? (currentIndex - 1 + visibleTabs.length) % visibleTabs.length
-                    : (currentIndex + 1) % visibleTabs.length;
-                const nextTab = visibleTabs.at(nextIndex);
-                if (nextTab) onFilterChange(nextTab.id);
+                onFilterChange(next.id);
                 return;
             }
             if (open) return;
@@ -102,18 +100,18 @@ export function BaseSearch({
                             className={cn(
                                 'flex items-center gap-2.5',
                                 'rounded-md border border-outer-space-700 bg-heavy-metal-800 [border-style:solid]',
-                                'h-[38px] pl-2.5 pr-1.5 shadow-md',
-                                'transition-shadow focus-within:shadow-[0_0_0.4rem_#00d18c]',
+                                'h-[38px] pl-2.5 pr-1.5 focus-within:border-accent',
                             )}
                         >
                             <Search className="shrink-0 translate-x-px text-heavy-metal-100" size={15} />
                             <Command.Input
                                 ref={inputRef}
+                                aria-keyshortcuts="/ Control+k Meta+k"
                                 autoFocus
                                 className={cn(
                                     'w-full min-w-0 flex-1',
                                     'border-none bg-transparent outline-none',
-                                    'text-sm text-white placeholder:text-heavy-metal-100',
+                                    'text-base text-white placeholder:text-muted sm:text-sm',
                                     'overflow-hidden',
                                 )}
                                 placeholder="Search for tokens, validators, programs, and accounts"
@@ -134,10 +132,9 @@ export function BaseSearch({
                                         'text-heavy-metal-100 transition-colors hover:text-white',
                                     )}
                                     type="button"
-                                    onMouseDown={e => {
-                                        e.preventDefault();
-                                        handleClear();
-                                    }}
+                                    onMouseDown={event => event.preventDefault()}
+                                    onKeyDown={event => event.stopPropagation()}
+                                    onClick={handleClear}
                                 >
                                     <X size={16} />
                                 </button>
@@ -146,7 +143,7 @@ export function BaseSearch({
                                     className={cn(
                                         'hidden h-6 w-6 shrink-0 items-center justify-center [@media(pointer:fine)]:flex',
                                         'rounded border border-solid border-outer-space-600 bg-transparent',
-                                        'text-sm text-heavy-metal-100',
+                                        'text-sm text-muted',
                                     )}
                                 >
                                     /
@@ -164,7 +161,7 @@ export function BaseSearch({
                             sideOffset={4}
                             data-search-panel
                             className={cn(
-                                'z-50 rounded-md shadow-2xl [border-style:solid]',
+                                'z-50 flex max-h-[var(--radix-popover-content-available-height)] flex-col rounded-md shadow-sm [border-style:solid]',
                                 'w-[var(--radix-popover-trigger-width)]',
                                 'border border-outer-space-800 bg-outer-space-900',
                             )}

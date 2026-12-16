@@ -4,7 +4,7 @@ import { HelpCircle } from 'react-feather';
 
 import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
-import { DataListRow } from '@/app/shared/ui/DataListCard';
+import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
 import { KeyValue } from '@/app/shared/ui/key-value';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
@@ -14,9 +14,6 @@ import { ROW_PADDING } from '@/app/shared/ui/spacing';
 // `cnPrefixed` (tailwind-merge), so these later utilities win over the base card's own. Per-item lists
 // use `DataListCard` (its frame) + `ResponsiveGridRow` (its rows) instead.
 export const TIGHT_CARD = 'overflow-hidden rounded-lg border-outer-space-800 bg-outer-space-900';
-
-// Muted uppercase grid header cell, matching the transaction tables.
-export const GRID_HEADER_CELL = 'text-xs uppercase text-outer-space-300';
 
 // Column header label; when `help` is set it carries a help icon and a hover explanation. The icon is
 // inline (not a flex item) so a long label wraps naturally with the icon trailing the last word.
@@ -49,10 +46,7 @@ export function GridHeaderRow({
     rightAlignFrom: number;
 }) {
     return (
-        <div
-            style={style}
-            className={cn('hidden gap-5 border-b border-solid border-white/10 md:grid', ROW_PADDING, GRID_HEADER_CELL)}
-        >
+        <div style={style} className={cn('hidden gap-5 md:grid', DATA_LIST_HEADER)}>
             {headers.map((h, i) => (
                 <div key={i} className={cn(i >= rightAlignFrom && 'text-right')}>
                     <HeaderLabel help={h.help} label={h.label} />
@@ -96,7 +90,7 @@ export function CountWithPercent({ count, percent }: { count: React.ReactNode; p
             {count}
             {/* Non-breaking space, not a plain " ", so the gap survives the flex value column in the mobile
                 LabeledField (flexbox strips a whitespace-only node between children). */}
-            <span className="text-outer-space-300">&nbsp;({percent})</span>
+            <span className="text-outer-space-300 md:inline-block md:min-w-20">&nbsp;({percent})</span>
         </>
     );
 }
@@ -169,7 +163,7 @@ export function ResponsiveGridRow({
 // "Load More" footer shared by the paginated block grid cards.
 export function LoadMoreButton({ onClick }: { onClick: () => void }) {
     return (
-        <div className="px-3 py-4 md:border-t md:border-solid md:border-white/10">
+        <div className="px-3 py-4 md:border-t md:border-solid md:border-dark-border">
             <Button ui="dashkit" variant="primary" className="w-full" onClick={onClick}>
                 Load More
             </Button>

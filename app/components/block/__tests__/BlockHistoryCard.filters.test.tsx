@@ -29,9 +29,11 @@ let search = `version=0&filter=${PROGRAM_A}&accountFilter=${ACCOUNT}&sort=index&
 let loggedComputeUnits: number | undefined = 0;
 let logsTruncated = false;
 
+const push = vi.fn();
+
 vi.mock('next/navigation', () => ({
     usePathname: () => '/block/123',
-    useRouter: () => ({ push: vi.fn() }),
+    useRouter: () => ({ push }),
     useSearchParams: () => new URLSearchParams(search),
 }));
 
@@ -63,6 +65,16 @@ describe('BlockHistoryCard filters', () => {
         search = `version=0&filter=${PROGRAM_A}&accountFilter=${ACCOUNT}&sort=index&dir=desc&cluster=devnet`;
         loggedComputeUnits = 0;
         logsTruncated = false;
+    });
+
+    it('should expose the active sort direction and preserve filters when sorting by fee', () => {
+        render(<BlockHistoryCard block={makeMixedBlock()} epoch={500n} />);
+        expect(screen.getByRole('button', { name: 'Index, sorted descending' })).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: 'Fee' }));
+        expect(push).toHaveBeenCalledWith(
+            `/block/123?version=0&filter=${PROGRAM_A}&accountFilter=${ACCOUNT}&sort=fee&dir=desc&cluster=devnet`,
+        );
     });
 
     it('should combine version, program, and account filters while preserving URL parameters', () => {

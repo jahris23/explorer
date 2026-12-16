@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function TermsOfServicePage() {
     return (
-        <PageContainer className="my-8 max-w-4xl">
+        <PageContainer className="my-8">
             <h1 className="mb-8 text-4xl font-bold text-white">Terms of Service</h1>
 
-            <div className="max-w-none">
+            <div className="max-w-4xl">
                 <p className="mb-6 text-gray-400">
                     Please read these terms carefully and keep a copy of them for your reference. Please also note that
                     there may be specific terms or conditions applicable to you as a user in a given jurisdiction, as

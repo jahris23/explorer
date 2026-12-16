@@ -55,7 +55,7 @@ describe('ClusterDropdown', () => {
 
     it('should mark a remote, unvouched endpoint as unknown', () => {
         renderDropdown();
-        expect(screen.getByText('https://staging.example.com')).toHaveStyle({ color: UNKNOWN_COLOUR });
+        expect(screen.getByText('https://staging.example.com').style.color).toBe(UNKNOWN_COLOUR);
     });
 
     it('should show a local endpoint in full and leave it unmarked', () => {
@@ -63,7 +63,7 @@ describe('ClusterDropdown', () => {
         renderDropdown();
         const label = screen.getByText('http://localhost:8899');
         expect(label).toBeInTheDocument();
-        expect(label).not.toHaveStyle({ color: UNKNOWN_COLOUR });
+        expect(label.style.color).toBe('');
         expect(screen.getByRole('button', { name: triggerName })).not.toHaveAttribute(
             'aria-label',
             expect.stringContaining('endpoint)'),

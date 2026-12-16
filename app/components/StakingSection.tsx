@@ -65,7 +65,7 @@ export function StakingSection() {
     );
 }
 
-const GRID_CLASS = 'grid gap-x-6 gap-y-9 sm:grid-cols-2';
+const GRID_CLASS = 'grid gap-x-6 gap-y-section sm:grid-cols-2';
 
 /** Nothing spins on a request that already failed. */
 function ActiveStakeCard({ totalSupply, voteAccounts }: { totalSupply: bigint; voteAccounts: VoteAccountsState }) {

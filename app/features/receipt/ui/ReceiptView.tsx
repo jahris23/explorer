@@ -64,7 +64,7 @@ export function ReceiptView({
     }
 
     return (
-        <PageContainer className="flex min-h-[80vh] min-w-[theme(screens.xs)] flex-col items-center justify-start gap-4 pb-10 pt-4 sm:justify-center sm:pt-10">
+        <PageContainer className="flex min-h-[80vh] flex-col items-center justify-start gap-4 pb-10 pt-4 sm:justify-center sm:pt-10">
             <BlurredCircle />
             {/* Actions sit above the receipt and share its width: back on the left, share/download on the right. */}
             <div className="flex w-full max-w-lg flex-row items-center justify-between gap-2">

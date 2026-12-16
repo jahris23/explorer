@@ -3,7 +3,31 @@ import colors from 'tailwindcss/colors';
 import plugin from 'tailwindcss/plugin';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
-import { palette } from './app/styles/palette';
+import { lightPalette, type Palette, palette as darkPalette, themeColor } from './app/styles/palette';
+
+// RGB channels keep Tailwind opacity modifiers working in both themes.
+function channels(colors: Palette) {
+    return Object.fromEntries(
+        Object.entries(colors).map(([name, hex]) => [
+            `--ui-${name}`,
+            [1, 3, 5].map(offset => parseInt(hex.slice(offset, offset + 2), 16)).join(' '),
+        ]),
+    );
+}
+
+const neutral = {
+    50: themeColor('text'),
+    100: themeColor('text'),
+    200: themeColor('secondary'),
+    300: themeColor('muted'),
+    400: themeColor('muted'),
+    500: themeColor('muted'),
+    600: themeColor('muted'),
+    700: themeColor('outline'),
+    800: themeColor('border'),
+    900: themeColor('surface'),
+    950: themeColor('canvas'),
+};
 
 export const breakpoints = new Map([
     ['xxs', 320],
@@ -17,53 +41,52 @@ export const breakpoints = new Map([
 
 // dashkit migration tokens — sourced from app/scss/dashkit/_variables.scss after _solana-variables.scss overrides.
 // Phase 2 replaces Bootstrap classes with `e-*-dk-*` utilities; Phase 3 deletes these once dashkit is gone.
-//
-// IMPORTANT: explorer renders dark-only today. Entries tagged `// light` below are unused at runtime —
-// they're kept here so the migration mirrors the SCSS variable names 1:1 and stays easy to audit.
-// When a real light theme lands, rename these to their light-theme equivalents (e.g. `gray-100` →
-// `light-gray-100` or move under a `light` namespace) and drop this note.
 const dkSpacer = '1.5rem';
 export const dkColors = {
-    white: '#ffffff',
+    white: themeColor('text'),
     black: '#232323',
-    'black-dark': palette.canvas,
+    'black-dark': themeColor('canvas'),
     'gray-100': '#f9fdfc', // light — unused at runtime; rename when light theme lands
     'gray-200': '#f1f8f6', // light — unused at runtime
     'gray-300': '#e5ebe9', // light — unused at runtime
     'gray-400': '#c6e6de', // light — unused at runtime
     'gray-500': '#abd5c6', // light — unused at runtime
-    'gray-600': palette.muted,
-    'gray-700': '#698582', // light — unused at runtime
+    'gray-600': themeColor('muted'),
+    'gray-700': themeColor('muted'),
     'gray-800': '#387462', // light — unused at runtime
     'gray-900': '#1b4e3f', // light — unused at runtime
     'gray-600-dark': '#3a3a3a',
-    'gray-700-dark': palette.divider,
-    'gray-800-dark': palette.surface,
-    'gray-900-dark': '#262626', // used for $table-striped-bg, $pagination-hover-bg, $list-group-hover-bg, $lighter
+    'gray-700-dark': themeColor('divider'),
+    'gray-800-dark': themeColor('surface'),
+    'gray-900-dark': themeColor('control'),
     primary: '#42ba96', // light — unused at runtime; dark uses `primary-on-dark`
-    'primary-dark': palette.accent,
-    'primary-on-dark': palette.accent,
+    'primary-dark': themeColor('accent'),
+    'primary-on-dark': themeColor('accent'),
     success: '#19be56', // light — unused at runtime; dark uses `success-on-dark`
-    'success-on-dark': '#26e97e',
-    info: '#43b5c5', // shared light+dark
+    'success-on-dark': themeColor('success'),
+    info: themeColor('secondary'), // shared light+dark
     warning: '#d83aeb', // light — unused at runtime; dark uses `warning-on-dark`
-    'warning-on-dark': '#fa62fc',
-    danger: '#b45be1', // shared light+dark
+    'warning-on-dark': themeColor('warning'),
+    danger: themeColor('danger'), // shared light+dark
     'rainbow-1': '#fa62fc',
     'rainbow-2': '#be84e8',
     'rainbow-3': '#79abd2',
     'rainbow-4': '#38d0bd',
     'rainbow-5': '#1dd79b',
-    'popover-bg': '#1A1A1A',
+    'popover-bg': themeColor('surface'),
     'popover-border': 'rgba(255,255,255,0.1)',
-    'input-placeholder-dark': '#ccc',
+    'input-placeholder-dark': themeColor('muted'),
 };
 
 const config: Config = {
     content: ['./app/**/*.{ts,tsx}'],
     plugins: [
         tailwindcssAnimate,
-        plugin(({ addUtilities }) => {
+        plugin(({ addBase, addUtilities }) => {
+            addBase({
+                ':root': { ...channels(darkPalette), colorScheme: 'dark' },
+                '[data-theme="light"]': { ...channels(lightPalette), colorScheme: 'light' },
+            });
             addUtilities({
                 '.scrollbar-hide': {
                     'scrollbar-width': 'none',
@@ -77,8 +100,8 @@ const config: Config = {
         extend: {
             boxShadow: {
                 // border for active states from Dashkit
-                active: `0 0 0 0.15rem ${palette.accent}`,
-                'active-sm': `0 0 0 1px ${palette.accent}`,
+                active: `0 0 0 0.15rem ${themeColor('accent')}`,
+                'active-sm': `0 0 0 1px ${themeColor('accent')}`,
                 'dk-card': 'none',
                 'dk-lift': '0 1rem 2.5rem rgba(35, 35, 35, 0.1), 0 0.5rem 1rem -0.75rem rgba(35, 35, 35, 0.1)',
             },
@@ -104,6 +127,7 @@ const config: Config = {
                 'dk-h6': '0.625rem',
             },
             spacing: {
+                section: 'var(--section-gap)',
                 'dk-1': '0.1875rem',
                 'dk-2': '0.375rem',
                 'dk-3': '0.75rem',
@@ -115,34 +139,38 @@ const config: Config = {
             },
             colors: {
                 dk: dkColors,
-                dark: {
-                    accent: palette.accent,
-                    'accent-hover': palette.hover,
-                    background: palette.canvas,
-                    border: palette.divider,
-                    foreground: palette.text,
-                    'muted-foreground': palette.muted,
+                white: themeColor('text'),
+                green: { 400: themeColor('success') },
+                red: { 400: themeColor('danger'), 500: themeColor('danger') },
+                orange: { 400: themeColor('warning') },
+                amber: {
+                    100: themeColor('warning'),
+                    200: themeColor('warning'),
+                    300: themeColor('warning'),
+                    400: themeColor('warning'),
                 },
-                muted: palette.muted,
+                yellow: { 500: themeColor('warning') },
+                neutral,
+                gray: neutral,
+                dark: {
+                    accent: themeColor('accent'),
+                    'accent-hover': themeColor('hover'),
+                    background: themeColor('canvas'),
+                    border: themeColor('divider'),
+                    foreground: themeColor('text'),
+                    'muted-foreground': themeColor('muted'),
+                },
+                muted: themeColor('muted'),
                 'heavy-metal': {
-                    ...colors.neutral,
-                    DEFAULT: palette.surface,
-                    100: '#d0d5d3',
-                    200: '#bfc6c4',
-                    300: palette.muted,
-                    800: palette.control,
-                    850: '#121414',
+                    ...neutral,
+                    DEFAULT: themeColor('surface'),
+                    800: themeColor('control'),
+                    850: themeColor('canvas'),
                 },
                 'outer-space': {
-                    ...colors.neutral,
-                    DEFAULT: palette.surface,
-                    100: '#d0d5d3',
-                    200: '#bfc6c4',
-                    300: palette.muted,
-                    700: '#464c4a',
-                    800: palette.border,
-                    850: palette.divider,
-                    900: palette.surface,
+                    ...neutral,
+                    DEFAULT: themeColor('surface'),
+                    850: themeColor('divider'),
                 },
                 success: {
                     DEFAULT: 'oklch(81.199% 0.21286 150.43)',
@@ -160,14 +188,15 @@ const config: Config = {
                 },
                 accent: {
                     ...colors.emerald,
-                    DEFAULT: palette.accent,
-                    500: palette.hover,
-                    600: palette.accent,
-                    700: palette.series,
-                    900: '#15372d',
+                    DEFAULT: themeColor('accent'),
+                    500: themeColor('hover'),
+                    600: themeColor('accent'),
+                    700: themeColor('series'),
+                    900: 'rgb(var(--ui-accent) / 0.1)',
+                    950: themeColor('canvas'),
                 },
                 destructive: {
-                    DEFAULT: 'oklch(73.321% 0.26321 327.1)',
+                    DEFAULT: themeColor('danger'),
                     50: 'oklch(100% 0 none)',
                     100: 'oklch(98.649% 0.01179 325.67)',
                     200: 'oklch(91.008% 0.07816 325.51)',
@@ -200,7 +229,7 @@ const config: Config = {
                     to: { transform: 'translateY(100%)' },
                 },
                 'copy-flash': {
-                    '0%': { backgroundColor: `${palette.accent}40`, borderColor: palette.accent },
+                    '0%': { backgroundColor: 'rgb(var(--ui-accent) / 0.25)', borderColor: themeColor('accent') },
                     '100%': { backgroundColor: 'transparent', borderColor: 'transparent' },
                 },
             },
