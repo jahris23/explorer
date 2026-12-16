@@ -87,6 +87,16 @@ describe('clusterSelection', () => {
     });
 });
 
+it('should keep mainnet reads on the signed-in preview origin', () => {
+    vi.stubEnv('NEXT_PUBLIC_MAINNET_RPC_URL', '/api/mainnet');
+    vi.stubGlobal('window', { location: { origin: 'https://preview.example' } });
+    try {
+        expect(clusterUrl({ cluster: Cluster.Mainnet })).toBe('https://preview.example/api/mainnet');
+    } finally {
+        vi.unstubAllGlobals();
+    }
+});
+
 describe('clusterForPublicEndpoint', () => {
     it.each([
         ['https://api.devnet.solana.com', Cluster.Devnet],
