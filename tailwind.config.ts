@@ -1,5 +1,4 @@
 import type { Config } from 'tailwindcss';
-import colors from 'tailwindcss/colors';
 import plugin from 'tailwindcss/plugin';
 import tailwindcssAnimate from 'tailwindcss-animate';
 
@@ -42,40 +41,23 @@ export const breakpoints = new Map([
 // dashkit migration tokens — sourced from app/scss/dashkit/_variables.scss after _solana-variables.scss overrides.
 // Phase 2 replaces Bootstrap classes with `e-*-dk-*` utilities; Phase 3 deletes these once dashkit is gone.
 const dkSpacer = '1.5rem';
-export const dkColors = {
+const dkColors = {
     white: themeColor('text'),
-    black: '#232323',
+    black: darkPalette.divider,
     'black-dark': themeColor('canvas'),
-    'gray-100': '#f9fdfc', // light — unused at runtime; rename when light theme lands
-    'gray-200': '#f1f8f6', // light — unused at runtime
-    'gray-300': '#e5ebe9', // light — unused at runtime
-    'gray-400': '#c6e6de', // light — unused at runtime
-    'gray-500': '#abd5c6', // light — unused at runtime
+    'gray-200': themeColor('secondary'),
+    'gray-500': themeColor('muted'),
     'gray-600': themeColor('muted'),
     'gray-700': themeColor('muted'),
-    'gray-800': '#387462', // light — unused at runtime
-    'gray-900': '#1b4e3f', // light — unused at runtime
-    'gray-600-dark': '#3a3a3a',
     'gray-700-dark': themeColor('divider'),
     'gray-800-dark': themeColor('surface'),
     'gray-900-dark': themeColor('control'),
-    primary: '#42ba96', // light — unused at runtime; dark uses `primary-on-dark`
     'primary-dark': themeColor('accent'),
     'primary-on-dark': themeColor('accent'),
-    success: '#19be56', // light — unused at runtime; dark uses `success-on-dark`
     'success-on-dark': themeColor('success'),
-    info: themeColor('secondary'), // shared light+dark
-    warning: '#d83aeb', // light — unused at runtime; dark uses `warning-on-dark`
     'warning-on-dark': themeColor('warning'),
-    danger: themeColor('danger'), // shared light+dark
-    'rainbow-1': '#fa62fc',
-    'rainbow-2': '#be84e8',
-    'rainbow-3': '#79abd2',
-    'rainbow-4': '#38d0bd',
-    'rainbow-5': '#1dd79b',
-    'popover-bg': themeColor('surface'),
-    'popover-border': 'rgba(255,255,255,0.1)',
-    'input-placeholder-dark': themeColor('muted'),
+    danger: themeColor('danger'),
+    info: themeColor('secondary'),
 };
 
 const config: Config = {
@@ -84,7 +66,7 @@ const config: Config = {
         tailwindcssAnimate,
         plugin(({ addBase, addUtilities }) => {
             addBase({
-                ':root': { ...channels(darkPalette), colorScheme: 'dark' },
+                ':root': { ...channels(darkPalette), '--sb-bg-light': lightPalette.canvas, colorScheme: 'dark' },
                 '[data-theme="light"]': { ...channels(lightPalette), colorScheme: 'light' },
             });
             addUtilities({
@@ -172,43 +154,16 @@ const config: Config = {
                     DEFAULT: themeColor('surface'),
                     850: themeColor('divider'),
                 },
-                success: {
-                    DEFAULT: 'oklch(81.199% 0.21286 150.43)',
-                    50: 'oklch(94.241% 0.06038 158.29)',
-                    100: 'oklch(92.351% 0.0819 157.87)',
-                    200: 'oklch(88.995% 0.1209 156.56)',
-                    300: 'oklch(85.751% 0.15657 154.88)',
-                    400: 'oklch(83.255% 0.18729 152.88)',
-                    500: 'oklch(81.199% 0.21286 150.43)',
-                    600: 'oklch(70.211% 0.18984 149.72)',
-                    700: 'oklch(56.135% 0.14911 150.19)',
-                    800: 'oklch(40.792% 0.10476 150.91)',
-                    900: 'oklch(24.184% 0.05582 152.49)',
-                    950: 'oklch(14.75% 0.02671 160.13)',
-                },
+                success: themeColor('success'),
                 accent: {
-                    ...colors.emerald,
                     DEFAULT: themeColor('accent'),
                     500: themeColor('hover'),
                     600: themeColor('accent'),
-                    700: themeColor('series'),
+                    700: themeColor('accent'),
                     900: 'rgb(var(--ui-accent) / 0.1)',
                     950: themeColor('canvas'),
                 },
-                destructive: {
-                    DEFAULT: themeColor('danger'),
-                    50: 'oklch(100% 0 none)',
-                    100: 'oklch(98.649% 0.01179 325.67)',
-                    200: 'oklch(91.008% 0.07816 325.51)',
-                    300: 'oklch(84.08% 0.14565 326.37)',
-                    400: 'oklch(78.019% 0.20967 326.45)',
-                    500: 'oklch(73.321% 0.26321 327.1)',
-                    600: 'oklch(69.433% 0.30783 327.38)',
-                    700: 'oklch(63.075% 0.29011 327.38)',
-                    800: 'oklch(51.151% 0.23484 327.4)',
-                    900: 'oklch(38.481% 0.17603 327.43)',
-                    950: 'oklch(31.567% 0.1435 327.16)',
-                },
+                destructive: themeColor('danger'),
             },
             gridTemplateColumns: {
                 // Grid template for TokenExtensions

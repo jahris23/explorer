@@ -26,15 +26,7 @@ TableHeader.displayName = 'TableHeader';
 
 const TableBody = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
     ({ className, ...props }, ref) => (
-        <tbody
-            ref={ref}
-            className={cn(
-                '[&_tr]:row-stripe',
-                '[&_tr:focus-within]:row-highlight [@media(hover:hover)]:[&_tr:hover]:row-highlight',
-                className,
-            )}
-            {...props}
-        />
+        <tbody ref={ref} className={cn('[&_tr]:row-stripe', '[&_tr]:data-row', className)} {...props} />
     ),
 );
 TableBody.displayName = 'TableBody';
@@ -53,11 +45,9 @@ const TableFooter = React.forwardRef<HTMLTableSectionElement, React.HTMLAttribut
 );
 TableFooter.displayName = 'TableFooter';
 
-const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
-    ({ className, ...props }, ref) => (
-        <tr ref={ref} className={cn('data-[state=selected]:bg-dk-gray-900-dark', className)} {...props} />
-    ),
-);
+const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>((props, ref) => (
+    <tr ref={ref} {...props} />
+));
 TableRow.displayName = 'TableRow';
 
 const TableHead = React.forwardRef<HTMLTableCellElement, React.ThHTMLAttributes<HTMLTableCellElement>>(

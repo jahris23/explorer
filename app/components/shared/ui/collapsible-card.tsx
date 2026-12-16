@@ -24,7 +24,8 @@ export const CollapsibleCard = forwardRef<HTMLDivElement, CollapsibleCardProps>(
             <BaseCard
                 ref={ref}
                 ui="dashkit"
-                className={cn(className, 'rounded-none border-0 bg-dark-background')}
+                variant="table"
+                className={className}
                 style={{ scrollMarginTop: 'var(--sticky-header-height, 0px)' }}
             >
                 <BaseCardHeader

@@ -53,8 +53,9 @@ import { Input } from '@/app/components/shared/ui/input';
 import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
+import { DataState } from '@/app/shared/ui/DataState';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
-import { ROW_PADDING, STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
+import { STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
 
 const PAGE_SIZE = 25;
 const VOTE_PROGRAM_ADDRESS = address('Vote111111111111111111111111111111111111111');
@@ -346,7 +347,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
             }
         >
             {filteredTransactions.length === 0 ? (
-                <div className={cn(ROW_PADDING, 'text-sm text-white')}>{emptyFilterMessage}</div>
+                <DataState>{emptyFilterMessage}</DataState>
             ) : (
                 <BlockHistoryGrid
                     rows={visible}

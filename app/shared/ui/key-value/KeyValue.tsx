@@ -4,7 +4,7 @@ import React from 'react';
 import { cn } from '@/app/components/shared/utils';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
-export const LABEL_WIDTH = 'w-[clamp(5.25rem,20%,15rem)]';
+export const LABEL_WIDTH = 'w-[var(--label-width)]';
 
 const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-850', {
     compoundVariants: [{ class: 'border-b last:border-b-0', density: ['compact', 'flat'], divider: true }],
@@ -28,7 +28,7 @@ const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-
     },
 });
 
-const LABEL_CLASS = 'min-w-0 flex-none text-sm leading-5 text-outer-space-300 [overflow-wrap:normal]';
+const LABEL_CLASS = 'min-w-0 flex-none field-label [overflow-wrap:normal]';
 
 export function KeyValue({
     label,
@@ -53,12 +53,7 @@ export function KeyValue({
     return (
         <div className={cn(rowVariants({ align, density, divider }), className)} {...rest}>
             <div className={cn(LABEL_CLASS, labelWidth)}>{label}</div>
-            <div
-                className={cn(
-                    'flex min-w-0 flex-1 text-sm font-[450] tabular-nums [overflow-wrap:anywhere]',
-                    valueClassName,
-                )}
-            >
+            <div className={cn('data-value flex min-w-0 flex-1 [overflow-wrap:anywhere]', valueClassName)}>
                 {children}
             </div>
             {trailing}

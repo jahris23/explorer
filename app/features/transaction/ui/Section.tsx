@@ -1,8 +1,7 @@
-import { cn, cnPrefixed } from '@components/shared/utils';
+import { cn } from '@components/shared/utils';
 import { type ReactNode, useId } from 'react';
 
 import { baseCardVariants } from '@/app/shared/ui/Card';
-import { SECTION_RULES } from '@/app/shared/ui/spacing';
 
 // Non-collapsible counterpart of {@link CollapsibleSection}: identical header + card-body markup, but
 // without the expand/collapse toggle. Used where a section is always open yet still needs the shared
@@ -14,7 +13,7 @@ export function Section({
     actions,
     belowTitle,
     children,
-    className = cnPrefixed(baseCardVariants({ ui: 'dashkit' }), SECTION_RULES),
+    className = baseCardVariants({ ui: 'dashkit', variant: 'section' }),
     titleClassName,
     sectionClassName,
 }: {

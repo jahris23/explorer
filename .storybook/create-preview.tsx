@@ -25,12 +25,13 @@ BigInt.prototype.toJSON = function () {
 
 // The autodocs Primary block sits under #anchor--primary--<id>, which the backgrounds addon never
 // targets, so mirror the selected background onto a CSS var the inner panel reads (preview-head.html).
-function SelectedBackgroundBridge({ value }: { value?: string }) {
+function SelectedBackgroundBridge({ value, light }: { value?: string; light: boolean }) {
     React.useEffect(() => {
         const root = document.documentElement;
+        root.dataset['theme'] = light ? 'light' : 'dark';
         if (value) root.style.setProperty('--sb-doc-bg', value);
         else root.style.removeProperty('--sb-doc-bg');
-    }, [value]);
+    }, [light, value]);
     return <></>;
 }
 
@@ -110,7 +111,7 @@ export function createPreview({ mswEnabled }: { mswEnabled: boolean }): Preview 
                         {/* Mirror app/layout.tsx: define --explorer-default-font on :root so body
                             (and portal-mounted modals/dropdowns) inherit Rubik via styles.css. */}
                         <style>{`:root { --explorer-default-font: ${rubikFont.style.fontFamily}; }`}</style>
-                        <SelectedBackgroundBridge value={resolved} />
+                        <SelectedBackgroundBridge value={resolved} light={selected === 'light'} />
                         <div id="storybook-outer">
                             <Story />
                         </div>

@@ -6,7 +6,6 @@ import { type ReactNode, useId, useState } from 'react';
 import { ChevronDown } from 'react-feather';
 
 import { baseCardVariants } from '@/app/shared/ui/Card';
-import { SECTION_RULES } from '@/app/shared/ui/spacing';
 
 // `fill` is for a section that sits in a grid or a gap-spaced stack: it stretches to its cell's height, and
 // its card drops the dashkit bottom margin, so the container's gap is the only spacing between sections.
@@ -84,10 +83,12 @@ export function CollapsibleSection({
     fill = false,
     bleed = false,
     stickyHeader = false,
-    className = cnPrefixed(
-        baseCardVariants({ flex: fill ? 'grow' : 'default', marginBottom: fill ? 'none' : 'default', ui: 'dashkit' }),
-        SECTION_RULES,
-    ),
+    className = baseCardVariants({
+        flex: fill ? 'grow' : 'default',
+        marginBottom: fill ? 'none' : 'default',
+        ui: 'dashkit',
+        variant: 'section',
+    }),
     titleClassName,
     sectionClassName,
 }: CollapsibleSectionProps) {

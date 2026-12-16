@@ -64,7 +64,7 @@ export function InspectorSimulationPanel({ simulation }: { simulation: Simulatio
                 `overflow-hidden` keeps the tiled noise and the full-bleed failure band within the rounded
                 corners. */}
             <section id="simulation" aria-label="Simulation" className="flex flex-col gap-3">
-                <h2 className="m-0 text-lg font-medium text-white">Simulation</h2>
+                <h2 className="section-title">Simulation</h2>
                 <div
                     style={SIM_ZONE_STYLE}
                     className="flex flex-col gap-3 overflow-hidden rounded-lg border border-solid border-outer-space-800 p-4 lg:p-6"

@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import { Card } from '@/app/shared/ui/Card';
-import { SECTION_RULES } from '@/app/shared/ui/spacing';
 
 export type OverviewCardProps = {
     title?: React.ReactNode;
@@ -21,7 +20,7 @@ export function OverviewCard({ title, actions, note, id, children }: OverviewCar
                 </div>
             )}
             {note}
-            <Card ui="dashkit" marginBottom="none" className={SECTION_RULES}>
+            <Card ui="dashkit" marginBottom="none" variant="section">
                 <div className="flex min-w-0 flex-col overflow-x-clip">{children}</div>
             </Card>
         </section>

@@ -16,7 +16,7 @@ import {
 
 type CardVariant = NonNullable<React.ComponentProps<typeof Card>['variant']>;
 
-const variantOptions = ['default', 'narrow', 'tight'] as const satisfies readonly CardVariant[];
+const variantOptions = ['default', 'narrow', 'tight', 'section', 'table'] as const satisfies readonly CardVariant[];
 
 const meta: Meta<typeof Card> = {
     component: Card,
@@ -49,44 +49,20 @@ export const Default: Story = {
 
 export const AllVariants: Story = {
     render: () => {
-        const variantDescriptions: Record<CardVariant, string> = {
-            default: 'This card uses the default padding variant.',
-            narrow: 'This card uses the narrow padding variant.',
-            tight: 'This card uses the tight variant with no padding. Perfect for custom layouts.',
+        const descriptions: Record<CardVariant, string> = {
+            default: 'Standard padding',
+            narrow: 'Compact padding',
+            section: 'One rule separates the heading from the data',
+            table: 'Column headings supply the rule',
+            tight: 'The content sets the padding',
         };
-        const variantLabels: Record<CardVariant, string> = {
-            default: 'Default Variant',
-            narrow: 'Narrow Variant',
-            tight: 'Tight Variant (No Padding)',
-        };
-
         return (
             <div className="flex w-full max-w-2xl flex-col gap-6">
                 {variantOptions.map(variant => (
-                    <div key={variant} className="flex flex-col gap-2">
-                        <h3 className="text-sm font-semibold text-white">{variantLabels[variant]}</h3>
-                        <Card ui="tw" variant={variant}>
-                            {variant === 'tight' ? (
-                                <>
-                                    <h3 className="border border-neutral-800 bg-neutral-900 px-6 py-4 text-[10px] font-medium uppercase tracking-widest text-gray-400">
-                                        No Padding
-                                    </h3>
-                                    <CardContent>
-                                        <p>{variantDescriptions[variant]}</p>
-                                    </CardContent>
-                                </>
-                            ) : (
-                                <>
-                                    <CardTitle>
-                                        {variant === 'default' ? 'Default Padding' : 'Narrow Padding'}
-                                    </CardTitle>
-                                    <CardContent>
-                                        <p>{variantDescriptions[variant]}</p>
-                                    </CardContent>
-                                </>
-                            )}
-                        </Card>
-                    </div>
+                    <section key={variant}>
+                        <h3 className="section-title mb-3 capitalize">{variant}</h3>
+                        <Card variant={variant}>{descriptions[variant]}</Card>
+                    </section>
                 ))}
             </div>
         );

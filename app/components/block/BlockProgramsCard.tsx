@@ -10,7 +10,6 @@ import {
     percentOf,
     type ResponsiveCell,
     ResponsiveGridRow,
-    TIGHT_CARD,
 } from '@/app/components/block/shared';
 import { Card } from '@/app/shared/ui/Card';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
@@ -100,7 +99,7 @@ function ProgramStatsCollapsible({ stats }: { stats: ProgramStats }) {
     ];
     return (
         <CollapsibleSection title="Block Program Stats" collapsible={false} className="">
-            <Card variant="tight" className={TIGHT_CARD}>
+            <Card variant="section" className="overflow-hidden">
                 {rows.map(([label, value], i) => (
                     <KeyValue key={label} label={label} divider={i < rows.length - 1}>
                         {value}

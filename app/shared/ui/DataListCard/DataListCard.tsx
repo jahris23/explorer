@@ -89,8 +89,7 @@ export const DataListRow = forwardRef<
             ref={ref}
             onClick={onClick}
             className={cn(
-                'mb-2 bg-outer-space-900 tabular-nums last:mb-0',
-                'focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight',
+                'data-row mb-2 bg-outer-space-900 tabular-nums last:mb-0',
                 getOwn(ROW_CHROME, breakpoint),
                 className,
             )}

@@ -52,7 +52,7 @@ export function CopyButton({
             disabled={disabled}
             onClick={() => copy(value)}
         >
-            {copied ? <CheckCircle size={12} className="text-dk-info" /> : <Copy size={12} />}
+            {copied ? <CheckCircle size={12} className="text-accent" /> : <Copy size={12} />}
             {children}
         </Button>
     );

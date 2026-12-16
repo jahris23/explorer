@@ -99,7 +99,7 @@ export function AccountHeader({
 function AccountDetailsHeader({ title }: { title: string }) {
     return (
         <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-medium uppercase tracking-wider text-muted">Details</span>
+            <span className="eyebrow">Details</span>
             <h2 className={pageTitleVariants()}>{title}</h2>
         </div>
     );

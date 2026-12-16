@@ -1,12 +1,10 @@
-import { Card, CardBody } from '@/app/shared/ui/Card';
+import { Card } from '@/app/shared/ui/Card';
+import { DataState } from '@/app/shared/ui/DataState';
 
 export function LoadingCard({ message }: { message?: string }) {
     return (
-        <Card ui="dashkit">
-            <CardBody ui="dashkit" className="text-center">
-                <span className="spinner-grow spinner-grow-sm mr-1.5 align-text-top"></span>
-                {message || 'Loading'}
-            </CardBody>
+        <Card ui="dashkit" variant="section">
+            <DataState variant="loading">{message || 'Loading'}</DataState>
         </Card>
     );
 }

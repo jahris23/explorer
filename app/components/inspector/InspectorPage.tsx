@@ -291,7 +291,7 @@ function SquadsProposalInspectorCard({ account, onClear }: { account: string; on
         <>
             {messages.length > 1 && (
                 <section className="flex flex-col gap-3">
-                    <h2 className="m-0 text-lg font-medium text-white">Batch · {messages.length} transactions</h2>
+                    <h2 className="section-title">Batch · {messages.length} transactions</h2>
                     <div className="flex flex-wrap gap-2">
                         {messages.map((_unused, i) => (
                             <Button

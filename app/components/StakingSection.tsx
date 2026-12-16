@@ -1,6 +1,5 @@
 'use client';
 
-import { Button } from '@components/shared/ui/button';
 import { CollapsibleSection } from '@components/shared/ui/collapsible-section';
 import { useSupply } from '@features/supply';
 import { useVoteAccounts, type VoteAccountsState } from '@features/vote/model/vote-accounts'; // deep import on purpose: the barrel pulls the vote instruction cards into the home bundle for one hook
@@ -8,6 +7,7 @@ import { abbreviatedNumber, lamportsToSol } from '@utils/index';
 import { percentage } from '@utils/math';
 import React from 'react';
 
+import { DataState } from '@/app/shared/ui/DataState';
 import { ROW_INSET } from '@/app/shared/ui/spacing';
 
 // Stake is drawn against total supply, so it cannot render before supply does. The wait is one-way: once
@@ -20,10 +20,10 @@ export function StakingSection() {
         return (
             <div className={GRID_CLASS}>
                 <StatsSection title="Circulating Supply">
-                    <LoadingStatsCard title="Loading supply data" />
+                    <DataState variant="loading">Loading supply data</DataState>
                 </StatsSection>
                 <StatsSection title="Active Stake">
-                    <LoadingStatsCard title="Loading staking data" />
+                    <DataState variant="loading">Loading staking data</DataState>
                 </StatsSection>
             </div>
         );
@@ -33,7 +33,9 @@ export function StakingSection() {
     if (supplyState.kind === 'failed') {
         return (
             <StatsSection title="Circulating Supply">
-                <StatsMessage retry={supplyState.retry}>Failed to fetch supply</StatsMessage>
+                <DataState variant="error" retry={supplyState.retry}>
+                    Failed to fetch supply
+                </DataState>
             </StatsSection>
         );
     }
@@ -41,7 +43,7 @@ export function StakingSection() {
     if (supplyState.kind === 'unavailable') {
         return (
             <StatsSection title="Circulating Supply">
-                <StatsMessage>Supply is unavailable for this cluster</StatsMessage>
+                <DataState>Supply is unavailable for this cluster</DataState>
             </StatsSection>
         );
     }
@@ -74,7 +76,9 @@ function ActiveStakeCard({ totalSupply, voteAccounts }: { totalSupply: bigint; v
     if (voteAccounts.kind === 'failed') {
         return (
             <StatsSection title="Active Stake">
-                <StatsMessage retry={voteAccounts.retry}>Failed to fetch staking data</StatsMessage>
+                <DataState variant="error" retry={voteAccounts.retry}>
+                    Failed to fetch staking data
+                </DataState>
             </StatsSection>
         );
     }
@@ -82,7 +86,7 @@ function ActiveStakeCard({ totalSupply, voteAccounts }: { totalSupply: bigint; v
     if (voteAccounts.kind === 'loading') {
         return (
             <StatsSection title="Active Stake">
-                <LoadingStatsCard title="Loading staking data" />
+                <DataState variant="loading">Loading staking data</DataState>
             </StatsSection>
         );
     }
@@ -117,7 +121,7 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
         <div className={`flex flex-col gap-2 py-4 tabular-nums ${ROW_INSET}`}>
-            <div className="text-3xl font-medium leading-none tracking-[-0.045em] md:text-4xl md:leading-none">
+            <div className="metric">
                 {displayLamports(value)}{' '}
                 <span className="text-base font-normal tracking-normal text-outer-space-300">
                     / {displayLamports(total)}
@@ -127,28 +131,6 @@ function StatsFigure({ value, total, children }: { value: bigint; total: bigint;
         </div>
     );
 }
-
-function StatsMessage({ retry, children }: { retry?: () => void; children: React.ReactNode }) {
-    return (
-        <div className="flex flex-wrap items-center justify-center gap-3 p-6 text-center text-sm">
-            {children}
-            {retry && (
-                <Button variant="outline" size="sm" onClick={retry}>
-                    Try Again
-                </Button>
-            )}
-        </div>
-    );
-}
-
-const LoadingStatsCard = ({ title }: { title: string }) => {
-    return (
-        <div className="flex items-center justify-center gap-2 p-6 text-sm text-outer-space-300">
-            <span className="spinner-grow spinner-grow-sm shrink-0" />
-            {title}
-        </div>
-    );
-};
 
 function displayLamports(value: number | bigint) {
     return abbreviatedNumber(lamportsToSol(value));

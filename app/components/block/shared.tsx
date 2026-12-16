@@ -6,9 +6,7 @@ import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
 import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
 import { KeyValue, LABEL_WIDTH } from '@/app/shared/ui/key-value';
-import { ROW_INSET, ROW_PADDING, SECTION_RULES } from '@/app/shared/ui/spacing';
-
-export const TIGHT_CARD = `overflow-hidden ${SECTION_RULES}`;
+import { ROW_INSET, ROW_PADDING } from '@/app/shared/ui/spacing';
 
 export const BLOCK_GRID_HEADER = cnPrefixed(
     DATA_LIST_HEADER,

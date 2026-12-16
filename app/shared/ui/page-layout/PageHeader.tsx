@@ -5,7 +5,7 @@ import { cnPrefixed } from '@/app/components/shared/utils';
 
 const pageHeaderClassName = 'mb-section flex flex-col gap-1.5';
 
-const pageTitleVariants = cva('m-0 font-[575] leading-none tracking-[-0.04em] text-white', {
+const pageTitleVariants = cva('page-title', {
     defaultVariants: { size: 'default' },
     variants: {
         size: {
@@ -25,9 +25,7 @@ export interface PageHeaderProps
 const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
     ({ children, className, eyebrow, size, title, ...props }, ref) => (
         <header ref={ref} className={cnPrefixed(pageHeaderClassName, className)} {...props}>
-            {eyebrow != undefined && eyebrow !== false && (
-                <span className="text-xs font-medium uppercase tracking-wider text-muted">{eyebrow}</span>
-            )}
+            {eyebrow != undefined && eyebrow !== false && <span className="eyebrow">{eyebrow}</span>}
             <h1 className={pageTitleVariants({ size })}>{title}</h1>
             {children}
         </header>

@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import { cnPrefixed } from '@/app/components/shared/utils';
 import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
+import { DataState } from '@/app/shared/ui/DataState';
 import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
 
 export const STATUS_BADGE = {
@@ -74,13 +75,11 @@ export function BaseTransactionHistoryCard({
 
     const isEmptyHistory = isEmpty && foundOldest;
 
-    const footer = (
+    const footer = isEmptyHistory ? (
+        <DataState>No transactions found</DataState>
+    ) : (
         <div className={isEmpty ? 'py-12' : 'pt-3'}>
-            {isEmptyHistory ? (
-                <div className="text-center text-outer-space-300">No transactions found</div>
-            ) : (
-                <HistoryCardFooterContent fetching={fetching} foundOldest={foundOldest} loadMore={onLoadMore} />
-            )}
+            <HistoryCardFooterContent fetching={fetching} foundOldest={foundOldest} loadMore={onLoadMore} />
         </div>
     );
 

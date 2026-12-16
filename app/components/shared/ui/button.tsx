@@ -5,37 +5,32 @@ import * as React from 'react';
 
 import { cn } from '@/app/components/shared/utils';
 
-const buttonVariants = cva([], {
+const buttonBase = [
+    'cursor-pointer select-none border-solid',
+    'motion-safe:transition-colors motion-safe:duration-100 motion-safe:active:duration-0',
+    'disabled:pointer-events-none disabled:opacity-50',
+    '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+];
+const buttonVariants = cva(buttonBase, {
     compoundVariants: [
-        // ===== ui="tw" =====
         {
-            class: cn(
-                'border-solid',
-                'inline-flex items-center justify-center',
-                'whitespace-nowrap text-sm font-medium',
-                'motion-safe:transition-colors motion-safe:duration-100 motion-safe:active:duration-0',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-transparent focus-visible:ring-accent',
-                'disabled:pointer-events-none disabled:opacity-50',
-                '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-            ),
+            class: 'gap-2 rounded [&_svg]:size-3',
+            size: ['compact', 'default', 'icon', 'icon-sm', 'lg', 'sm'],
             ui: 'tw',
         },
-        // gap/rounding/svg sizing live on the size compounds (not the shared base) so a size
-        // can redefine them without fighting stylesheet order — cn() here does not dedupe.
-        { class: 'h-6 gap-2 rounded px-2 !text-xs !font-normal [&_svg]:size-3', size: 'compact', ui: 'tw' },
-        { class: 'h-9 gap-2 rounded px-2 text-xs [&_svg]:size-3', size: 'default', ui: 'tw' },
-        { class: 'h-7 w-7 gap-2 rounded [&_svg]:size-3', size: 'icon', ui: 'tw' },
-        // Icon button that fits one line of text (20px leading plus its padding), e.g. per-row copy.
-        { class: 'h-6 w-6 gap-2 rounded [&_svg]:size-3', size: 'icon-sm', ui: 'tw' },
-        { class: 'h-10 gap-2 rounded px-8 [&_svg]:size-3', size: 'lg', ui: 'tw' },
-        { class: 'h-7 gap-2 rounded px-2 text-xs font-normal [&_svg]:size-3', size: 'sm', ui: 'tw' },
+        { class: 'h-6 px-2 text-xs font-normal', size: 'compact', ui: 'tw' },
+        { class: 'h-9 px-2 text-xs font-medium', size: 'default', ui: 'tw' },
+        { class: 'size-7 text-sm font-medium', size: 'icon', ui: 'tw' },
+        { class: 'size-6 text-sm font-medium', size: 'icon-sm', ui: 'tw' },
+        { class: 'h-10 px-8 text-sm font-medium', size: 'lg', ui: 'tw' },
+        { class: 'h-7 px-2 text-xs font-normal', size: 'sm', ui: 'tw' },
         // Toolbar action row (pairs with variant="quiet"): tighter box than `sm` so a bare
         // label + icon sits close to its neighbours without a fill to separate them.
         { class: 'h-7 gap-1.5 rounded px-0 text-sm font-normal [&_svg]:size-4', size: 'toolbar', ui: 'tw' },
         // Text-height control inside a table row or a line of text (e.g. a size or a retry in a list row).
-        { class: 'h-auto gap-2 rounded px-0 py-0 text-sm [&_svg]:size-3.5', size: 'inline', ui: 'tw' },
+        { class: 'h-auto gap-2 rounded px-0 py-0 text-sm font-medium [&_svg]:size-3.5', size: 'inline', ui: 'tw' },
         // Tall icon-over-label action tile (e.g. slideover footer actions).
-        { class: 'h-16 flex-col gap-1 rounded-lg px-2 text-xs [&_svg]:size-4', size: 'tile', ui: 'tw' },
+        { class: 'h-16 flex-col gap-1 rounded-lg px-2 text-xs font-medium [&_svg]:size-4', size: 'tile', ui: 'tw' },
         { class: 'border-0 bg-accent text-gray-900 hover:bg-accent/90', ui: 'tw', variant: 'accent' },
         {
             class: 'border border-outer-space-800 bg-outer-space-900 text-neutral-200 rounded-sm leading-none',
@@ -43,13 +38,13 @@ const buttonVariants = cva([], {
             variant: 'compact',
         },
         {
-            class: 'border bg-heavy-metal-800 text-dark-foreground hover:bg-neutral-800',
+            class: 'border bg-heavy-metal-800 hover:bg-neutral-800',
             ui: 'tw',
             variant: 'default',
         },
         // Border colour owned by the active toggle so only one colour is ever applied (no `!important`).
-        { active: false, class: 'border-neutral-700', ui: 'tw', variant: 'default' },
-        { active: true, class: 'border-accent', ui: 'tw', variant: 'default' },
+        { active: false, class: 'border-neutral-700 text-dark-foreground', ui: 'tw', variant: 'default' },
+        { active: true, class: 'border-accent text-accent', ui: 'tw', variant: 'default' },
         {
             // border-0 (here and below): UA buttons carry a 2px border and @tailwind base is skipped
             class: 'border-0 bg-dk-danger text-neutral-950 hover:bg-dk-danger/90',
@@ -68,12 +63,6 @@ const buttonVariants = cva([], {
             variant: 'outline',
         },
         {
-            // Toolbar action: reads as a bare label + icon, so the hover brightens the text (icons
-            // included, they inherit currentColor) instead of painting a fill or an outline. The rest
-            // state is deliberately dim: hovering an already near-white label to white is invisible at
-            // this size, so the contrast has to come from the resting colour (cf. `timestamp`'s pin).
-            // A trigger whose menu is open keeps the bright colour — with no fill or border left, that
-            // is the only thing marking the open state (Radix sets data-state on the trigger).
             class: 'border-0 bg-transparent text-neutral-400 hover:text-white data-[state=open]:text-white',
             ui: 'tw',
             variant: 'quiet',
@@ -84,21 +73,6 @@ const buttonVariants = cva([], {
             variant: 'secondary',
         },
 
-        // ===== ui="dashkit" =====
-        // Defaults that would conflict with per-variant compounds (bg/border) or per-size
-        // compounds (padding/text/leading/rounded) are intentionally omitted — cn (clsx) keeps
-        // all classes, so source order in the compiled CSS would otherwise
-        // let the larger/wider base values beat the size compound.
-        {
-            class: cn(
-                'inline-block text-center align-middle cursor-pointer select-none',
-                'border border-solid',
-                'font-normal',
-                'motion-safe:transition-colors motion-safe:duration-100 motion-safe:active:duration-0',
-                'disabled:pointer-events-none disabled:opacity-[0.65]',
-            ),
-            ui: 'dashkit',
-        },
         // Size modifiers — each owns padding, font-size, line-height, and radius outright.
         {
             class: 'px-3 py-2 text-[0.9375rem] leading-[1.5] rounded-[0.375rem]',
@@ -113,7 +87,7 @@ const buttonVariants = cva([], {
             variant: 'primary',
         },
         {
-            class: 'bg-neutral-700 border-neutral-600 text-white hover:bg-neutral-600 hover:border-neutral-500',
+            class: 'bg-heavy-metal-800 border-neutral-700 text-white hover:bg-neutral-800 hover:border-neutral-500',
             ui: 'dashkit',
             variant: 'secondary',
         },
@@ -173,7 +147,10 @@ const buttonVariants = cva([], {
         active: { false: '', true: '' },
         dashed: { false: '', true: '' },
         size: { compact: '', default: '', icon: '', 'icon-sm': '', inline: '', lg: '', sm: '', tile: '', toolbar: '' },
-        ui: { dashkit: '', tw: '' },
+        ui: {
+            dashkit: 'inline-block border text-center align-middle font-normal',
+            tw: 'inline-flex items-center justify-center whitespace-nowrap',
+        },
         variant: {
             accent: '',
             black: '',

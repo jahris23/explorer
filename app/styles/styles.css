@@ -188,13 +188,14 @@ pre {
 /* Bootstrap chrome Preflight has no equivalent for. */
 mark {
     padding: 0.2em;
-    background-color: #fcf8e3;
+    color: var(--foreground);
+    background-color: rgb(var(--ui-warning) / 0.18);
 }
 kbd {
     padding: 0.2rem 0.4rem;
     font-size: 0.875em;
-    color: #fff;
-    background-color: #212529;
+    color: var(--foreground);
+    background-color: theme('colors.heavy-metal.800');
     border-radius: 0.2rem;
 }
 kbd kbd {
@@ -222,7 +223,8 @@ a:not([href]):not([class]):hover {
     text-decoration: none;
 }
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+:where(input, textarea, select):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
 }
@@ -296,14 +298,11 @@ tr {
     --foreground: theme('colors.dark.foreground');
     --accent: theme('colors.accent.DEFAULT');
     --section-gap: theme('spacing.8');
-    --card-border: #111;
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
+    --label-width: clamp(5.25rem, 20%, 15rem);
     --border: theme('colors.outer-space.800');
 
     /* Storybook canvas swatches; --background doubles as the dark swatch. */
     --sb-bg-card: theme('colors.dk.gray-800-dark');
-    --sb-bg-light: oklch(96.5% 0.005 86);
 }
 
 @screen lg {
@@ -399,11 +398,33 @@ tr {
     }
 }
 
-@layer utilities {
+@layer components {
+    .page-title {
+        @apply m-0 font-[575] leading-none tracking-[-0.04em] text-white;
+    }
+
+    .eyebrow {
+        @apply text-xs font-medium uppercase tracking-wider text-muted;
+    }
+
+    .metric {
+        @apply text-3xl font-medium tabular-nums leading-none tracking-[-0.045em] md:text-4xl md:leading-none;
+    }
+
+    .field-label {
+        @apply text-sm leading-5 text-muted;
+    }
+
+    .data-value {
+        @apply text-sm font-[450] tabular-nums;
+    }
+
     .section-title {
         @apply m-0 text-lg font-[550] leading-6 tracking-[-0.03em] text-white md:text-xl;
     }
+}
 
+@layer utilities {
     .column-heading {
         @apply bg-dark-background text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.06em] text-outer-space-300 lg:text-xs;
     }
@@ -414,6 +435,14 @@ tr {
 
     .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
         background-color: theme('colors.outer-space.900');
+    }
+
+    .data-row:where(:not([data-section])) {
+        @apply focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight;
+    }
+
+    .data-row[data-state='selected'] {
+        @apply bg-heavy-metal-800 shadow-[inset_2px_0_var(--accent)];
     }
 
     .row-highlight {

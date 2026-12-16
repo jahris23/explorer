@@ -3,18 +3,7 @@ import * as React from 'react';
 
 import { cn } from '@/app/components/shared/utils';
 
-// `ui` picks the visual lineage, mirroring BaseCard. `dashkit` emits the raw Bootstrap classes the
-// rest of the app currently uses, so migrations don't change visuals; a future pass can replicate
-// them via dk-* Tailwind tokens the way BaseCard does. `tw` is the long-term Tailwind/OKLCH styling.
-//
-// `variant="card"` mirrors the dashkit `.card-table` styling: zero thead border-top, first/last
-// cell padding aligned with the card edges, and a `table-responsive` outer wrapper for horizontal
-// overflow scrolling. Use inside a `<BaseCard ui="dashkit">` body.
-//
-// Compound API — children can be plain HTML (`<thead>`, `<tbody>`, `<tr>`, `<th>`, `<td>`) or the
-// matching `BaseTable.*` subcomponents. Both render byte-identical markup today; the subcomponents
-// exist so consumers don't reference raw table elements directly, opening the door to a future
-// non-`<table>` implementation (e.g. CSS grid) without changing call sites.
+// Descendant selectors cover both plain HTML and the compound components.
 const tableBase = [
     'w-full text-dk-sm tabular-nums text-white',
     '[&_thead_th]:column-heading',
@@ -22,7 +11,7 @@ const tableBase = [
     '[&_th]:p-4 [&_td]:p-4',
     '[&_thead_th]:table-rule',
     '[&_tbody_tr]:row-stripe',
-    '[&_tbody_tr:focus-within]:row-highlight [@media(hover:hover)]:[&_tbody_tr:hover]:row-highlight',
+    '[&_tbody_tr]:data-row',
 ];
 
 const tableVariants = cva(tableBase, {
@@ -108,16 +97,6 @@ const tableVariants = cva(tableBase, {
     },
 });
 
-const wrapperVariants = cva([], {
-    defaultVariants: { ui: 'tw' },
-    variants: {
-        ui: {
-            dashkit: 'overflow-x-auto mb-0',
-            tw: 'overflow-x-auto mb-0',
-        },
-    },
-});
-
 export interface BaseTableProps
     extends React.TableHTMLAttributes<HTMLTableElement>, VariantProps<typeof tableVariants> {}
 
@@ -131,7 +110,7 @@ const BaseTableRoot = React.forwardRef<HTMLTableElement, BaseTableProps>(
             />
         );
         if (variant === 'card') {
-            return <div className={cn(wrapperVariants({ ui }))}>{table}</div>;
+            return <div className="mb-0 overflow-x-auto">{table}</div>;
         }
         return table;
     },
