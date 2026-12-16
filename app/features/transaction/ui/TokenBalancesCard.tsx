@@ -16,6 +16,8 @@ import { useCluster } from '@/app/providers/cluster';
 import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
+import { BALANCE_COLUMNS, BALANCE_INDEX, BALANCE_ROW, BalanceHeader } from './BalanceHeader';
+
 type TokenBalanceRow = {
     account: PublicKey;
     owner?: string | undefined;
@@ -65,7 +67,13 @@ export function TokenBalancesCardInner({ rows }: TokenBalancesCardInnerProps) {
     });
 
     return (
-        <DataListCard id="tokens" title="Tokens" className="mb-6">
+        <DataListCard
+            id="tokens"
+            title="Tokens"
+            className="mb-6"
+            stickyHeader
+            header={<BalanceHeader label="Token account" />}
+        >
             {rows.map((row, index) => (
                 <TokenBalanceRow
                     index={index}
@@ -110,9 +118,15 @@ function TokenBalanceRow({
     const ownerPubkey = owner ? new PublicKey(owner) : undefined;
 
     return (
-        <DataListRow>
-            <div className={cn('flex min-h-9 items-start gap-3 text-sm', ROW_PADDING)}>
-                <div className="shrink-0 text-outer-space-300">{index + 1}</div>
+        <DataListRow className={BALANCE_ROW}>
+            <div
+                className={cn(
+                    'grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-sm sm:grid-cols-[auto_minmax(0,1fr)_48%] lg:items-center',
+                    ROW_PADDING,
+                    BALANCE_COLUMNS,
+                )}
+            >
+                <div className={BALANCE_INDEX}>{index + 1}</div>
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     {ownerPubkey && (
                         <div className="flex items-center gap-3">
@@ -129,10 +143,11 @@ function TokenBalanceRow({
                         <Address pubkey={mintPubkey} link fetchTokenLabelInfo />
                     </div>
                 </div>
-                <div className="flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right">
+                <div className="col-span-full flex min-w-0 flex-wrap items-center gap-1 border-0 border-t border-solid border-outer-space-850 pt-2 text-right [overflow-wrap:anywhere] sm:col-auto sm:flex-col sm:flex-nowrap sm:items-end sm:border-t-0 sm:pt-0 lg:contents [&>*]:max-w-full lg:[&>*]:justify-self-end [&>[data-slot=badge]]:whitespace-normal">
                     <BalanceDelta delta={scaledDelta} />
-                    <span>
-                        {formatUiAmount(scaledBalance)} {units}
+                    <span className="ml-auto text-dk-sm sm:ml-0 sm:text-sm">
+                        <span className="font-mono">{formatUiAmount(scaledBalance)}</span>{' '}
+                        <span className="text-outer-space-300">{units}</span>
                         <ScaledUiAmountMultiplierTooltip
                             rawAmount={{ amount: postAmount, decimals }}
                             scaledUiAmountMultiplier={scaledUiAmountMultiplier}

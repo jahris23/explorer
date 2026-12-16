@@ -17,9 +17,10 @@ type ChipProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { active?: bool
 export function Chip({ children, className, active, ...props }: ChipProps) {
     return (
         <Button
-            variant={active ? 'default' : 'outline'}
+            variant="outline"
+            aria-pressed={active}
             size="sm"
-            className={cn(active && '!border-accent', className)}
+            className={cn('aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent', className)}
             {...props}
         >
             {children}
@@ -78,10 +79,12 @@ export function ProgramLogSection({ signature }: SignatureProps) {
 
 const RawProgramLogs = ({ raw }: { raw: string[] }) => {
     return (
-        <TableCardBody>
+        <TableCardBody layout="expanded">
             <BaseTable.Row>
                 <BaseTable.Cell>
-                    <pre className="text-left">{JSON.stringify(raw, null, 2)}</pre>
+                    <pre className="m-0 whitespace-pre-wrap text-left font-mono text-dk-sm leading-5 [overflow-wrap:anywhere]">
+                        {JSON.stringify(raw, null, 2)}
+                    </pre>
                 </BaseTable.Cell>
             </BaseTable.Row>
         </TableCardBody>

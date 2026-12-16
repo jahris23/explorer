@@ -22,6 +22,7 @@ import { ROW_PADDING } from '@/app/shared/ui/spacing';
 import { AccountBadges } from './AccountBadges';
 import { AccountDetailDrawer } from './AccountDetailDrawer';
 import { AccountExpandedContent } from './AccountExpandedContent';
+import { BALANCE_COLUMNS, BALANCE_INDEX, BALANCE_ROW, BalanceHeader } from './BalanceHeader';
 
 type TransactionAccountRowProps = {
     account: ParsedMessageAccount;
@@ -75,13 +76,17 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
 
     return (
         <>
-            <DataListRow>
+            <DataListRow className={BALANCE_ROW}>
                 <div
-                    className={cn('flex min-h-9 cursor-pointer items-start gap-3 text-sm', ROW_PADDING)}
+                    className={cn(
+                        'flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid lg:items-center',
+                        ROW_PADDING,
+                        BALANCE_COLUMNS,
+                    )}
                     onClick={handleRowClick}
                 >
-                    <div className="shrink-0 text-outer-space-300">{index + 1}</div>
-                    <div className="min-w-0 flex-1">
+                    <div className={BALANCE_INDEX}>{index + 1}</div>
+                    <div className="min-w-[6rem] flex-1 lg:min-w-0">
                         <div className="min-w-0" onClick={e => isDesktop && e.stopPropagation()}>
                             <Address
                                 className={!isDesktop ? 'text-dk-primary-dark' : ''}
@@ -96,9 +101,9 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                             <AccountBadges index={index} message={message} pubkey={pubkey} account={account} />
                         </span>
                     </div>
-                    <div className="flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right">
+                    <div className="ml-auto flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right lg:contents lg:[&>*]:justify-self-end">
                         <BalanceDelta delta={delta} isSol />
-                        <SolBalance lamports={post} />
+                        <SolBalance lamports={post} alignDecimals={isDesktop} />
                     </div>
 
                     <div className="hidden shrink-0 items-center lg:flex landscape:flex">
@@ -221,7 +226,14 @@ export function AccountsCard({ signature }: SignatureProps) {
     );
 
     return (
-        <DataListCard id="accounts" title="Accounts &amp; SOL balance" className="mb-6" footer={footer}>
+        <DataListCard
+            id="accounts"
+            title="Accounts &amp; SOL balance"
+            className="mb-6"
+            footer={footer}
+            stickyHeader
+            header={<BalanceHeader label="Account" />}
+        >
             {accountRows}
         </DataListCard>
     );
