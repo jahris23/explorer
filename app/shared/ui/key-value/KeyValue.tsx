@@ -7,6 +7,7 @@ import { ROW_PADDING } from '@/app/shared/ui/spacing';
 export const LABEL_WIDTH = 'w-[clamp(5.25rem,20%,15rem)]';
 
 const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-850', {
+    compoundVariants: [{ class: 'border-b last:border-b-0', density: ['compact', 'flat'], divider: true }],
     defaultVariants: { align: 'baseline', density: 'comfortable', divider: true },
     variants: {
         align: {
@@ -16,13 +17,13 @@ const rowVariants = cva('flex flex-row border-0 border-solid border-outer-space-
         },
         density: {
             // Leave room for the copy icon in the gutter so values share a left edge.
-            comfortable: `gap-dk-4 xs:gap-8 xs:has-[[data-copy-icon]]:gap-3 ${ROW_PADDING} [@media(max-width:359px)]:gap-3 [@media(max-width:359px)]:px-2 focus-within:bg-heavy-metal-800 [@media(hover:hover)]:hover:bg-heavy-metal-800`,
+            comfortable: `gap-8 has-[[data-copy-icon]]:gap-3 ${ROW_PADDING} focus-within:bg-heavy-metal-800 [@media(hover:hover)]:hover:bg-heavy-metal-800`,
             compact: 'gap-2 py-1',
             flat: 'gap-2',
         },
         divider: {
             false: '',
-            true: 'border-b last:border-b-0',
+            true: '',
         },
     },
 });
@@ -52,7 +53,12 @@ export function KeyValue({
     return (
         <div className={cn(rowVariants({ align, density, divider }), className)} {...rest}>
             <div className={cn(LABEL_CLASS, labelWidth)}>{label}</div>
-            <div className={cn('flex min-w-0 flex-1 text-sm tabular-nums [overflow-wrap:anywhere]', valueClassName)}>
+            <div
+                className={cn(
+                    'flex min-w-0 flex-1 text-sm font-[450] tabular-nums [overflow-wrap:anywhere]',
+                    valueClassName,
+                )}
+            >
                 {children}
             </div>
             {trailing}

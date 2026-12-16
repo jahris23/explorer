@@ -16,7 +16,7 @@ export function HistoryCardFooterContent({ fetching, foundOldest, loadMore }: Hi
     return foundOldest ? (
         <div className="text-center text-dk-gray-700">Fetched full history</div>
     ) : (
-        <Button ui="dashkit" variant="primary" className="w-full" onClick={() => loadMore()} disabled={fetching}>
+        <Button ui="dashkit" variant="white" className="w-full" onClick={() => loadMore()} disabled={fetching}>
             {fetching ? (
                 <>
                     <span className="spinner-grow spinner-grow-sm mr-1.5 align-text-top"></span>

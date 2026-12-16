@@ -54,7 +54,7 @@ import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { ROW_PADDING, STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
 
 const PAGE_SIZE = 25;
 const VOTE_PROGRAM_ADDRESS = address('Vote111111111111111111111111111111111111111');
@@ -374,7 +374,7 @@ function isFailed(tx: Pick<TransactionWithInvocations, 'meta' | 'signature'>): b
 }
 
 const HISTORY_GRID_GAP = 'gap-3 lg:gap-4';
-const NUMBER_CELL = 'text-right font-mono';
+const NUMBER_CELL = 'text-right font-mono text-outer-space-200';
 
 // One shared formatter instance — constructing `Intl.NumberFormat` per call is needlessly expensive.
 const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
@@ -429,7 +429,7 @@ function BlockHistoryGrid({
                             className={cn(
                                 'relative cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
                                 header.numeric ? 'text-right' : 'text-left',
-                                active ? 'text-accent' : 'text-outer-space-200',
+                                active ? 'text-accent' : 'text-muted',
                             )}
                             onClick={() => onSort(sortKey)}
                         >
@@ -477,14 +477,14 @@ function BlockHistoryGridRow({
           ? HISTORY_STATUS.failed
           : HISTORY_STATUS.success;
     const badge = (
-        <Badge ui="dashkit" variant={status.variant} className="min-w-[3.75rem]">
+        <Badge ui="dashkit" tone="dot" variant={status.variant} className="min-w-[3.75rem]">
             {status.label}
         </Badge>
     );
-    const versionBadge = tx.version !== undefined && (
-        <Badge ui="dashkit" variant="secondary">
+    const versionLabel = tx.version !== undefined && (
+        <span className="font-mono text-xs text-muted">
             {BLOCK_TRANSACTION_VERSIONS.find(({ version }) => version === tx.version)?.label ?? String(tx.version)}
-        </Badge>
+        </span>
     );
     const signatureNode = tx.signature ? <Signature signature={tx.signature} link /> : '-';
     const feeNode = tx.meta !== null ? <SolBalance lamports={tx.meta.fee} alignDecimals /> : 'Unknown';
@@ -518,10 +518,10 @@ function BlockHistoryGridRow({
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="min-w-0">{signatureNode}</span>
-            <span className="inline-flex items-center gap-1">
+            <span className="min-w-0 has-[[data-copy-icon]]:-ml-5 md:has-[[data-copy-icon]]:ml-0">{signatureNode}</span>
+            <span className="inline-flex items-center gap-2">
                 {badge}
-                {versionBadge}
+                {versionLabel}
             </span>
         </div>
     );
@@ -547,11 +547,21 @@ function BlockHistoryGridRow({
             label: 'Signature',
             mobile: <div className="pr-10">{signatureHeader}</div>,
         },
-        { children: feeNode, desktopClassName: NUMBER_CELL, key: 'fee', label: 'Fee' },
+        {
+            children: feeNode,
+            desktopClassName: 'text-right font-mono font-medium text-white',
+            key: 'fee',
+            label: 'Fee',
+        },
         ...(showComputeUnits
             ? [{ children: compute, desktopClassName: NUMBER_CELL, key: 'compute', label: 'CUs Consumed' }]
             : []),
-        { children: reserved, desktopClassName: NUMBER_CELL, key: 'reserved', label: 'CUs Reserved' },
+        {
+            children: reserved,
+            desktopClassName: 'text-right font-mono text-muted',
+            key: 'reserved',
+            label: 'CUs Reserved',
+        },
         { children: txnCost, desktopClassName: NUMBER_CELL, key: 'cost', label: 'Cost' },
         { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs', mobileAlign: 'start' },
     ];
@@ -561,9 +571,11 @@ function BlockHistoryGridRow({
             cells={cells}
             gridStyle={gridStyle}
             mobileClassName="relative gap-1.5"
-            mobileLabelWidth="w-[5.25rem] xs:w-28 sm:w-32"
+            mobileLabelWidth={STACKED_LABEL_WIDTH}
             desktopClassName={HISTORY_GRID_GAP}
-            pinnedTopRight={<span className="absolute right-3 top-2.5 text-outer-space-300">#{tx.index + 1}</span>}
+            pinnedTopRight={
+                <span className="absolute right-2 top-2.5 text-outer-space-300 xs:right-3">#{tx.index + 1}</span>
+            }
         />
     );
 }

@@ -135,7 +135,8 @@ export function BlockOverviewCard({
             label: 'Transaction Cost Utilization',
             value: (
                 <>
-                    {totalCostUnits.toLocaleString()} / {maxComputeUnits.toLocaleString()}
+                    {totalCostUnits.toLocaleString()}
+                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
                     <span className="ml-1 text-outer-space-300">({totalCostPercent}%)</span>
                     {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
                 </>
@@ -145,7 +146,8 @@ export function BlockOverviewCard({
             label: 'Reserved Compute Units',
             value: (
                 <>
-                    {totalRequestedCUs.toLocaleString()} / {maxComputeUnits.toLocaleString()}
+                    {totalRequestedCUs.toLocaleString()}
+                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
                     <span className="ml-1 text-outer-space-300">
                         ({Math.round((totalRequestedCUs / maxComputeUnits) * 100)}%)
                     </span>

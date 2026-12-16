@@ -46,7 +46,7 @@ export function Copyable({ text, children, noun = 'value' }: CopyableProps) {
 
     return (
         <>
-            <span data-copy-icon="" className="mr-1.5 shrink-0 text-xs">
+            <span data-copy-icon="" className="inline-block w-5 shrink-0 text-xs">
                 <button
                     type="button"
                     aria-label={label}

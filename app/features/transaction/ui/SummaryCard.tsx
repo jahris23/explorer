@@ -217,7 +217,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             label: 'Status',
             value: (
                 <>
-                    <Badge ui="dashkit" variant={statusClass}>
+                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3">
                         {statusText}
                     </Badge>
                     {errorReason && (

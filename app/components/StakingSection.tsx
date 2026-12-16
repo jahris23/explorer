@@ -117,7 +117,7 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
         <div className={`flex flex-col gap-2 py-4 tabular-nums ${ROW_INSET}`}>
-            <div className="text-3xl font-medium leading-none tracking-[-0.035em]">
+            <div className="text-3xl font-medium leading-none tracking-[-0.045em] md:text-4xl md:leading-none">
                 {displayLamports(value)}{' '}
                 <span className="text-base font-normal tracking-normal text-outer-space-300">
                     / {displayLamports(total)}

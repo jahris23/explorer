@@ -19,6 +19,10 @@ it('should use the same type scale for column and section headings', () => {
         </BaseTable>,
     );
 
-    expect(screen.getByRole('table')).toHaveClass('tabular-nums', '[&_thead_th]:text-xs', '[&_thead_th]:font-medium');
-    expect(screen.getByRole('row', { name: 'Signers' })).toHaveClass('text-xs', 'font-medium');
+    expect(screen.getByRole('table')).toHaveClass(
+        'tabular-nums',
+        '[&_thead_th]:column-heading',
+        '[&_thead_th]:table-rule',
+    );
+    expect(screen.getByRole('row', { name: 'Signers' })).toHaveClass('column-heading');
 });

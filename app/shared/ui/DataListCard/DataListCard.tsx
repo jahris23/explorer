@@ -7,26 +7,19 @@ import { createContext, forwardRef, type ReactNode, useContext } from 'react';
 import { CollapsibleSection } from '@/app/components/shared/ui/collapsible-section';
 import { cn } from '@/app/components/shared/utils';
 
-// Shared responsive "list card": a framed table on desktop that becomes a stack of per-item cards on
+// Shared responsive "list card": a ruled table on desktop that becomes a stack of per-item cards on
 // mobile. `DataListCard` owns the outer frame, `DataListRow` owns each row's chrome; the inner row
 // layout (grid / flex / KeyValue) stays with the caller. Breakpoint is a prop (both variants ship as
 // static strings) because Tailwind's JIT can't interpolate `${bp}:` — `lg` for address/tx/inspector,
 // `md` for the block grids.
 export type ListBreakpoint = 'md' | 'lg';
 
-// No surface on mobile (the rows are their own cards), a dashkit card at/above the breakpoint. Section
-// spacing is owned by the page layout, so no margin here — a caller that needs one passes `className`.
-const SECTION_FRAME: Record<ListBreakpoint, string> = {
-    lg: 'lg:border lg:bg-dk-gray-800-dark',
-    md: 'md:border md:bg-dk-gray-800-dark',
-};
-
 const ROW_CHROME: Record<ListBreakpoint, string> = {
-    lg: 'lg:mb-0 lg:rounded-none lg:border-0 lg:border-b lg:border-dark-border lg:row-stripe lg:last:border-b-0',
-    md: 'md:mb-0 md:rounded-none md:border-0 md:border-b md:border-dark-border md:row-stripe md:last:border-b-0',
+    lg: 'lg:mb-0 lg:bg-transparent lg:row-stripe',
+    md: 'md:mb-0 md:bg-transparent md:row-stripe',
 };
 
-const listFrame = cva('rounded-lg border-0 border-solid border-outer-space-800 bg-transparent', {
+const listFrame = cva('bg-dark-background', {
     variants: { stickyHeader: { false: 'overflow-hidden', true: 'overflow-clip' } },
 });
 
@@ -74,7 +67,7 @@ export function DataListCard({
                 collapsible={collapsible}
                 stickyHeader={stickyHeader}
                 defaultExpanded={defaultExpanded}
-                className={cn(listFrame({ stickyHeader }), getOwn(SECTION_FRAME, breakpoint), className)}
+                className={cn(listFrame({ stickyHeader }), className)}
                 titleClassName={titleClassName}
                 sectionClassName={sectionClassName}
             >
@@ -96,7 +89,7 @@ export const DataListRow = forwardRef<
             ref={ref}
             onClick={onClick}
             className={cn(
-                'mb-2 rounded-lg border border-solid border-outer-space-800 bg-dk-gray-800-dark tabular-nums last:mb-0',
+                'mb-2 bg-outer-space-900 tabular-nums last:mb-0',
                 'focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight',
                 getOwn(ROW_CHROME, breakpoint),
                 className,

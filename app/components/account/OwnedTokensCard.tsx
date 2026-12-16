@@ -30,6 +30,7 @@ import { Button } from '@/app/components/shared/ui/button';
 import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from '@/app/components/shared/ui/dropdown';
 import { ProxiedImage } from '@/app/features/metadata';
 import { GridTableCard, type GridTableColumn } from '@/app/shared/ui/grid-table';
+import { STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
 
 type Display = 'summary' | 'detail' | null;
 
@@ -116,7 +117,7 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
         {
             cell: { justify: 'center' },
             cellClassName: 'p-0',
-            header: 'Logo',
+            header: <span className="mx-auto">Logo</span>,
             hideOnMobile: true,
             render: row => <TokenLogo row={row} />,
         },
@@ -125,7 +126,7 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             header: 'Mint Address',
             mobileLabel: 'Mint',
             mobileRender: row => (
-                <div className="flex min-w-0 items-center gap-1.5">
+                <div className="-ml-12 flex min-w-0 items-center gap-1">
                     <TokenLogo row={row} />
                     <MintAddress row={row} />
                 </div>
@@ -146,6 +147,11 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             cell: { shrink: true },
             header: 'Account Address',
             mobileLabel: 'Account',
+            mobileRender: ({ token }) => (
+                <div className="-ml-5">
+                    <Address pubkey={new PublicKey(token.pubkey)} link />
+                </div>
+            ),
             render: ({ token }) => <Address pubkey={new PublicKey(token.pubkey)} link />,
         });
     }
@@ -165,7 +171,7 @@ function HoldingsCard({ display, tokens }: { display: Display; tokens: TokenInfo
             rows={rows}
             getRowKey={({ mintAddress }) => mintAddress}
             mobile="stack"
-            mobileLabelWidth="w-[clamp(4.25rem,28%,9rem)]"
+            mobileLabelWidth={STACKED_LABEL_WIDTH}
             footer={
                 <TokensCardFooter
                     loadMore={() => setVisibleCount(count => count + HOLDINGS_LOAD_MORE_COUNT)}

@@ -400,8 +400,20 @@ tr {
 }
 
 @layer utilities {
+    .section-title {
+        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.03em] text-white md:text-xl;
+    }
+
+    .column-heading {
+        @apply bg-dark-background text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.06em] text-outer-space-300 lg:text-xs;
+    }
+
+    .table-rule {
+        @apply border-b border-solid border-white/40;
+    }
+
     .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
-        background-color: var(--background);
+        background-color: theme('colors.outer-space.900');
     }
 
     .row-highlight {

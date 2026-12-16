@@ -151,7 +151,7 @@ function TransactionRow({
 
     const signatureLink = <Signature signature={signature} link className="whitespace-nowrap" />;
     const statusBadge = (
-        <Badge ui="dashkit" tone="soft" variant={badge.variant} className="min-w-[4rem] shrink-0">
+        <Badge ui="dashkit" tone="dot" variant={badge.variant} className="min-w-[4rem] shrink-0">
             {badge.label}
         </Badge>
     );
@@ -172,7 +172,7 @@ function TransactionRow({
                 <div className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
                     <MobileField label="Signature">
                         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="min-w-0">{signatureLink}</span>
+                            <span className="-ml-5 min-w-0">{signatureLink}</span>
                             {statusBadge}
                         </div>
                     </MobileField>

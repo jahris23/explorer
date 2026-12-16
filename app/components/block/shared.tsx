@@ -6,18 +6,13 @@ import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
 import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
 import { KeyValue, LABEL_WIDTH } from '@/app/shared/ui/key-value';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { ROW_INSET, ROW_PADDING, SECTION_RULES } from '@/app/shared/ui/spacing';
 
-// Data-table card surface for a single always-framed card (e.g. the Block Program Stats KeyValue card).
-// Set on a `variant="tight"` Card: `rounded-lg` (8px) tightens the tw base's `rounded-xl` (12px) and the
-// outer-space border/bg recolour it. No `!important` needed — BaseCard composes className through
-// `cnPrefixed` (tailwind-merge), so these later utilities win over the base card's own. Per-item lists
-// use `DataListCard` (its frame) + `ResponsiveGridRow` (its rows) instead.
-export const TIGHT_CARD = 'overflow-hidden rounded-lg border-outer-space-800 bg-outer-space-900';
+export const TIGHT_CARD = `overflow-hidden ${SECTION_RULES}`;
 
 export const BLOCK_GRID_HEADER = cnPrefixed(
     DATA_LIST_HEADER,
-    'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-center text-outer-space-200 md:grid',
+    'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-center md:grid',
 );
 
 // Column header label; when `help` is set it carries a help icon and a hover explanation. The icon is
@@ -160,7 +155,7 @@ export function ResponsiveGridRow({
 
             <div
                 style={gridStyle}
-                className={cnPrefixed('hidden items-start gap-5 md:grid', ROW_PADDING, desktopClassName)}
+                className={cnPrefixed('hidden items-start gap-5 md:grid', `${ROW_INSET} py-3`, desktopClassName)}
             >
                 {cells
                     .filter(cell => !cell.hideDesktop)
@@ -177,8 +172,8 @@ export function ResponsiveGridRow({
 // "Load More" footer shared by the paginated block grid cards.
 export function LoadMoreButton({ onClick }: { onClick: () => void }) {
     return (
-        <div className="px-3 py-4 md:border-t md:border-solid md:border-dark-border">
-            <Button ui="dashkit" variant="primary" className="w-full" onClick={onClick}>
+        <div className="pt-3">
+            <Button ui="dashkit" variant="white" className="w-full" onClick={onClick}>
                 Load More
             </Button>
         </div>

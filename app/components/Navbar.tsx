@@ -46,7 +46,7 @@ export function Navbar({ children }: INavbarProps) {
             {/* Under 329px the logo, three controls and 16px gutters don't fit, so both gutters drop to 8px. */}
             <div
                 className={cn(
-                    'relative flex items-center gap-1.5 xs:gap-2 [@media(max-width:328px)]:px-2',
+                    'relative flex items-center gap-1.5 xs:gap-2',
                     'lg:grid lg:grid-cols-[minmax(max-content,1fr)_minmax(0,45rem)_1fr] lg:gap-4',
                     GUTTER_CLASSES,
                 )}

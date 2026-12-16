@@ -79,7 +79,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
             <DataListRow className={BALANCE_ROW}>
                 <div
                     className={cn(
-                        'flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid lg:items-center',
+                        'flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid',
                         ROW_PADDING,
                         BALANCE_COLUMNS,
                     )}
@@ -97,7 +97,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                                 noCopy={!isDesktop}
                             />
                         </div>
-                        <span className="mb-0.5 mt-1 inline-flex flex-wrap gap-1 empty:hidden">
+                        <span className="mt-0.5 flex flex-wrap gap-x-1.5 empty:hidden lg:ml-5">
                             <AccountBadges index={index} message={message} pubkey={pubkey} account={account} />
                         </span>
                     </div>

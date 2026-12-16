@@ -54,6 +54,10 @@ const badgeVariants = cva(badgeBase, {
             tone: ['original', 'soft'],
             variant: ['gray', 'secondary', 'info'],
         },
+        { class: 'text-dk-success-on-dark', tone: 'plain', variant: 'success' },
+        { class: 'text-outer-space-200 before:bg-dk-success-on-dark', tone: 'dot', variant: 'success' },
+        { class: 'text-dk-warning-on-dark', tone: ['plain', 'dot'], variant: 'warning' },
+        { class: 'before:bg-current', tone: 'dot', variant: 'warning' },
         { class: 'bg-dark-background text-outer-space-200', variant: 'dark' },
         { class: 'bg-dk-success-on-dark text-neutral-950', tone: 'solid', variant: 'success' },
         { class: 'bg-dk-danger text-neutral-950', tone: 'solid', variant: ['danger', 'destructive'] },
@@ -63,13 +67,20 @@ const badgeVariants = cva(badgeBase, {
         // ===== ui="dashkit" =====
         {
             class: 'inline-block align-middle text-center whitespace-nowrap font-normal leading-4 empty:hidden',
+            tone: ['original', 'soft', 'solid'],
             ui: 'dashkit',
         },
-        { class: 'text-xs', size: ['xs', 'md', 'lg'], ui: 'dashkit' },
+        {
+            class: 'inline-flex items-center gap-1.5 whitespace-nowrap text-xs leading-5 before:size-1.5 before:rounded-full',
+            tone: 'dot',
+            ui: 'dashkit',
+        },
+        { class: 'whitespace-nowrap text-dk-sm font-medium leading-5', tone: 'plain', ui: 'dashkit' },
+        { class: 'text-xs', size: ['xs', 'md', 'lg'], tone: ['original', 'soft', 'solid'], ui: 'dashkit' },
         { class: 'text-[0.6875rem]', size: 'sm', ui: 'dashkit' },
-        { baseline: false, class: 'py-px', ui: 'dashkit' },
+        { baseline: false, class: 'py-px', tone: ['original', 'soft', 'solid'], ui: 'dashkit' },
         { baseline: true, class: 'pt-0.5', ui: 'dashkit' },
-        { class: 'px-1.5 rounded', pill: false, ui: 'dashkit' },
+        { class: 'px-1.5 rounded', pill: false, tone: ['original', 'soft', 'solid'], ui: 'dashkit' },
         { class: 'rounded-[50rem] px-[0.6em]', pill: true, ui: 'dashkit' },
     ],
     defaultVariants: {
@@ -88,7 +99,7 @@ const badgeVariants = cva(badgeBase, {
         pill: { false: '', true: '' },
         size: { lg: '', md: '', sm: '', xs: '' },
         status: { active: '', inactive: '' },
-        tone: { original: '', soft: '', solid: '' },
+        tone: { dot: '', original: '', plain: '', soft: '', solid: '' },
         ui: { dashkit: '', tw: '' },
         variant: {
             danger: '',

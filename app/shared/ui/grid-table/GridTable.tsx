@@ -43,7 +43,7 @@ const gridFrame = cva('w-full text-sm text-white', {
 const gridRow = cva('', {
     compoundVariants: [
         {
-            class: 'sticky top-[var(--sticky-header-height,0px)] z-[1] bg-heavy-metal-800',
+            class: 'sticky top-[var(--sticky-header-height,0px)] z-[1] bg-dark-background',
             header: true,
             stickyHeader: true,
         },
@@ -56,7 +56,10 @@ const gridRow = cva('', {
     defaultVariants: { header: false },
     variants: {
         header: { false: '', true: '' },
-        stickyHeader: { false: 'contents', true: 'col-span-full grid grid-cols-subgrid' },
+        stickyHeader: {
+            false: 'contents [&:nth-child(even)>[role=cell]]:bg-outer-space-900',
+            true: 'col-span-full grid grid-cols-subgrid',
+        },
     },
 });
 
@@ -66,8 +69,8 @@ const cellVariants = cva(`flex ${ROW_PADDING}`, {
         font: { mono: 'font-mono', sans: '' },
         justify: { center: 'justify-center', start: '' },
         role: {
-            body: 'items-start border-t border-solid border-dark-border',
-            header: 'items-center whitespace-nowrap text-xs font-medium uppercase tracking-wide text-outer-space-200',
+            body: 'items-start',
+            header: 'column-heading table-rule items-center whitespace-nowrap',
         },
         shrink: { false: '', true: 'min-w-0' },
         wrap: { break: 'break-all', normal: '', nowrap: 'whitespace-nowrap' },
@@ -112,10 +115,7 @@ export function GridTable<T>({
                     ))
                 ) : (
                     <div role="row" className="contents">
-                        <div
-                            role="cell"
-                            className="col-span-full border-t border-solid border-outer-space-800 px-3 py-2.5 text-center text-outer-space-300"
-                        >
+                        <div role="cell" className="col-span-full px-3 py-2.5 text-center text-outer-space-300">
                             {empty}
                         </div>
                     </div>
@@ -135,7 +135,7 @@ export function GridTable<T>({
                         <div
                             key={getRowKey(row, rowIndex)}
                             role="row"
-                            className="flex flex-col gap-1 border-t border-solid border-outer-space-800 px-3 py-3 first:border-t-0"
+                            className={cn('row-stripe flex flex-col gap-1', ROW_PADDING)}
                         >
                             {columns
                                 .filter(column => !column.hideOnMobile)
@@ -192,7 +192,7 @@ export function GridTableCard<T>({
             defaultExpanded={defaultExpanded}
             className=""
         >
-            <Card variant="tight" className="rounded-lg border-outer-space-800 bg-outer-space-900">
+            <Card variant="tight" className="rounded-none border-0 bg-dark-background">
                 <GridTable {...grid} />
             </Card>
             {footer}

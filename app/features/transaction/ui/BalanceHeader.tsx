@@ -13,7 +13,7 @@ export function BalanceHeader({ label }: { label: string }) {
             className={cnPrefixed(
                 DATA_LIST_HEADER,
                 BALANCE_COLUMNS,
-                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden text-right text-outer-space-200 lg:grid',
+                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden text-right lg:grid',
             )}
         >
             <span>#</span>

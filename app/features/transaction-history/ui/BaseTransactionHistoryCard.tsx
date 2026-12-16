@@ -4,7 +4,7 @@ import { RefreshButton } from '@components/shared/ui/refresh-button';
 import type { RpcMemo } from '@entities/transaction-data';
 import type { ReactNode } from 'react';
 
-import { cn, cnPrefixed } from '@/app/components/shared/utils';
+import { cnPrefixed } from '@/app/components/shared/utils';
 import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
 
@@ -62,7 +62,7 @@ export function BaseTransactionHistoryCard({
             className={cnPrefixed(
                 DATA_LIST_HEADER,
                 historyGridCols(hasTimeColumn),
-                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 text-outer-space-200 lg:grid',
+                'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 lg:grid',
             )}
         >
             <div>Transaction Signature</div>
@@ -75,15 +75,7 @@ export function BaseTransactionHistoryCard({
     const isEmptyHistory = isEmpty && foundOldest;
 
     const footer = (
-        <div
-            className={cn(
-                // Mobile: no outer card frame, so no top divider and no horizontal padding.
-                // Desktop: the footer sits inside the card, so add the top divider + padding.
-                'border-0 border-solid border-dark-border px-0 py-3 lg:px-3',
-                !isEmpty && 'lg:border-t',
-                isEmpty && 'py-12',
-            )}
-        >
+        <div className={isEmpty ? 'py-12' : 'pt-3'}>
             {isEmptyHistory ? (
                 <div className="text-center text-outer-space-300">No transactions found</div>
             ) : (

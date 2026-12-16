@@ -26,14 +26,14 @@ export const FILLED_CONTROL_CLASSES = cn(OUTLINED_CONTROL_BASE, 'bg-heavy-metal-
 export function BrandLockup({ className }: { className?: string }) {
     const homePath = useClusterPath({ pathname: '/' });
     return (
-        <Link href={homePath} className={cn('flex min-w-0 shrink-0 items-center', className)}>
+        <Link href={homePath} className={cn('flex min-w-0 items-center', className)}>
             <Image
                 alt="Solana Explorer"
                 height={111}
                 src={Logo}
                 width={427}
                 priority
-                className="h-8 w-auto max-w-none brightness-0 invert [[data-theme=light]_&]:invert-0"
+                className="h-auto w-[7.6875rem] max-w-full brightness-0 invert [[data-theme=light]_&]:invert-0"
             />
         </Link>
     );

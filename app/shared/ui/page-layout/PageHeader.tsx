@@ -5,11 +5,11 @@ import { cnPrefixed } from '@/app/components/shared/utils';
 
 const pageHeaderClassName = 'mb-section flex flex-col gap-1.5';
 
-const pageTitleVariants = cva('m-0 font-medium leading-none text-white', {
+const pageTitleVariants = cva('m-0 font-[575] leading-none tracking-[-0.04em] text-white', {
     defaultVariants: { size: 'default' },
     variants: {
         size: {
-            default: 'text-2xl md:text-3xl',
+            default: 'text-2xl md:text-[2rem]',
             sm: 'text-xl md:text-2xl',
         },
     },

@@ -17,11 +17,10 @@ import { cn } from '@/app/components/shared/utils';
 // non-`<table>` implementation (e.g. CSS grid) without changing call sites.
 const tableBase = [
     'w-full text-dk-sm tabular-nums text-white',
-    '[&_thead_th]:bg-heavy-metal-800 [&_thead_th]:uppercase [&_thead_th]:text-xs',
-    '[&_thead_th]:font-medium [&_thead_th]:tracking-wide [&_thead_th]:text-outer-space-200',
+    '[&_thead_th]:column-heading',
     '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
     '[&_th]:p-4 [&_td]:p-4',
-    '[&_thead_th]:border-outer-space-800 [&_tbody_td]:border-dark-border',
+    '[&_thead_th]:table-rule',
     '[&_tbody_tr]:row-stripe',
     '[&_tbody_tr:focus-within]:row-highlight [@media(hover:hover)]:[&_tbody_tr:hover]:row-highlight',
 ];
@@ -104,10 +103,7 @@ const tableVariants = cva(tableBase, {
             muted: '[&_tbody_tr:not([data-section])>td:first-child:not(:only-child)]:text-outer-space-300',
         },
         nowrap: { false: '', true: '' },
-        ui: {
-            dashkit: '[&_thead_th]:border-t [&_thead_th]:border-solid [&_tbody_td]:border-t [&_tbody_td]:border-solid',
-            tw: '[&_thead_th]:border-b [&_tbody_td]:border-b [&_tbody_tr:last-child_td]:border-b-0',
-        },
+        ui: { dashkit: '', tw: '' },
         variant: { card: '', plain: '' },
     },
 });
@@ -167,15 +163,7 @@ Row.displayName = 'BaseTable.Row';
 
 const SectionRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
     ({ className, ...props }, ref) => (
-        <tr
-            ref={ref}
-            data-section=""
-            className={cn(
-                'bg-heavy-metal-800 text-xs font-medium uppercase tracking-wide text-outer-space-200',
-                className,
-            )}
-            {...props}
-        />
+        <tr ref={ref} data-section="" className={cn('column-heading', className)} {...props} />
     ),
 );
 SectionRow.displayName = 'BaseTable.SectionRow';
