@@ -40,14 +40,19 @@ import {
     type SortMode,
     sortTransactions,
 } from '@/app/components/block/block-history-sort';
-import { LoadMoreButton, type ResponsiveCell, ResponsiveGridRow } from '@/app/components/block/shared';
+import {
+    BLOCK_GRID_HEADER,
+    LoadMoreButton,
+    type ResponsiveCell,
+    ResponsiveGridRow,
+} from '@/app/components/block/shared';
 import { Badge } from '@/app/components/shared/ui/badge';
 import { Button } from '@/app/components/shared/ui/button';
 import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from '@/app/components/shared/ui/dropdown';
 import { Input } from '@/app/components/shared/ui/input';
 import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
-import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
+import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
@@ -268,6 +273,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
     return (
         <DataListCard
             breakpoint="md"
+            stickyHeader
             // The record count rides in the title as a muted, smaller run.
             title={
                 <>
@@ -367,8 +373,10 @@ function isFailed(tx: Pick<TransactionWithInvocations, 'meta' | 'signature'>): b
     return Boolean(tx.meta?.err) || !tx.signature;
 }
 
-// One shared formatter instance — constructing `Intl.NumberFormat` per call is needlessly expensive.
 const HISTORY_GRID_GAP = 'gap-3 lg:gap-4';
+const NUMBER_CELL = 'text-right font-mono';
+
+// One shared formatter instance — constructing `Intl.NumberFormat` per call is needlessly expensive.
 const NUMBER_FORMAT = new Intl.NumberFormat('en-US');
 const numberFmt = (n: number | bigint) => NUMBER_FORMAT.format(n);
 
@@ -391,8 +399,6 @@ function BlockHistoryGrid({
         gridTemplateColumns: `2.5rem minmax(0,3fr) 7rem repeat(${showComputeUnits ? 2 : 1}, minmax(7.5rem,1fr)) minmax(4rem,1fr)`,
     };
 
-    // `sortKey` maps the header to the URL sort param (undefined = not sortable). The active column's
-    // SortIndicator reflects the live `sortDirection`; inactive sortable columns show a dim chevron pair.
     const headers: { label: string; numeric?: boolean; sortKey?: SortMode }[] = [
         { label: '#', sortKey: 'index' },
         { label: 'Signature / Programs' },
@@ -408,7 +414,7 @@ function BlockHistoryGrid({
 
     return (
         <div className="text-sm text-white">
-            <div style={gridStyle} className={cn('hidden md:grid', DATA_LIST_HEADER, HISTORY_GRID_GAP)}>
+            <div style={gridStyle} className={cn(BLOCK_GRID_HEADER, HISTORY_GRID_GAP)}>
                 {headers.map(header => {
                     const sortKey = header.sortKey;
                     if (sortKey === undefined) return <div key={header.label}>{header.label}</div>;
@@ -423,13 +429,22 @@ function BlockHistoryGrid({
                             className={cn(
                                 'relative cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
                                 header.numeric ? 'text-right' : 'text-left',
-                                active ? 'text-white' : 'text-muted',
+                                active ? 'text-accent' : 'text-outer-space-200',
                             )}
                             onClick={() => onSort(sortKey)}
                         >
-                            <span className="inline-flex items-center gap-1">
+                            <span className="inline-flex items-center gap-1 align-middle">
                                 {header.label}
-                                <SortIndicator direction={active ? sortDirection : undefined} />
+                                <span aria-hidden className="inline-flex w-3 justify-center">
+                                    {active ? (
+                                        <ChevronUp
+                                            size="0.875rem"
+                                            className={sortDirection === 'desc' ? 'rotate-180' : undefined}
+                                        />
+                                    ) : (
+                                        <SortIndicator />
+                                    )}
+                                </span>
                             </span>
                         </button>
                     );
@@ -462,7 +477,7 @@ function BlockHistoryGridRow({
           ? HISTORY_STATUS.failed
           : HISTORY_STATUS.success;
     const badge = (
-        <Badge ui="dashkit" variant={status.variant}>
+        <Badge ui="dashkit" variant={status.variant} className="min-w-[3.75rem]">
             {status.label}
         </Badge>
     );
@@ -485,7 +500,7 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-baseline gap-x-1.5 gap-y-0.5 text-dk-sm leading-5 md:text-sm [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                className="grid items-baseline gap-x-1.5 gap-y-0.5 text-dk-sm leading-[1.125rem] [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
                 style={{ gridTemplateColumns: 'auto 1fr' }}
             >
                 {entries.map(([programId, count]) => (
@@ -502,7 +517,7 @@ function BlockHistoryGridRow({
     // Signature with the Result badge to its right. On desktop the invoked programs stack beneath it
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <span className="min-w-0">{signatureNode}</span>
             <span className="inline-flex items-center gap-1">
                 {badge}
@@ -524,7 +539,7 @@ function BlockHistoryGridRow({
             desktop: (
                 <>
                     {signatureHeader}
-                    <div className="mt-1">{invokedNode}</div>
+                    <div className="mt-1 lg:pl-5">{invokedNode}</div>
                 </>
             ),
             desktopClassName: 'min-w-0',
@@ -532,12 +547,12 @@ function BlockHistoryGridRow({
             label: 'Signature',
             mobile: <div className="pr-10">{signatureHeader}</div>,
         },
-        { children: feeNode, desktopClassName: 'text-right', key: 'fee', label: 'Fee' },
+        { children: feeNode, desktopClassName: NUMBER_CELL, key: 'fee', label: 'Fee' },
         ...(showComputeUnits
-            ? [{ children: compute, desktopClassName: 'text-right', key: 'compute', label: 'CUs Consumed' }]
+            ? [{ children: compute, desktopClassName: NUMBER_CELL, key: 'compute', label: 'CUs Consumed' }]
             : []),
-        { children: reserved, desktopClassName: 'text-right', key: 'reserved', label: 'CUs Reserved' },
-        { children: txnCost, desktopClassName: 'text-right', key: 'cost', label: 'Cost' },
+        { children: reserved, desktopClassName: NUMBER_CELL, key: 'reserved', label: 'CUs Reserved' },
+        { children: txnCost, desktopClassName: NUMBER_CELL, key: 'cost', label: 'Cost' },
         { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs', mobileAlign: 'start' },
     ];
 
@@ -546,6 +561,7 @@ function BlockHistoryGridRow({
             cells={cells}
             gridStyle={gridStyle}
             mobileClassName="relative gap-1.5"
+            mobileLabelWidth="w-[5.25rem] xs:w-28 sm:w-32"
             desktopClassName={HISTORY_GRID_GAP}
             pinnedTopRight={<span className="absolute right-3 top-2.5 text-outer-space-300">#{tx.index + 1}</span>}
         />
@@ -649,7 +665,7 @@ const FilterDropdown = ({
             <DropdownToggle asChild>
                 {/* Icon-only below md; the label appears from md up. The dot marks an active filter. */}
                 <Button ui="dashkit" variant="white" size="sm" type="button" className="relative" aria-label="Filters">
-                    <Filter size={13} className="relative top-0.5 inline align-text-top md:mr-1.5" />
+                    <Filter size="0.8125rem" className="relative top-0.5 inline align-text-top md:mr-1.5" />
                     <span className="hidden md:inline">Filters</span>
                     {isFilterSet && (
                         // `bg-accent` (≈ accent-600) is the dot; the ring is `accent-700`, the next darker
@@ -661,13 +677,16 @@ const FilterDropdown = ({
                     )}
                 </Button>
             </DropdownToggle>
-            <DropdownMenu align="end" className="mt-0.5 w-[280px] !border-white/20">
+            <DropdownMenu
+                align="end"
+                className="-mr-9 mt-0.5 max-h-[min(42rem,70dvh)] w-72 max-w-[calc(100vw-4rem)] overflow-y-auto !border-white/20 sm:mr-0"
+            >
                 {/* `-mt-2` cancels the menu's base `py-2` (8px) above the field so the search box sits 10px
                     from every edge — otherwise the menu's top padding stacks with this container's. */}
                 <div className="-mt-2 p-2.5">
                     <div className="relative">
                         <Search
-                            size={13}
+                            size="0.8125rem"
                             className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-outer-space-300"
                         />
                         <Input
@@ -708,7 +727,7 @@ const FilterDropdown = ({
                     ))}
                 </div>
                 <div className="px-6 pb-1 pt-2 text-xs uppercase text-outer-space-300">Program</div>
-                <div className="max-h-72 overflow-y-auto">
+                <div>
                     {visibleOptions.length === 0 ? (
                         <div className="px-6 py-1.5 text-dk-base text-dark-muted-foreground">No matches</div>
                     ) : (
@@ -795,27 +814,31 @@ const SortDropdown = ({
                     </span>
                 </Button>
             </DropdownToggle>
-            <DropdownMenu align="end" className="mt-0.5 w-[220px] !border-white/20">
+            <DropdownMenu
+                align="end"
+                className="-mr-16 mt-0.5 max-h-[70dvh] w-60 overflow-y-auto !border-white/20 sm:mr-0"
+            >
                 {options.map(({ direction, label, mode }) => {
                     const active = sortMode === mode && sortDirection === direction;
                     return (
                         <DropdownItem
                             key={`${mode}-${direction}`}
-                            role="button"
-                            onClick={() => onSort(mode, direction)}
-                            className={cn('relative cursor-pointer', active && 'active')}
+                            asChild
+                            className={cn('relative cursor-pointer bg-transparent text-left', active && 'active')}
                         >
-                            {active && (
-                                <span
-                                    aria-hidden
-                                    className="absolute left-2.5 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-current"
-                                />
-                            )}
-                            {/* Glyph sits right after the label, not pushed to the row's end. */}
-                            <span className="inline-flex items-center gap-1.5">
-                                {label}
-                                <SortOptionGlyph direction={direction} />
-                            </span>
+                            <button type="button" onClick={() => onSort(mode, direction)}>
+                                {active && (
+                                    <span
+                                        aria-hidden
+                                        className="absolute left-2.5 top-1/2 h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-current"
+                                    />
+                                )}
+                                {/* Glyph sits right after the label, not pushed to the row's end. */}
+                                <span className="inline-flex items-center gap-1.5">
+                                    {label}
+                                    <SortOptionGlyph direction={direction} />
+                                </span>
+                            </button>
                         </DropdownItem>
                     );
                 })}

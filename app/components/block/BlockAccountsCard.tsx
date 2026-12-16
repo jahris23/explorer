@@ -81,7 +81,7 @@ export function BlockAccountsCard({ block, blockSlot }: { block: BlockData; bloc
     ];
 
     return (
-        <DataListCard title="Block Account Usage" breakpoint="md">
+        <DataListCard title="Block Account Usage" breakpoint="md" stickyHeader>
             <div className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={ACCOUNTS_GRID} rightAlignFrom={1} />
 

@@ -130,7 +130,7 @@ function ProgramsCollapsible({ stats }: { stats: ProgramStats }) {
     if (showSuccessRate) headers.push({ help: successHelp, label: 'Success' });
 
     return (
-        <DataListCard title="Block Programs" collapsible={false} breakpoint="md">
+        <DataListCard title="Block Programs" collapsible={false} breakpoint="md" stickyHeader>
             <div className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={gridStyle} rightAlignFrom={1} />
 

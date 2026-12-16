@@ -49,7 +49,7 @@ export function BlockRewardsCard({ block }: { block: BlockData }) {
     const visible = rewards.slice(0, displayed);
 
     return (
-        <DataListCard title="Block Rewards" breakpoint="md">
+        <DataListCard title="Block Rewards" breakpoint="md" stickyHeader>
             <div className="text-sm text-white">
                 <GridHeaderRow headers={HEADERS} style={GRID_TEMPLATE} rightAlignFrom={2} />
 

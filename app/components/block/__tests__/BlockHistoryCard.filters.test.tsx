@@ -5,6 +5,7 @@ import { makeBlock, makeBlockTransaction } from '@entities/block-data/__fixtures
 import { fromCompiledMessage } from '@explorer/parsers/transaction';
 import { AccountRole, type Address, address, type Base58EncodedBytes, lamports } from '@solana/kit';
 import { fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const PROGRAM_A = '11111111111111111111111111111111';
@@ -75,6 +76,19 @@ describe('BlockHistoryCard filters', () => {
         expect(push).toHaveBeenCalledWith(
             `/block/123?version=0&filter=${PROGRAM_A}&accountFilter=${ACCOUNT}&sort=fee&dir=desc&cluster=devnet`,
         );
+    });
+
+    it('should sort by keyboard from the mobile menu and keep the active filter', async () => {
+        search = 'status=failed';
+        const user = userEvent.setup();
+        render(<BlockHistoryCard block={makeMixedBlock()} epoch={500n} />);
+        const menu = screen.getByRole('button', { name: 'Sort' });
+        await user.click(menu);
+        screen.getByRole('button', { name: 'Highest cost' }).focus();
+        await user.keyboard('{Enter}');
+
+        expect(push).toHaveBeenCalledWith('/block/123?status=failed&sort=txnCost&dir=desc');
+        expect(menu).toHaveAttribute('aria-expanded', 'false');
     });
 
     it('should combine version, program, and account filters while preserving URL parameters', () => {

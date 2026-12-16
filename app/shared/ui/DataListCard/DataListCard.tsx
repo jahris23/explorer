@@ -1,6 +1,7 @@
 'use client';
 
 import { getOwn } from '@shared/lib/object';
+import { cva } from 'class-variance-authority';
 import { createContext, forwardRef, type ReactNode, useContext } from 'react';
 
 import { CollapsibleSection } from '@/app/components/shared/ui/collapsible-section';
@@ -25,6 +26,10 @@ const ROW_CHROME: Record<ListBreakpoint, string> = {
     md: 'md:mb-0 md:rounded-none md:border-0 md:border-b md:border-dark-border md:row-stripe md:last:border-b-0',
 };
 
+const listFrame = cva('rounded-lg border-0 border-solid border-outer-space-800 bg-transparent', {
+    variants: { stickyHeader: { false: 'overflow-hidden', true: 'overflow-clip' } },
+});
+
 const BreakpointContext = createContext<ListBreakpoint>('lg');
 
 export function DataListCard({
@@ -36,6 +41,7 @@ export function DataListCard({
     defaultExpanded,
     breakpoint = 'lg',
     header,
+    stickyHeader = false,
     footer,
     className,
     titleClassName,
@@ -51,6 +57,7 @@ export function DataListCard({
     breakpoint?: ListBreakpoint;
     /** Desktop column-header row, rendered above the rows (caller sets its own `hidden <bp>:grid`). */
     header?: ReactNode;
+    stickyHeader?: boolean;
     footer?: ReactNode;
     className?: string;
     titleClassName?: string;
@@ -65,12 +72,9 @@ export function DataListCard({
                 actions={actions}
                 belowTitle={belowTitle}
                 collapsible={collapsible}
+                stickyHeader={stickyHeader}
                 defaultExpanded={defaultExpanded}
-                className={cn(
-                    'overflow-hidden rounded-lg border-0 border-solid border-outer-space-800 bg-transparent',
-                    getOwn(SECTION_FRAME, breakpoint),
-                    className,
-                )}
+                className={cn(listFrame({ stickyHeader }), getOwn(SECTION_FRAME, breakpoint), className)}
                 titleClassName={titleClassName}
                 sectionClassName={sectionClassName}
             >

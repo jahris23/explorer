@@ -5,7 +5,7 @@ import { HelpCircle } from 'react-feather';
 import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
 import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
-import { KeyValue } from '@/app/shared/ui/key-value';
+import { KeyValue, LABEL_WIDTH } from '@/app/shared/ui/key-value';
 import { ROW_PADDING } from '@/app/shared/ui/spacing';
 
 // Data-table card surface for a single always-framed card (e.g. the Block Program Stats KeyValue card).
@@ -14,6 +14,11 @@ import { ROW_PADDING } from '@/app/shared/ui/spacing';
 // `cnPrefixed` (tailwind-merge), so these later utilities win over the base card's own. Per-item lists
 // use `DataListCard` (its frame) + `ResponsiveGridRow` (its rows) instead.
 export const TIGHT_CARD = 'overflow-hidden rounded-lg border-outer-space-800 bg-outer-space-900';
+
+export const BLOCK_GRID_HEADER = cnPrefixed(
+    DATA_LIST_HEADER,
+    'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-center text-outer-space-200 md:grid',
+);
 
 // Column header label; when `help` is set it carries a help icon and a hover explanation. The icon is
 // inline (not a flex item) so a long label wraps naturally with the icon trailing the last word.
@@ -46,7 +51,7 @@ export function GridHeaderRow({
     rightAlignFrom: number;
 }) {
     return (
-        <div style={style} className={cn('hidden gap-5 md:grid', DATA_LIST_HEADER)}>
+        <div style={style} className={cn(BLOCK_GRID_HEADER, 'gap-5')}>
             {headers.map((h, i) => (
                 <div key={i} className={cn(i >= rightAlignFrom && 'text-right')}>
                     <HeaderLabel help={h.help} label={h.label} />
@@ -60,15 +65,17 @@ export function GridHeaderRow({
 // flat (padding-less) form so the cards line up with every other detail row.
 export function LabeledField({
     label,
+    labelWidth = LABEL_WIDTH,
     children,
     align = 'baseline',
 }: {
     label: string;
+    labelWidth?: string | undefined;
     children: React.ReactNode;
     align?: 'baseline' | 'center' | 'start' | undefined;
 }) {
     return (
-        <KeyValue label={label} density="flat" divider={false} align={align}>
+        <KeyValue label={label} labelWidth={labelWidth} density="flat" divider={false} align={align}>
             {children}
         </KeyValue>
     );
@@ -122,6 +129,7 @@ export function ResponsiveGridRow({
     gridStyle,
     pinnedTopRight,
     mobileClassName,
+    mobileLabelWidth,
     desktopClassName,
 }: {
     cells: ResponsiveCell[];
@@ -129,16 +137,22 @@ export function ResponsiveGridRow({
     // Absolutely-positioned element in the mobile card corner (e.g. the transaction index).
     pinnedTopRight?: React.ReactNode;
     mobileClassName?: string;
+    mobileLabelWidth?: string;
     desktopClassName?: string;
 }) {
     return (
-        <DataListRow>
+        <DataListRow className="md:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]">
             <div className={cnPrefixed('flex flex-col gap-1 md:hidden', ROW_PADDING, mobileClassName)}>
                 {pinnedTopRight}
                 {cells
                     .filter(cell => !cell.hideMobile)
                     .map(cell => (
-                        <LabeledField key={cell.key} label={cell.label} align={cell.mobileAlign}>
+                        <LabeledField
+                            key={cell.key}
+                            label={cell.label}
+                            labelWidth={mobileLabelWidth}
+                            align={cell.mobileAlign}
+                        >
                             {cell.mobile ?? cell.children}
                         </LabeledField>
                     ))}
