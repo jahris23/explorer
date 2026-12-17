@@ -139,10 +139,7 @@ const CARD_CONTROL = 'relative z-10 lg:static lg:z-auto';
 // the page width, so it reads head…tail. The full key stays in the link's tooltip and in the copy button.
 const KEY_TRUNCATE = { head: 4, tail: 4 };
 
-// Surface matched to `BaseDomainsCard` from `lg`; below it the cards are the surface, so the frame drops away.
-// BaseCard uses `cnPrefixed` (tailwind-merge), so these override the tw variant's defaults.
-const CARD_SURFACE =
-    'overflow-hidden rounded-lg border-0 bg-transparent lg:border lg:border-solid lg:border-outer-space-800 lg:bg-outer-space-900';
+const CARD_SURFACE = 'overflow-hidden rounded-none border-0 bg-transparent';
 
 // Below `lg` a body row is a card whose values wrap: the SIMDs open it, the title cell takes a whole line, the
 // epochs follow on the next. From `lg` every row spans the grid and lays its cells on the parent's columns through
@@ -152,10 +149,10 @@ const rowVariants = cva('', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: cn(
-                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[content-visibility:visible] flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
-                'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:rounded-none lg:border-0 lg:border-t lg:border-dark-border lg:bg-transparent lg:p-0',
+                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[content-visibility:visible] flex-wrap items-start gap-x-4 gap-y-2 bg-outer-space-900 p-3 data-row',
+                'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:bg-transparent lg:p-0 lg:row-stripe',
             ),
-            header: 'hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',
+            header: 'table-rule hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',
         },
     },
 });
@@ -208,12 +205,12 @@ function FeatureRowView<T extends FeatureRow>({
                     the card sit above that layer (`CARD_CONTROL`) and keep their own targets. */}
                 <Link
                     href={`/address/${feature.key}/feature-gate?cluster=${clusterSlug(cluster)}`}
-                    className="text-base leading-6 text-white after:absolute after:inset-0 after:content-[''] hover:text-dark-accent hover:underline lg:after:content-none"
+                    className="text-[0.9375rem] font-medium leading-6 text-white after:absolute after:inset-0 after:content-[''] hover:text-dark-accent hover:underline lg:after:content-none"
                 >
                     {feature.title}
                 </Link>
                 {feature.description && (
-                    <p className="m-0 mt-0.5 max-w-[640px] text-sm text-outer-space-300">{feature.description}</p>
+                    <p className="m-0 mt-1 max-w-[64ch] text-sm leading-[1.375rem] text-muted">{feature.description}</p>
                 )}
             </div>
             <div role="cell" className={cellVariants()}>

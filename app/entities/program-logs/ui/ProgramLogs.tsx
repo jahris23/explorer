@@ -36,7 +36,7 @@ export function ProgramLogs({
                             {instruction ? (
                                 <InstructionLink index={index}>
                                     <RowHeading index={index} status={row.status} title={toTitle(instruction)} />
-                                    <ChevronsUp className="m-1.5 cursor-pointer" size={13} />
+                                    <ChevronsUp className="mx-1.5 shrink-0 self-center text-muted" size={13} />
                                 </InstructionLink>
                             ) : (
                                 <div className="flex items-baseline">
@@ -44,7 +44,7 @@ export function ProgramLogs({
                                 </div>
                             )}
                             {row.lines.length > 0 && (
-                                <div className="flex flex-col gap-0.5 whitespace-pre-wrap pt-1.5 font-mono leading-5 [overflow-wrap:anywhere]">
+                                <div className="flex flex-col gap-0.5 whitespace-pre-wrap pt-2 font-mono leading-5 [overflow-wrap:anywhere]">
                                     {row.lines.map((line, key) => (
                                         <span key={key} className="flex">
                                             <span className="shrink-0 whitespace-pre text-dk-gray-700">
@@ -67,7 +67,10 @@ export function ProgramLogs({
 
 function InstructionLink({ index, children }: React.PropsWithChildren<{ index: number }>) {
     return (
-        <Link className="flex items-baseline" href={`#${getInstructionCardScrollAnchorId([index + 1])}`}>
+        <Link
+            className="flex items-baseline hover:underline hover:underline-offset-4"
+            href={`#${getInstructionCardScrollAnchorId([index + 1])}`}
+        >
             {children}
         </Link>
     );
@@ -76,10 +79,10 @@ function InstructionLink({ index, children }: React.PropsWithChildren<{ index: n
 function RowHeading({ index, status, title }: { index: number; status: LogRow['status']; title: string }) {
     return (
         <>
-            <Badge ui="dashkit" variant={getOwn(BADGE_VARIANT, status)} baseline className="mr-1.5">
+            <Badge ui="dashkit" variant={getOwn(BADGE_VARIANT, status)} baseline className="mr-2 shrink-0 font-mono">
                 #{index + 1}
             </Badge>
-            <span className="font-medium text-dk-white [overflow-wrap:anywhere]">{title}</span>
+            <span className="text-sm font-medium leading-5 text-dk-white [overflow-wrap:anywhere]">{title}</span>
         </>
     );
 }

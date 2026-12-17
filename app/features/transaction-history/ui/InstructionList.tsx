@@ -51,7 +51,7 @@ function InstructionListSkeleton() {
 function InstructionLine({ instruction, count }: { instruction: InstructionSummary; count: number }) {
     const programId = instruction.nameLookup?.programId;
     return (
-        <span className="cursor-default text-dk-sm leading-5 [overflow-wrap:anywhere]">
+        <span className="cursor-default text-dk-sm font-normal leading-[1.375rem] [overflow-wrap:anywhere] lg:leading-5">
             {count > 1 && <span className="mr-1.5 whitespace-nowrap font-mono text-outer-space-300">{count} ×</span>}
             <span className="text-program">
                 {programId && instruction.programName === UNKNOWN_PROGRAM_NAME ? (

@@ -694,7 +694,7 @@ function InspectorOverviewCard({
               ]
             : []),
         {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Fee payer',
             value:
                 message.staticAccountKeys[0] === undefined ? (

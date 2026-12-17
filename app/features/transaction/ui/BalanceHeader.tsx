@@ -18,7 +18,7 @@ export function BalanceHeader({ label, details }: { label: string; details?: boo
             )}
         >
             <span role="columnheader">#</span>
-            <span role="columnheader" className="text-left">
+            <span role="columnheader" className={cnPrefixed('text-left', details && 'pl-5')}>
                 {label}
             </span>
             <span role="columnheader">Change</span>

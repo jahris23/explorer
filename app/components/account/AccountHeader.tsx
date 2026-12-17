@@ -199,10 +199,10 @@ export function TokenMintHeaderCard({
     return (
         <div className="-mx-3 flex flex-wrap items-center">
             <div className="flex-none px-3">
-                <div className="relative inline-block h-16 w-16">
+                <div className="relative size-16">
                     <ProxiedImage
                         alt="Token logo"
-                        className="h-full w-full rounded-full border-4 border-solid border-dk-black-dark object-cover"
+                        className="h-full w-full rounded-full object-cover"
                         height={64}
                         uri={token.logoURI}
                         width={64}
@@ -211,9 +211,9 @@ export function TokenMintHeaderCard({
             </div>
 
             <div className="-ml-3 min-w-0 flex-1 px-3 md:-ml-1.5">
-                <h6 className="uppercase tracking-[0.08em] text-dk-gray-700">Token</h6>
-                <h2 className="mb-0">{token?.name || 'Unknown Token'}</h2>
-                <div className="overflow-hidden text-ellipsis whitespace-nowrap uppercase tracking-[0.08em] text-dk-gray-700">
+                <span className="eyebrow">Token</span>
+                <h2 className="section-title [overflow-wrap:anywhere]">{token?.name || 'Unknown Token'}</h2>
+                <div className="truncate font-mono text-sm uppercase text-muted">
                     {token?.symbol ? token.symbol : 'No Symbol was found'}
                 </div>
             </div>

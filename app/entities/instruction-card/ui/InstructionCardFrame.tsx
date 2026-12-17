@@ -36,7 +36,7 @@ export function InstructionCardFrame({
             className="mb-0"
             title={
                 <span className="flex min-w-0 flex-1 items-baseline">
-                    <Badge ui="dashkit" variant={badgeVariant} baseline className="mr-1.5 flex-none">
+                    <Badge ui="dashkit" variant={badgeVariant} baseline className="mr-2 flex-none font-mono">
                         #{positionLabel(position)}
                     </Badge>
                     <span className="min-w-0 flex-1">{title}</span>

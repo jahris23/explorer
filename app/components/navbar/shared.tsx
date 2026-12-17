@@ -31,7 +31,7 @@ function BrandMark() {
             src={Logo}
             width={427}
             priority
-            className="h-auto w-[7.6875rem] max-w-full brightness-0 invert [[data-theme=light]_&]:invert-0"
+            className="h-auto w-[7.6875rem] max-w-full -translate-x-[2%] brightness-0 invert [[data-theme=light]_&]:invert-0"
         />
     );
 }

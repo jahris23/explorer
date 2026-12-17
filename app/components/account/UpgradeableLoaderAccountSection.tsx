@@ -104,7 +104,7 @@ export function UpgradeableProgramSection({
                         ),
                     },
                     {
-                        className: 'border-t border-t-outer-space-800',
+                        className: 'border-t',
                         label: 'Executable',
                         value: programData !== undefined ? 'Yes' : 'No',
                     },
@@ -125,7 +125,7 @@ export function UpgradeableProgramSection({
                         value: <ProgramSecurityTXTBadge programPubkey={account.pubkey} />,
                     },
                     programData !== undefined && {
-                        className: 'border-t border-t-outer-space-800',
+                        className: 'border-t',
                         label: 'Last Deployed Slot',
                         value: <Slot slot={programData.slot} link />,
                     },
@@ -202,7 +202,7 @@ export function UpgradeableProgramDataSection({
                         ),
                     },
                     account.space !== undefined && {
-                        className: 'border-t border-t-outer-space-800',
+                        className: 'border-t',
                         label: 'Data Size (Bytes)',
                         value: (
                             <DownloadableIcon data={programData.data[0]} filename={`${account.pubkey.toString()}.bin`}>
@@ -215,7 +215,7 @@ export function UpgradeableProgramDataSection({
                         value: programData.authority !== null ? 'Yes' : 'No',
                     },
                     {
-                        className: 'border-t border-t-outer-space-800',
+                        className: 'border-t',
                         label: 'Last Deployed Slot',
                         value: <Slot slot={programData.slot} link />,
                     },
@@ -260,7 +260,7 @@ export function UpgradeableProgramBufferSection({
                         ),
                     },
                     account.space !== undefined && {
-                        className: 'border-t border-t-outer-space-800',
+                        className: 'border-t',
                         label: 'Data Size (Bytes)',
                         value: <span className="font-mono">{account.space.toLocaleString('en-US')}</span>,
                     },

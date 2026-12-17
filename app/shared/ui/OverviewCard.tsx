@@ -14,8 +14,8 @@ export function OverviewCard({ title, actions, note, id, children }: OverviewCar
     return (
         <section id={id} className="flex flex-col gap-3">
             {(title || actions) && (
-                <div className="flex min-h-[1.75rem] items-center gap-2">
-                    <h2 className="section-title flex flex-1 items-center gap-2">{title}</h2>
+                <div className="flex min-h-7 items-center gap-2">
+                    <h2 className="section-title flex min-w-0 flex-1 items-center gap-2">{title}</h2>
                     {actions}
                 </div>
             )}

@@ -79,7 +79,7 @@ export function BlockOverviewCard({
         },
         epoch !== undefined && { label: 'Epoch', value: <Epoch epoch={epoch} link /> },
         {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Parent Blockhash',
             value: (
                 <Copyable text={block.previousBlockhash}>
@@ -101,7 +101,7 @@ export function BlockOverviewCard({
             value: <Address address={childLeader} link noTruncate />,
         },
         {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Processed Transactions',
             value: block.transactions.length.toLocaleString(),
         },
@@ -122,7 +122,7 @@ export function BlockOverviewCard({
         },
         showSuccessfulCount && { label: 'Successful Transactions', value: successfulTxs.length.toLocaleString() },
         {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Total CUs Consumed',
             value: (
                 <>

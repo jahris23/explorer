@@ -130,19 +130,19 @@ function TokenBalanceRow({
                 <div role="cell" className={BALANCE_INDEX}>
                     {index + 1}
                 </div>
-                <div role="cell" className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div role="cell" className="flex min-w-0 flex-1 flex-col gap-1">
                     {ownerPubkey && (
                         <div className="flex items-center gap-3">
-                            <span className="w-14 shrink-0 text-outer-space-300">Owner</span>
+                            <span className="w-14 shrink-0 text-dk-sm text-muted">Owner</span>
                             <Address pubkey={ownerPubkey} link />
                         </div>
                     )}
                     <div className="flex items-center gap-3">
-                        <span className="w-14 shrink-0 text-outer-space-300">Addr</span>
+                        <span className="w-14 shrink-0 text-dk-sm text-muted">Addr</span>
                         <Address pubkey={account} link />
                     </div>
                     <div className="flex items-center gap-3">
-                        <span className="w-14 shrink-0 text-outer-space-300">Token</span>
+                        <span className="w-14 shrink-0 text-dk-sm text-muted">Token</span>
                         <Address pubkey={mintPubkey} link fetchTokenLabelInfo />
                     </div>
                 </div>

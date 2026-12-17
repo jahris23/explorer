@@ -10,14 +10,14 @@ export const INSPECTOR_INPUT_LABEL = 'Inspector input';
 const textareaVariants = cva(
     [
         'block min-h-[126px] w-full resize-none rounded-lg border border-solid bg-heavy-metal-900 px-4 py-3 [@media(max-width:360px)]:min-h-[9.25rem]',
-        'font-mono text-base text-white placeholder:text-outer-space-300 sm:text-sm',
+        'font-mono text-base leading-6 text-white placeholder:text-muted sm:text-sm sm:leading-6',
         'focus:outline-none focus-visible:ring-1',
     ],
     {
         defaultVariants: { invalid: false },
         variants: {
             invalid: {
-                false: 'border-outer-space-800 focus:border-accent focus-visible:ring-accent',
+                false: 'border-outer-space-700 focus:border-accent focus-visible:ring-accent',
                 true: 'border-destructive focus-visible:ring-destructive',
             },
         },

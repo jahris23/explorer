@@ -8,7 +8,7 @@ const tableBase = [
     'w-full text-dk-sm tabular-nums text-white',
     '[&_thead_th]:column-heading',
     '[&_thead_th]:text-left [&_th]:align-middle [&_td]:align-middle',
-    '[&_th]:p-4 [&_td]:p-4',
+    '[&_th]:px-3 [&_th]:py-2.5 [&_td]:px-3 [&_td]:py-3',
     '[&_thead_th]:table-rule',
     '[&_tbody_tr]:row-stripe',
     '[&_tbody_tr]:data-row',
@@ -19,15 +19,13 @@ const tableVariants = cva(tableBase, {
         { class: '[&_th]:whitespace-nowrap [&_td]:whitespace-nowrap', nowrap: true },
         // Plain dashkit table — .table{margin-bottom:$spacer} with dashkit $spacer = 1.5rem (24px).
         { class: 'mb-6', ui: 'dashkit', variant: 'plain' },
-        // TW equivalent of `.card-table`: zero thead border-top + first/last cell padding to card edges + mb-0.
-        // First/last cell padding-x is 1.5rem — compiled dashkit pins `padding-left/right: 1.5rem !important`
-        // on `.card-table` edge cells (verified against the compiled dashkit bundle + live p4 pixels).
+        // Match the outer inset of the other desktop tables.
         {
             class: [
                 'mb-0',
                 '[&_thead_th]:border-t-0',
-                '[&_thead_th:first-child]:pl-6 [&_thead_th:last-child]:pr-6',
-                '[&_tbody_td:first-child]:pl-6 [&_tbody_td:last-child]:pr-6',
+                'xl:[&_thead_th:first-child]:pl-4 xl:[&_thead_th:last-child]:pr-4',
+                'xl:[&_tbody_td:first-child]:pl-4 xl:[&_tbody_td:last-child]:pr-4',
             ].join(' '),
             variant: 'card',
         },
@@ -44,7 +42,7 @@ const tableVariants = cva(tableBase, {
     variants: {
         // `body` mirrors `head` for the data rows: `subtle` sets 10px vertical / 12px horizontal padding.
         // Same specificity story as `head` — `tbody tr td` (0,1,3) beats base `td` (0,1,1); the edge
-        // overrides add `:first-child`/`:last-child` (0,2,3) to beat the card variant's `pl-6`/`pr-6`.
+        // overrides add `:first-child`/`:last-child` (0,2,3) to beat the card variant's edge padding.
         // Row text colour is left untouched so the data stays readable.
         body: {
             default: '',
@@ -55,8 +53,8 @@ const tableVariants = cva(tableBase, {
         },
         // `density="dense"` tightens every cell to 12px horizontal / 10px vertical padding with content
         // top-aligned — the compact spacing the inspector's card tables use. Same specificity story as
-        // `head`/`body`: `thead tr th` / `tbody tr td` (0,1,3) beat the base `p-4`/`align-middle` (0,1,1),
-        // and the `:first-child`/`:last-child` edge overrides (0,2,3) beat the card variant's `pl-6`/`pr-6`
+        // `head`/`body`: `thead tr th` / `tbody tr td` (0,1,3) beat the base padding and alignment (0,1,1),
+        // and the `:first-child`/`:last-child` edge overrides (0,2,3) beat the card variant's edge padding
         // (0,2,2) — so it needs no `!important` and stays overridable by a later `className`.
         density: {
             default: '',
@@ -78,7 +76,7 @@ const tableVariants = cva(tableBase, {
         // header's own `bg-dark-background` so it shares the transparent tbody/card surface, and sets
         // 10px vertical / 12px horizontal padding — colours and spacing only. Base overrides use
         // `thead tr th` (specificity 0,1,3 > base 0,1,2); the edge padding overrides add `:first-child`/
-        // `:last-child` (0,2,3) to beat the card variant's `thead th:first-child` (0,2,2) `pl-6`/`pr-6`.
+        // `:last-child` (0,2,3) to beat the card variant's `thead th:first-child` (0,2,2).
         head: {
             default: '',
             subtle: [

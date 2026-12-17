@@ -101,7 +101,7 @@ export function BaseNavigationTabs({
 
     const tabBar = (
         <NavigationTabsContext.Provider value={contextValue}>
-            <div ref={tablistRef} className={cn('inline-flex w-full gap-5 overflow-hidden', className)}>
+            <div ref={tablistRef} className={cn('flex w-full gap-5 overflow-hidden', className)}>
                 <div role="tablist" className="contents">
                     {visibleTabs.map(tab => (
                         <TabLink

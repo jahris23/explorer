@@ -128,7 +128,7 @@ function FungibleTokenMintAccountCard({
             ),
         },
         mintInfo.mintAuthority && {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Mint Authority',
             value: <Address pubkey={mintInfo.mintAuthority} link wrapLabel />,
         },
@@ -249,7 +249,7 @@ function TokenAccountCard({ account, info }: { account: Account; info: TokenAcco
         { label: 'Mint', value: <Address pubkey={info.mint} link wrapLabel tokenLabelInfo={tokenInfo} /> },
         { label: 'Owner', value: <Address pubkey={info.owner} link wrapLabel /> },
         {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: <>Token balance {typeof symbol === 'string' && `(${symbol})`}</>,
             value: (
                 <>
@@ -267,7 +267,7 @@ function TokenAccountCard({ account, info }: { account: Account; info: TokenAcco
             value: <SolBalance lamports={info.rentExemptReserve.amount} />,
         },
         info.delegate && {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Delegate',
             value: <Address pubkey={info.delegate} link wrapLabel />,
         },

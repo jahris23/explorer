@@ -125,8 +125,9 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
         <div className="flex flex-col gap-2 py-4 tabular-nums">
-            <div className="metric">
-                {displayLamports(value)} <span className="section-count text-base">/ {displayLamports(total)}</span>
+            <div className="metric flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                {displayLamports(value)}{' '}
+                <span className="text-base font-normal tracking-normal text-muted">/ {displayLamports(total)}</span>
             </div>
             {children && <div className="text-sm">{children}</div>}
         </div>

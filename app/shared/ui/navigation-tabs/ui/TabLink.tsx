@@ -11,9 +11,9 @@ export const tabLinkClassName = cn(
     'appearance-none border-solid shadow-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
     'border-b-2 border-transparent data-[state=active]:border-b-accent',
     'bg-transparent',
-    'px-0 pb-[calc(1rem-1px)] pt-4',
+    'px-0 pb-3.5 pt-4',
     'shrink-0 whitespace-nowrap',
-    'text-sm font-normal text-outer-space-200 hover:text-white data-[state=active]:text-white',
+    'text-sm font-[450] text-muted hover:text-white data-[state=active]:text-white',
     'no-underline',
 );
 

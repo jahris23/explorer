@@ -194,7 +194,11 @@ function TransactionRow({
                         </div>
                     </MobileField>
                     {blockTime ? (
-                        <MobileField label="Time">{displayTimestampUtc(blockTime * 1000, true)}</MobileField>
+                        <MobileField label="Time">
+                            <span className="text-balance font-[450]">
+                                {displayTimestampUtc(blockTime * 1000, true)}
+                            </span>
+                        </MobileField>
                     ) : null}
                     {memoPreview.visible.map((memo, index) => {
                         const label = memoLabel(index, memos.length);
@@ -228,7 +232,7 @@ function TransactionRow({
                             <span className="min-w-0 text-sm">{signatureLink}</span>
                             {statusBadge}
                         </div>
-                        <div className="ml-5 mt-1">{programsBlock}</div>
+                        <div className="ml-5 mt-0.5">{programsBlock}</div>
                     </div>
 
                     {hasTimeColumn && (

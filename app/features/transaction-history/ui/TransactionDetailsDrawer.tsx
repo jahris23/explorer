@@ -52,7 +52,7 @@ export function TransactionDetailsDrawer({
             <DialogTitle className="!mt-0 text-base !text-outer-space-300">Transaction</DialogTitle>
             <div className="mt-2 flex items-end gap-4 pb-2 text-white">
                 <div className="min-w-0 flex-1">
-                    <span className="break-all font-mono text-xl">{signature}</span>
+                    <span className="break-all font-mono text-base leading-6">{signature}</span>
                     <div className="mt-1">
                         <Badge ui="dashkit" tone="dot" variant={statusVariant}>
                             {statusLabel}

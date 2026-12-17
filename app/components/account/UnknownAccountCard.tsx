@@ -30,7 +30,7 @@ export function UnknownAccountCard({ account }: { account: Account }) {
                 ),
         },
         account.space !== undefined && {
-            className: 'border-t border-t-outer-space-800',
+            className: 'border-t',
             label: 'Allocated Data Size',
             value: (
                 <span className="font-mono">

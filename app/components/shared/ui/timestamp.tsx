@@ -170,11 +170,11 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                     className={cn(
                         'inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 [text-align:inherit]',
                         'break-normal font-[family-name:var(--explorer-default-font)]',
-                        'rounded-sm text-neutral-200 hover:text-white',
+                        'rounded-sm font-[450] text-neutral-200 hover:text-white',
                         className,
                     )}
                 >
-                    <time dateTime={dateTime} className={cn('min-w-0', !children && 'tabular-nums')}>
+                    <time dateTime={dateTime} className={cn('min-w-0', !children && 'text-balance tabular-nums')}>
                         {children ?? getOwn(labels, effective)}
                     </time>
                     <ChevronDown size="0.875rem" className="mt-[calc(0.5lh-0.4375rem)] shrink-0 text-neutral-500" />

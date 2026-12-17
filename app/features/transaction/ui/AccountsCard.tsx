@@ -77,7 +77,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
 
     return (
         <>
-            <DataListRow className={BALANCE_ROW}>
+            <DataListRow className={cn(BALANCE_ROW, expanded && 'shadow-[inset_2px_0_var(--accent)]')}>
                 <div
                     role="row"
                     className={cn(
@@ -140,7 +140,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                             <ChevronDown
                                 size={16}
                                 className={cn(
-                                    'text-outer-space-300 transition-transform duration-200 ease-in-out',
+                                    'text-outer-space-300 motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out',
                                     expanded ? 'rotate-180' : 'rotate-0',
                                 )}
                             />
@@ -153,7 +153,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                     inert={!expanded}
                     className={cn(
                         'hidden lg:grid landscape:grid',
-                        'transition-[grid-template-rows,opacity] duration-200 ease-in-out',
+                        'motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-200 motion-safe:ease-in-out',
                         expanded ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
                     )}
                 >

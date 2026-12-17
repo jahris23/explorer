@@ -36,13 +36,13 @@ export const EXAMPLE_LABEL = 'Illustrative example';
 function renderLine(line: string, focus: string): React.ReactNode {
     const at = line.indexOf(focus);
     if (at === -1) {
-        return <span className="text-outer-space-300">{line}</span>;
+        return <span className="text-neutral-200">{line}</span>;
     }
     return (
         <>
-            <span className="text-outer-space-300">{line.slice(0, at)}</span>
+            <span className="text-neutral-200">{line.slice(0, at)}</span>
             <mark className="bg-transparent p-0 text-white underline underline-offset-4">{focus}</mark>
-            <span className="text-outer-space-300">{line.slice(at + focus.length)}</span>
+            <span className="text-neutral-200">{line.slice(at + focus.length)}</span>
         </>
     );
 }

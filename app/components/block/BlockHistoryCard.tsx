@@ -287,12 +287,12 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
                     </span>
                 </>
             }
-            titleClassName="items-end gap-4"
+            titleClassName="items-end gap-2 sm:gap-4"
             belowTitle={
                 isFilterSet ? (
                     <>
                         {(isProgramFilterSet || versionLabel !== undefined || statusFilter !== null) && (
-                            <div className="-mt-1 mb-0.5 flex flex-wrap items-center gap-2">
+                            <div className="-mt-0.5 flex flex-wrap items-center gap-2">
                                 {isProgramFilterSet && (
                                     <FilterChip
                                         field="Program"
@@ -374,7 +374,7 @@ function isFailed(tx: Pick<TransactionWithInvocations, 'meta' | 'signature'>): b
     return Boolean(tx.meta?.err) || !tx.signature;
 }
 
-const HISTORY_GRID_GAP = 'gap-3 lg:gap-4';
+const HISTORY_GRID_GAP = 'gap-2 lg:gap-4';
 const NUMBER_CELL = 'text-right font-mono text-outer-space-200';
 
 // One shared formatter instance — constructing `Intl.NumberFormat` per call is needlessly expensive.
@@ -397,7 +397,7 @@ function BlockHistoryGrid({
     sortDirection: SortDirection;
 }) {
     const gridStyle: React.CSSProperties = {
-        gridTemplateColumns: `2.5rem minmax(0,3fr) 7rem repeat(${showComputeUnits ? 2 : 1}, minmax(7.5rem,1fr)) minmax(4rem,1fr)`,
+        gridTemplateColumns: `2rem minmax(0,3fr) 7rem repeat(${showComputeUnits ? 2 : 1}, minmax(7rem,1fr)) minmax(4rem,1fr)`,
     };
 
     const headers: { label: string; numeric?: boolean; sortKey?: SortMode }[] = [
@@ -420,7 +420,7 @@ function BlockHistoryGrid({
                     const sortKey = header.sortKey;
                     if (sortKey === undefined)
                         return (
-                            <div role="columnheader" key={header.label}>
+                            <div role="columnheader" key={header.label} className="pl-5">
                                 {header.label}
                             </div>
                         );
@@ -433,13 +433,13 @@ function BlockHistoryGrid({
                                 type="button"
                                 aria-label={active ? `${label}, sorted ${direction}` : label}
                                 className={cn(
-                                    'relative w-full cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
-                                    header.numeric ? 'text-right' : 'text-left',
+                                    'relative flex w-full cursor-pointer select-none items-center rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
+                                    header.numeric ? 'justify-end text-right' : 'text-left',
                                     active ? 'text-accent' : 'text-muted',
                                 )}
                                 onClick={() => onSort(sortKey)}
                             >
-                                <span className="inline-flex items-center gap-1 align-middle">
+                                <span className="inline-flex items-center gap-1">
                                     {header.label}
                                     <span aria-hidden className="inline-flex w-3 justify-center">
                                         {active ? (
@@ -493,7 +493,11 @@ function BlockHistoryGridRow({
             {BLOCK_TRANSACTION_VERSIONS.find(({ version }) => version === tx.version)?.label ?? String(tx.version)}
         </span>
     );
-    const signatureNode = tx.signature ? <Signature signature={tx.signature} link /> : '-';
+    const signatureNode = tx.signature ? (
+        <Signature signature={tx.signature} className="whitespace-nowrap" link />
+    ) : (
+        '-'
+    );
     const feeNode = tx.meta !== null ? <SolBalance lamports={tx.meta.fee} alignDecimals /> : 'Unknown';
     const reserved = tx.reservedComputeUnits !== undefined ? numberFmt(tx.reservedComputeUnits) : 'Unknown';
     const compute = `${tx.computeUnitsFromTruncatedLogs ? '>' : ''}${tx.computeUnits !== undefined ? numberFmt(tx.computeUnits) : 'Unknown'}`;
@@ -507,8 +511,8 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-start gap-x-1.5 text-dk-sm leading-6"
-                style={{ gridTemplateColumns: 'auto 1fr' }}
+                className="grid min-w-0 items-start gap-x-1.5 text-dk-sm font-normal leading-6"
+                style={{ gridTemplateColumns: 'auto minmax(0,1fr)' }}
             >
                 {entries.map(([programId, count]) => (
                     <React.Fragment key={programId}>
@@ -524,9 +528,9 @@ function BlockHistoryGridRow({
     // Signature with the Result badge to its right. On desktop the invoked programs stack beneath it
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
-        <div className="flex min-w-0 flex-wrap items-center gap-1 md:gap-x-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="min-w-0">{signatureNode}</span>
-            <span className="inline-flex items-center gap-1 md:gap-2">
+            <span className="ml-5 inline-flex items-center gap-2 sm:ml-0">
                 {badge}
                 {versionLabel}
             </span>
@@ -546,7 +550,7 @@ function BlockHistoryGridRow({
             desktop: (
                 <>
                     {signatureHeader}
-                    <div className="lg:pl-5">{invokedNode}</div>
+                    <div className="pl-5">{invokedNode}</div>
                 </>
             ),
             desktopClassName: 'min-w-0',
@@ -681,18 +685,23 @@ const FilterDropdown = ({
     );
 
     return (
-        <Dropdown className="mr-1.5">
+        <Dropdown>
             <DropdownToggle asChild>
                 {/* Icon-only below md; the label appears from md up. The dot marks an active filter. */}
-                <Button ui="dashkit" variant="white" size="sm" type="button" className="relative" aria-label="Filters">
-                    <Filter size="0.8125rem" className="relative top-0.5 inline align-text-top md:mr-1.5" />
+                <Button
+                    ui="dashkit"
+                    variant="white"
+                    size="sm"
+                    type="button"
+                    className="relative inline-flex h-7 items-center justify-center"
+                    aria-label="Filters"
+                >
+                    <Filter size="0.8125rem" className="md:mr-1.5" />
                     <span className="hidden md:inline">Filters</span>
                     {isFilterSet && (
-                        // `bg-accent` (≈ accent-600) is the dot; the ring is `accent-700`, the next darker
-                        // step in the tw palette, so the badge reads as a two-tone green.
                         <span
                             aria-hidden
-                            className="absolute -right-[3px] -top-[3px] h-2.5 w-2.5 rounded-full border border-solid border-accent-700 bg-accent"
+                            className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-accent ring-2 ring-dark-background"
                         />
                     )}
                 </Button>
@@ -822,9 +831,16 @@ const SortDropdown = ({
     ]);
 
     return (
-        <Dropdown className="mr-1.5 md:hidden">
+        <Dropdown className="md:hidden">
             <DropdownToggle asChild>
-                <Button ui="dashkit" variant="white" size="sm" type="button" aria-label="Sort">
+                <Button
+                    ui="dashkit"
+                    variant="white"
+                    size="sm"
+                    type="button"
+                    className="inline-flex h-7 items-center justify-center"
+                    aria-label="Sort"
+                >
                     {/* Up/down chevron pair — the same sort motif the table headers carry. */}
                     <span aria-hidden className="relative inline-block h-4 w-3 align-text-top">
                         <span className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center leading-none">
@@ -886,7 +902,7 @@ function FilterChip({
     }, [applyReset, currentPathname, currentSearchParams]);
 
     return (
-        <div className="inline-flex max-w-full items-center rounded-md border border-solid border-outer-space-800 bg-outer-space-900 py-0.5 pl-2.5 pr-0.5 text-sm text-white">
+        <div className="inline-flex max-w-full items-center rounded-md border border-solid border-outer-space-800 bg-outer-space-900 py-px pl-2 pr-0.5 text-dk-sm text-white xs:text-sm">
             <span className="mr-1.5 shrink-0 text-outer-space-300">{field}</span>
             <span className="min-w-0 truncate">{label}</span>
             <Link
