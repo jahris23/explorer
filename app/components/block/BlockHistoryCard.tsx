@@ -54,8 +54,9 @@ import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
+import { STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
-import { STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
+import { TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 const PAGE_SIZE = 25;
 const VOTE_PROGRAM_ADDRESS = address('Vote111111111111111111111111111111111111111');
@@ -281,7 +282,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
                     <span className="mr-1 sm:mr-2">Block Transactions</span>
                     {/* `inline-block` keeps the count atomic: it wraps to the next line whole rather than
                         breaking mid-phrase when it can't sit beside the title. */}
-                    <span className="inline-block text-sm font-normal tabular-nums tracking-normal text-outer-space-300">
+                    <span className="section-count">
                         {filteredTransactions.length} {isFilterSet ? 'filtered records' : 'records'}
                     </span>
                 </>
@@ -364,8 +365,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
 
 // Domain status → badge label/variant.
 const HISTORY_STATUS = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
+    ...STATUS_BADGE,
     unavailable: { label: 'Unavailable', variant: 'warning' },
 } as const;
 
@@ -414,40 +414,46 @@ function BlockHistoryGrid({
     );
 
     return (
-        <div className="text-sm text-white">
-            <div style={gridStyle} className={cn(BLOCK_GRID_HEADER, HISTORY_GRID_GAP)}>
+        <div role="table" aria-label="Block transactions" className="text-sm text-white">
+            <div role="row" style={gridStyle} className={cn(BLOCK_GRID_HEADER, HISTORY_GRID_GAP)}>
                 {headers.map(header => {
                     const sortKey = header.sortKey;
-                    if (sortKey === undefined) return <div key={header.label}>{header.label}</div>;
+                    if (sortKey === undefined)
+                        return (
+                            <div role="columnheader" key={header.label}>
+                                {header.label}
+                            </div>
+                        );
                     const active = sortMode === sortKey;
                     const label = sortKey === 'index' ? 'Index' : header.label;
                     const direction = sortDirection === 'asc' ? 'ascending' : 'descending';
                     return (
-                        <button
-                            key={header.label}
-                            type="button"
-                            aria-label={active ? `${label}, sorted ${direction}` : label}
-                            className={cn(
-                                'relative cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
-                                header.numeric ? 'text-right' : 'text-left',
-                                active ? 'text-accent' : 'text-muted',
-                            )}
-                            onClick={() => onSort(sortKey)}
-                        >
-                            <span className="inline-flex items-center gap-1 align-middle">
-                                {header.label}
-                                <span aria-hidden className="inline-flex w-3 justify-center">
-                                    {active ? (
-                                        <ChevronUp
-                                            size="0.875rem"
-                                            className={sortDirection === 'desc' ? 'rotate-180' : undefined}
-                                        />
-                                    ) : (
-                                        <SortIndicator />
-                                    )}
+                        <div key={header.label} role="columnheader" aria-sort={active ? direction : undefined}>
+                            <button
+                                type="button"
+                                aria-label={active ? `${label}, sorted ${direction}` : label}
+                                className={cn(
+                                    'relative w-full cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
+                                    header.numeric ? 'text-right' : 'text-left',
+                                    active ? 'text-accent' : 'text-muted',
+                                )}
+                                onClick={() => onSort(sortKey)}
+                            >
+                                <span className="inline-flex items-center gap-1 align-middle">
+                                    {header.label}
+                                    <span aria-hidden className="inline-flex w-3 justify-center">
+                                        {active ? (
+                                            <ChevronUp
+                                                size="0.875rem"
+                                                className={sortDirection === 'desc' ? 'rotate-180' : undefined}
+                                            />
+                                        ) : (
+                                            <SortIndicator />
+                                        )}
+                                    </span>
                                 </span>
-                            </span>
-                        </button>
+                            </button>
+                        </div>
                     );
                 })}
             </div>
@@ -478,7 +484,7 @@ function BlockHistoryGridRow({
           ? HISTORY_STATUS.failed
           : HISTORY_STATUS.success;
     const badge = (
-        <Badge ui="dashkit" tone="dot" variant={status.variant} className="min-w-[3.75rem]">
+        <Badge ui="dashkit" tone="dot" variant={status.variant} className="md:min-w-[3.75rem]">
             {status.label}
         </Badge>
     );
@@ -501,7 +507,7 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-baseline gap-x-1.5 gap-y-0.5 text-dk-sm leading-[1.125rem] [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                className="grid items-start gap-x-1.5 text-dk-sm leading-6"
                 style={{ gridTemplateColumns: 'auto 1fr' }}
             >
                 {entries.map(([programId, count]) => (
@@ -509,7 +515,7 @@ function BlockHistoryGridRow({
                         <span className="whitespace-nowrap text-right tabular-nums text-outer-space-300">
                             {count} ×
                         </span>
-                        <Address address={address(programId)} link wrapLabel />
+                        <Address address={address(programId)} className="text-program" link wrapLabel />
                     </React.Fragment>
                 ))}
             </div>
@@ -518,9 +524,9 @@ function BlockHistoryGridRow({
     // Signature with the Result badge to its right. On desktop the invoked programs stack beneath it
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="min-w-0 has-[[data-copy-icon]]:-ml-5 md:has-[[data-copy-icon]]:ml-0">{signatureNode}</span>
-            <span className="inline-flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 md:gap-x-2">
+            <span className="min-w-0">{signatureNode}</span>
+            <span className="inline-flex items-center gap-1 md:gap-2">
                 {badge}
                 {versionLabel}
             </span>
@@ -540,7 +546,7 @@ function BlockHistoryGridRow({
             desktop: (
                 <>
                     {signatureHeader}
-                    <div className="mt-1 lg:pl-5">{invokedNode}</div>
+                    <div className="lg:pl-5">{invokedNode}</div>
                 </>
             ),
             desktopClassName: 'min-w-0',
@@ -564,18 +570,19 @@ function BlockHistoryGridRow({
             label: 'CUs Reserved',
         },
         { children: txnCost, desktopClassName: NUMBER_CELL, key: 'cost', label: 'Cost' },
-        { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs', mobileAlign: 'start' },
+        { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs' },
     ];
 
     return (
         <ResponsiveGridRow
             cells={cells}
             gridStyle={gridStyle}
-            mobileClassName="relative gap-1.5"
-            mobileLabelWidth={STACKED_LABEL_WIDTH}
-            desktopClassName={HISTORY_GRID_GAP}
+            mobileClassName="relative"
+            desktopClassName={cn(HISTORY_GRID_GAP, TABLE_ROW_PADDING)}
             pinnedTopRight={
-                <span className="absolute right-2 top-2.5 text-outer-space-300 xs:right-3">#{tx.index + 1}</span>
+                <span className="absolute right-2 top-2.5 leading-6 text-outer-space-300 xs:right-3">
+                    #{tx.index + 1}
+                </span>
             }
         />
     );
@@ -885,7 +892,7 @@ function FilterChip({
             <Link
                 href={resetHref}
                 aria-label={`Clear ${field.toLowerCase()} filter`}
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-outer-space-300 hover:bg-white/10 hover:text-white"
+                className="flex size-6 shrink-0 items-center justify-center rounded-full text-outer-space-300 hover:bg-white/10 hover:text-white"
             >
                 <X size={13} />
             </Link>

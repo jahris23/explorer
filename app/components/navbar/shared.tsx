@@ -6,7 +6,7 @@ import Logo from '@img/logos-solana/dark-explorer-logo.svg';
 import { useClusterPath } from '@utils/url';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSelectedLayoutSegment, useSelectedLayoutSegments } from 'next/navigation';
+import { useParams, useSelectedLayoutSegment, useSelectedLayoutSegments } from 'next/navigation';
 
 import { pageContainerVariants } from '@/app/shared/ui/page-container/PageContainer';
 
@@ -23,18 +23,49 @@ const OUTLINED_CONTROL_BASE =
 export const OUTLINED_CONTROL_CLASSES = cn(OUTLINED_CONTROL_BASE, 'bg-transparent');
 export const FILLED_CONTROL_CLASSES = cn(OUTLINED_CONTROL_BASE, 'bg-heavy-metal-800');
 
+function BrandMark() {
+    return (
+        <Image
+            alt="Solana Explorer"
+            height={111}
+            src={Logo}
+            width={427}
+            priority
+            className="h-auto w-[7.6875rem] max-w-full brightness-0 invert [[data-theme=light]_&]:invert-0"
+        />
+    );
+}
+
+export function LoadingShell() {
+    // Detail pages stream their own heading and landmark alongside this fallback.
+    const streaming = Object.keys(useParams()).length > 0;
+    const Heading = streaming ? 'div' : 'h1';
+    const Content = streaming ? 'div' : 'main';
+    return (
+        <>
+            <header className={cn('py-3', BAR_CLASSES)}>
+                <Heading className={cn('m-0 flex h-[2.375rem] items-center', GUTTER_CLASSES)}>
+                    <BrandMark />
+                </Heading>
+            </header>
+            <Content aria-busy="true" className={cn('pt-section text-sm text-muted', GUTTER_CLASSES)}>
+                <span role="status">Loading Explorer…</span>
+            </Content>
+        </>
+    );
+}
+
 export function BrandLockup({ className }: { className?: string }) {
     const homePath = useClusterPath({ pathname: '/' });
     return (
-        <Link href={homePath} className={cn('flex min-w-0 items-center', className)}>
-            <Image
-                alt="Solana Explorer"
-                height={111}
-                src={Logo}
-                width={427}
-                priority
-                className="h-auto w-[7.6875rem] max-w-full brightness-0 invert [[data-theme=light]_&]:invert-0"
-            />
+        <Link
+            href={homePath}
+            className={cn(
+                'flex min-w-0 items-center rounded-sm transition-opacity hover:opacity-75 active:opacity-60',
+                className,
+            )}
+        >
+            <BrandMark />
         </Link>
     );
 }

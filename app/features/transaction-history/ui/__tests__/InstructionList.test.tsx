@@ -4,6 +4,21 @@ import { describe, expect, it, vi } from 'vitest';
 import { InstructionList, ProgramsBlock } from '../InstructionList';
 
 describe('InstructionList', () => {
+    it('should keep undecoded calls to different program IDs distinct and copyable', () => {
+        const ids = ['ComputeBudget111111111111111111111111111111', '11111111111111111111111111111111'];
+        render(
+            <InstructionList
+                instructions={ids.map(programId => ({
+                    name: 'Unknown Instruction',
+                    nameLookup: { data: new Uint8Array(), programId },
+                    programName: 'Unknown Program',
+                }))}
+            />,
+        );
+        expect(screen.getAllByRole('button', { name: 'Copy program ID' })).toHaveLength(2);
+        expect(screen.getByTitle('ComputeBudget', { exact: false })).toHaveTextContent('Compu…11111');
+    });
+
     it('should render the full list', () => {
         const instructions = [
             { name: 'Transfer', programName: 'System' },

@@ -70,7 +70,7 @@ const TABLE_CLASS = cn(
     '[&_td:only-child]:whitespace-normal',
 );
 
-function toBadgeVariant(result: SignatureResult, index: number): 'success' | 'warning' | 'dark' {
+function toBadgeVariant(result: SignatureResult, index: number): 'success' | 'danger' | 'dark' {
     if (result.err) {
         const ixError =
             typeof result.err === 'object' && 'InstructionError' in result.err
@@ -79,7 +79,7 @@ function toBadgeVariant(result: SignatureResult, index: number): 'success' | 'wa
         if (ixError && Array.isArray(ixError)) {
             const [errorIndex] = ixError;
             if (Number.isInteger(errorIndex) && errorIndex === index) {
-                return 'warning';
+                return 'danger';
             }
         }
         return 'dark';

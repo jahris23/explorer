@@ -18,6 +18,6 @@ export const Default: Story = {
     play: async ({ canvasElement }) => {
         const canvas = within(canvasElement);
         await expect(canvas.getByText('Solana explorer')).toBeInTheDocument();
-        await expect(canvas.getByRole('link', { name: 'Terms of Services' })).toBeInTheDocument();
+        await expect(canvas.getByRole('link', { name: 'Terms of Service' })).toBeInTheDocument();
     },
 };

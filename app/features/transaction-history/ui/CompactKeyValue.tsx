@@ -18,6 +18,7 @@ export function CompactKeyValue({
     return (
         <KeyValue
             density="compact"
+            align="start"
             divider={divider}
             labelWidth={STACKED_LABEL_WIDTH}
             valueClassName="text-white"

@@ -2,8 +2,6 @@
 
 import { ErrorCard } from '@components/common/ErrorCard';
 import { LoadingCard } from '@components/common/LoadingCard';
-import { CUProfilingSection } from '@features/cu-profiling';
-import { Receipt } from '@features/receipt';
 import { isReceiptEnabled } from '@features/receipt';
 import { FetchStatus } from '@providers/cache';
 import { useCluster } from '@providers/cluster';
@@ -13,11 +11,11 @@ import { getBase58Encoder } from '@solana/kit';
 import type { TransactionSignature } from '@solana/web3.js';
 import { ClusterStatus } from '@utils/cluster';
 import type { SignatureProps } from '@utils/index';
+import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
 
 import { AccountsCard } from '@/app/features/transaction/ui/AccountsCard';
-import { InstructionsSection } from '@/app/features/transaction/ui/InstructionsSection';
 import { ProgramLogSection } from '@/app/features/transaction/ui/ProgramLogSection';
 import { SummaryCard } from '@/app/features/transaction/ui/SummaryCard';
 import { generateTokenBalanceRows, TokenBalancesCard } from '@/app/features/transaction/ui/TokenBalancesCard';
@@ -27,6 +25,19 @@ import { BaseNavigationTabs } from '@/app/shared/ui/navigation-tabs/ui/BaseNavig
 import { PageHeader, PageLayout, PageSections } from '@/app/shared/ui/page-layout';
 import { useLogsPanelScrollSync } from '@/app/tx/[signature]/use-logs-scroll-sync';
 import useTabVisibility from '@/app/utils/use-tab-visibility';
+
+const Receipt = dynamic(() => import('@features/receipt').then(m => m.Receipt));
+const CUProfilingSection = dynamic(() => import('@features/cu-profiling').then(m => m.CUProfilingSection));
+const InstructionsSection = dynamic(
+    () => import('@/app/features/transaction/ui/InstructionsSection').then(m => m.InstructionsSection),
+    {
+        loading: () => (
+            <div id="programs">
+                <LoadingCard message="Loading instructions" />
+            </div>
+        ),
+    },
+);
 
 const BASE58_ENCODER = getBase58Encoder();
 

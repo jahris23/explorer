@@ -130,7 +130,7 @@ function ProgramsCollapsible({ stats }: { stats: ProgramStats }) {
 
     return (
         <DataListCard title="Block Programs" collapsible={false} breakpoint="md" stickyHeader>
-            <div className="text-sm text-white">
+            <div role="table" aria-label="Block programs" className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={gridStyle} rightAlignFrom={1} />
 
                 {programEntries.map(([programId, txFreq]) => (
@@ -178,25 +178,22 @@ function ProgramRow({
     const successRate = showSuccessRate ? percentOf(successes, txFreq, 0) : undefined;
     const cells: ResponsiveCell[] = [
         {
-            children: <Address address={programId} link wrapLabel />,
+            children: <Address address={programId} className="text-program" link wrapLabel />,
             desktopClassName: 'min-w-0',
             key: 'program',
             label: 'Program',
-            mobileAlign: 'center',
         },
         {
             children: <CountWithPercent count={txFreq} percent={txPct} />,
             desktopClassName: 'text-right tabular-nums',
             key: 'transactions',
             label: 'Transactions',
-            mobileAlign: 'center',
         },
         {
             children: <CountWithPercent count={ixFreq} percent={ixPct} />,
             desktopClassName: 'text-right tabular-nums',
             key: 'instructions',
             label: 'Instructions',
-            mobileAlign: 'center',
         },
     ];
     if (successRate !== undefined) {
@@ -205,7 +202,6 @@ function ProgramRow({
             desktopClassName: 'text-right tabular-nums',
             key: 'success',
             label: 'Success',
-            mobileAlign: 'center',
         });
     }
 

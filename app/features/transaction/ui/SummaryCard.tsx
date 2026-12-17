@@ -12,7 +12,12 @@ import { Timestamp } from '@components/shared/ui/timestamp';
 import { getRequestedComputeUnits } from '@entities/compute-unit';
 import { rawInstructionsOf } from '@entities/instruction-card';
 import { InstructionIntentList } from '@entities/instruction-intent';
-import { formatTransactionVersion, getTransactionMemos } from '@entities/transaction-data';
+import {
+    formatTransactionVersion,
+    getInstructionSummaries,
+    getTransactionMemos,
+    UNKNOWN_INSTRUCTION_NAME,
+} from '@entities/transaction-data';
 import {
     BaseResourceFeeProjection,
     estimateRequestedCostUnits,
@@ -191,16 +196,13 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
         );
     })();
 
-    let statusClass: 'success' | 'warning' = 'success';
-    let statusText = 'Success';
+    const statusClass = info.result.err ? 'danger' : 'success';
+    const statusText = info.result.err ? 'Error' : 'Success';
     let statusFinality = 'Finalized (MAX Confirmations)';
     let errorReason = undefined;
     let errorLink = undefined;
 
     if (info.result.err) {
-        statusClass = 'warning';
-        statusText = 'Error';
-
         const err = getTransactionErrorReason(info, transaction);
         errorReason = err.errorReason;
         if (err.errorLink !== undefined) {
@@ -212,14 +214,34 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
         statusFinality = `${info.confirmations ?? 0} confirmation${info.confirmations === 1 ? '' : 's'}`;
     }
 
+    const loadingDetails = !transaction && (!details || details.status === FetchStatus.Fetching);
+    const actions =
+        transactionWithMeta && !info.result.err
+            ? getInstructionSummaries(cluster, transactionWithMeta)
+                  .map(ix => ix.name)
+                  .filter(name => name !== UNKNOWN_INSTRUCTION_NAME)
+            : [];
+    const remaining = (transaction?.message.instructions.length ?? 0) - Math.min(2, actions.length);
     const rows: KeyValueRowInput[] = [
         {
             label: 'Status',
             value: (
                 <>
-                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3">
+                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3 min-h-6">
                         {statusText}
                     </Badge>
+                    {loadingDetails && !info.result.err && (
+                        <span aria-hidden className="h-8 basis-full rounded-sm bg-heavy-metal-800 sm:hidden" />
+                    )}
+                    {actions.length > 0 && (
+                        <span
+                            className="min-w-0 text-xs text-muted [overflow-wrap:anywhere]"
+                            title={actions.join(' · ')}
+                        >
+                            {actions.slice(0, 2).join(' · ')}
+                            {remaining > 0 && ` · +${remaining}\u00a0more`}
+                        </span>
+                    )}
                     {errorReason && (
                         <Badge
                             ui="dashkit"
@@ -231,7 +253,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
                     )}
                 </>
             ),
-            valueClassName: 'flex-wrap items-center gap-x-3 gap-y-2',
+            valueClassName: 'flex-wrap items-center gap-x-3 gap-y-1',
         },
         { label: 'Confirmation', value: <TextValue mono={false}>{statusFinality}</TextValue> },
         {
@@ -239,6 +261,12 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             label: 'Signature',
             value: <Signature signature={signature} alignItems="start" className="text-balance break-all" noTruncate />,
         },
+        blockTime === undefined &&
+            !transactionFetchesSucceeded &&
+            (!rawDetails || rawDetails.status === FetchStatus.Fetching) && {
+                label: <span className="sr-only">Loading timestamp</span>,
+                value: <span aria-hidden className="h-5 w-36 rounded-sm bg-heavy-metal-800" />,
+            },
         blockTime !== undefined && {
             label: 'Timestamp',
             value: <Timestamp unixTimestamp={blockTime} />,
@@ -252,6 +280,15 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
                     </InfoTooltip>
                 ),
             },
+        loadingDetails && {
+            label: 'Fee payer',
+            value: (
+                <span role="status" className="flex min-h-10 items-center gap-2 text-muted sm:min-h-0">
+                    <span aria-hidden className="spinner-grow spinner-grow-sm" />
+                    Loading…
+                </span>
+            ),
+        },
         feePayer && {
             label: 'Fee payer',
             value: <Address pubkey={feePayer} link noTruncate />,

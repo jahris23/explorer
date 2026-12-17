@@ -23,6 +23,7 @@ import { SizeRetryButton } from './RawDataSizeField';
 
 export function TransactionDetailsDrawer({
     open,
+    triggerRef,
     onOpenChange,
     signature,
     slot,
@@ -33,13 +34,14 @@ export function TransactionDetailsDrawer({
     rowTransaction,
 }: {
     open: boolean;
+    triggerRef?: React.RefObject<HTMLElement | null>;
     onOpenChange: (open: boolean) => void;
     signature: string;
     slot: number;
     blockTime: number | null | undefined;
     memos: RpcMemo[];
     statusLabel: string;
-    statusVariant: 'success' | 'warning';
+    statusVariant: 'success' | 'danger';
     rowTransaction: RowTransactionState;
 }) {
     const txPath = useClusterPath({ pathname: `/tx/${signature}` });
@@ -83,7 +85,14 @@ export function TransactionDetailsDrawer({
     );
 
     return (
-        <Drawer open={open} onOpenChange={onOpenChange} header={header} footer={footer} aria-describedby={undefined}>
+        <Drawer
+            triggerRef={triggerRef}
+            open={open}
+            onOpenChange={onOpenChange}
+            header={header}
+            footer={footer}
+            aria-describedby={undefined}
+        >
             <div className="flex flex-col px-4 pb-4 text-sm">
                 {blockTime && (
                     <CompactKeyValue label="Time">
@@ -126,7 +135,7 @@ export function TransactionDetailsDrawer({
                         />
                     }
                 >
-                    <Link href={blockPath} className="font-mono text-sm">
+                    <Link href={blockPath} className="font-mono text-sm text-dk-info">
                         {slot.toLocaleString('en-US')}
                     </Link>
                 </CompactKeyValue>

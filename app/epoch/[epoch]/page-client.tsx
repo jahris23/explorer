@@ -86,7 +86,7 @@ function EpochOverviewCard({ epoch }: OverviewProps) {
                     <Epoch epoch={epoch} />
                 </Copyable>
             ),
-            valueClassName: 'items-baseline text-base font-medium',
+            valueClassName: 'font-medium',
         },
         epoch > 0 && { label: 'Previous Epoch', value: <Epoch epoch={epoch - 1} link /> },
         { label: 'Next Epoch', value: currentEpoch > epoch ? <Epoch epoch={epoch + 1} link /> : inProgress },

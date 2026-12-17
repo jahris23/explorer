@@ -1,10 +1,12 @@
 import { CollapsibleCard } from '@components/shared/ui/collapsible-card';
+import getInstructionCardScrollAnchorId from '@utils/get-instruction-card-scroll-anchor-id';
 import { BarElement, CategoryScale, Chart, type ChartData, type ChartOptions, LinearScale, Tooltip } from 'chart.js';
 import { useEffect, useMemo, useRef } from 'react';
 import { Bar } from 'react-chartjs-2';
 
 import { Logger } from '@/app/shared/lib/logger';
 import { baseCardVariants, CardBody } from '@/app/shared/ui/Card';
+import { categoryColors } from '@/app/styles/palette';
 import { usePalette } from '@/app/styles/use-palette';
 
 import { formatTooltipTitle, toInstructionCUDisplay } from '../lib/instruction-display';
@@ -198,6 +200,7 @@ function createDiv(cssText: string, className?: string): HTMLDivElement {
 }
 
 type BaseCUProfilingCardProps = {
+    linkInstructions?: boolean;
     instructions: InstructionCUData[];
     unitsConsumed?: number | undefined;
     // When true, render only the chart + legend body — no card chrome, no built-in header — so a
@@ -205,10 +208,24 @@ type BaseCUProfilingCardProps = {
     headerless?: boolean;
 };
 
-export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = false }: BaseCUProfilingCardProps) {
+export function BaseCUProfilingCard({
+    instructions,
+    unitsConsumed,
+    headerless = false,
+    linkInstructions = false,
+}: BaseCUProfilingCardProps) {
     const palette = usePalette();
-    const colors = useMemo(() => [palette.series, palette.text, palette.accent, palette.muted], [palette]);
     const instructionsWithDisplay = useMemo(() => toInstructionCUDisplay(instructions), [instructions]);
+
+    const peak = Math.max(0, ...instructionsWithDisplay.map(item => item.displayCU));
+    const peakIndex = peak > 0 ? instructionsWithDisplay.findIndex(item => item.displayCU === peak) : -1;
+    const colors = useMemo(() => {
+        const categories = categoryColors(palette);
+        let category = 0;
+        return instructionsWithDisplay.map((_, i) =>
+            i === peakIndex ? palette.accent : categories[category++ % categories.length],
+        );
+    }, [instructionsWithDisplay, palette, peakIndex]);
 
     const totalDisplayCU = useMemo(
         () => instructionsWithDisplay.reduce((sum, item) => sum + item.displayCU, 0),
@@ -224,7 +241,7 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
             // Annotated so the extra fields the tooltip reads are checked here, at the one place that
             // writes them — a plain object literal would pass them through untyped.
             datasets: instructionsWithDisplay.map<ExtendedBarDataset>((item, i) => ({
-                backgroundColor: colors[i % colors.length],
+                backgroundColor: colors.at(i) ?? palette.muted,
                 barThickness: 24,
                 // Apply border radius only to the outer edges of the stacked bar
                 // round left corners, round right corners
@@ -238,13 +255,13 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
                 borderWidth: 0,
                 data: [item.displayCU],
                 displayValue: item.displayValue,
-                hoverBackgroundColor: colors[i % colors.length],
+                hoverBackgroundColor: colors.at(i) ?? palette.muted,
                 label: item.label,
                 programName: item.programName,
             })),
             labels: [''],
         }),
-        [colors, instructionsWithDisplay],
+        [colors, instructionsWithDisplay, palette.muted],
     );
 
     if (instructions.length === 0) return undefined;
@@ -252,7 +269,14 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
     const body = (
         <CardBody ui="dashkit" className={headerless ? 'px-3 py-3' : undefined}>
             {Boolean(unitsConsumed) && (
-                <div className="mb-3 tabular-nums">Total: {unitsConsumed?.toLocaleString()} CU</div>
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
+                    <span>Total: {unitsConsumed?.toLocaleString()} CU</span>
+                    {peakIndex >= 0 && instructions.length > 1 && (
+                        <span className="text-sm text-accent">
+                            Highest reported · #{peakIndex + 1} · {peak.toLocaleString()} CU
+                        </span>
+                    )}
+                </div>
             )}
 
             <div className="h-8">
@@ -261,15 +285,19 @@ export function BaseCUProfilingCard({ instructions, unitsConsumed, headerless = 
 
             <div className="mt-3 flex flex-wrap gap-3 text-xs tabular-nums">
                 {instructionsWithDisplay.map((item, i) => (
-                    <div key={i} className="flex min-w-0 items-baseline gap-2">
+                    <a
+                        key={i}
+                        href={linkInstructions ? `#${getInstructionCardScrollAnchorId([i + 1])}` : undefined}
+                        className="flex min-w-0 items-baseline gap-2 text-inherit no-underline [&[href]:hover]:underline"
+                    >
                         <span
                             className="mt-0.5 size-3 shrink-0 self-start rounded-sm"
-                            style={{ backgroundColor: colors[i % colors.length] }}
+                            style={{ backgroundColor: colors.at(i) ?? palette.muted }}
                         />
                         <span className="[overflow-wrap:anywhere]" title={`${item.legendLabel}: ${item.displayValue}`}>
                             {item.legendLabel}: {item.displayValue}
                         </span>
-                    </div>
+                    </a>
                 ))}
             </div>
         </CardBody>

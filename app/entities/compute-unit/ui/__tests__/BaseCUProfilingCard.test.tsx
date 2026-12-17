@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { ChartData, ChartOptions } from 'chart.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { palette } from '@/app/styles/palette';
+import { categoryColors, palette } from '@/app/styles/palette';
 
 import { cuData } from '../../__fixtures__/cu-data';
 import type { InstructionCUData } from '../../lib/types';
@@ -19,6 +19,16 @@ beforeEach(() => vi.clearAllMocks());
 
 describe('BaseCUProfilingCard', () => {
     describe('legend', () => {
+        it('should link reported costs to their original instructions', () => {
+            render(
+                <BaseCUProfilingCard linkInstructions instructions={transferAndComputeBudget()} unitsConsumed={255} />,
+            );
+            expect(screen.getByText('Highest reported · #2 · 150 CU')).toBeInTheDocument();
+            expect(screen.getByRole('link', { name: '#2 Set Compute Unit Price: 150' })).toHaveAttribute(
+                'href',
+                '#ix-2',
+            );
+        });
         it('should label each instruction with its resolved name', () => {
             render(<BaseCUProfilingCard instructions={transferAndComputeBudget()} unitsConsumed={405} />);
 
@@ -123,15 +133,23 @@ describe('BaseCUProfilingCard', () => {
             expect(textOf(showTooltip().tooltip, '.cu-tooltip-cu')).toBe('159,483 CU consumed');
         });
 
+        it('should keep the peak distinct without skipping a category', () => {
+            const colors = categoryColors(palette);
+            const instructions = [cuData({ computeUnits: 200 }), ...colors.map(() => cuData({ computeUnits: 100 }))];
+            render(<BaseCUProfilingCard instructions={instructions} />);
+
+            expect(datasets().map(bar => bar.backgroundColor)).toEqual([palette.accent, ...colors]);
+        });
+
         it('should set the swatch to the color of its bar', () => {
             render(<BaseCUProfilingCard instructions={transferAndComputeBudget()} />);
 
             // eslint-disable-next-line testing-library/no-node-access -- imperative Chart.js DOM, not a render
             const swatch = showTooltip().tooltip.querySelector<HTMLElement>('.cu-tooltip-swatch');
 
-            expect(datasets()[0]?.backgroundColor).toBe(palette.series);
-            expect(datasets()[1]?.backgroundColor).toBe(palette.text);
-            expect(swatch).toHaveStyle({ backgroundColor: palette.series });
+            expect(datasets()[0]?.backgroundColor).toBe(palette.info);
+            expect(datasets()[1]?.backgroundColor).toBe(palette.accent);
+            expect(swatch).toHaveStyle({ backgroundColor: palette.info });
         });
 
         it('should qualify the instruction name with its program', () => {

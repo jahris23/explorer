@@ -7,12 +7,9 @@ import type { ReactNode } from 'react';
 import { cnPrefixed } from '@/app/components/shared/utils';
 import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
-import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
+import { HistoryCardFooterContent, STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 
-export const STATUS_BADGE = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
-} as const;
+export { STATUS_BADGE };
 
 export type TransactionStatus = keyof typeof STATUS_BADGE;
 
@@ -60,16 +57,19 @@ export function BaseTransactionHistoryCard({
 
     const header = !isEmpty ? (
         <div
+            role="row"
             className={cnPrefixed(
                 DATA_LIST_HEADER,
                 historyGridCols(hasTimeColumn),
                 'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 lg:grid',
             )}
         >
-            <div>Transaction Signature</div>
-            {hasTimeColumn && <div>{hasMemos ? 'Time / Memo' : 'Time'}</div>}
-            <div>Block</div>
-            <div className="text-right">Size (bytes)</div>
+            <div role="columnheader">Transaction Signature</div>
+            {hasTimeColumn && <div role="columnheader">{hasMemos ? 'Time / Memo' : 'Time'}</div>}
+            <div role="columnheader">Block</div>
+            <div role="columnheader" className="text-right">
+                Size (bytes)
+            </div>
         </div>
     ) : undefined;
 

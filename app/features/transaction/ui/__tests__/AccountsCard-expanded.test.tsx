@@ -9,6 +9,17 @@ import { accountsCardWithProviders } from '../__fixtures__/withTransactionProvid
 const TOKEN_ACCOUNT_ROW = 2;
 
 describe('transaction::AccountsCard expanded content', () => {
+    test('should expose the balance columns and the mobile details action', () => {
+        render(accountsCardWithProviders());
+        expect(screen.getByRole('table', { name: 'Accounts & SOL balance' })).toBeInTheDocument();
+        expect(screen.getByRole('columnheader', { name: 'Change' })).toBeInTheDocument();
+        expect(screen.getByRole('columnheader', { name: 'Balance' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Open account 1 details' })).toHaveAttribute(
+            'aria-haspopup',
+            'dialog',
+        );
+    });
+
     test('should show the account details when a row expands', async () => {
         render(accountsCardWithProviders());
 

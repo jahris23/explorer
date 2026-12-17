@@ -108,7 +108,7 @@ function FungibleTokenMintAccountCard({
             label: mintInfo.mintAuthority === null ? 'Fixed Supply' : 'Current Supply',
             value: (
                 <>
-                    <span className="font-medium sm:font-mono sm:text-base">
+                    <span className="font-medium sm:font-mono">
                         {formatTokenAmount({ ...supply, multiplier: scaledUiAmountMultiplier })}
                     </span>
                     <ScaledUiAmountMultiplierTooltip
@@ -253,7 +253,7 @@ function TokenAccountCard({ account, info }: { account: Account; info: TokenAcco
             label: <>Token balance {typeof symbol === 'string' && `(${symbol})`}</>,
             value: (
                 <>
-                    <span className="font-medium sm:font-mono sm:text-base">{balance}</span>
+                    <span className="font-medium sm:font-mono">{balance}</span>
                     <ScaledUiAmountMultiplierTooltip
                         rawAmount={info.tokenAmount}
                         scaledUiAmountMultiplier={scaledUiAmountMultiplier}

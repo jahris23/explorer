@@ -7,19 +7,27 @@ export const BALANCE_COLUMNS =
 export const BALANCE_ROW = 'lg:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]';
 export const BALANCE_INDEX = 'w-5 shrink-0 text-right font-mono text-outer-space-300 lg:w-auto';
 
-export function BalanceHeader({ label }: { label: string }) {
+export function BalanceHeader({ label, details }: { label: string; details?: boolean }) {
     return (
         <div
+            role="row"
             className={cnPrefixed(
                 DATA_LIST_HEADER,
                 BALANCE_COLUMNS,
                 'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden text-right lg:grid',
             )}
         >
-            <span>#</span>
-            <span className="text-left">{label}</span>
-            <span>Change</span>
-            <span>Balance</span>
+            <span role="columnheader">#</span>
+            <span role="columnheader" className="text-left">
+                {label}
+            </span>
+            <span role="columnheader">Change</span>
+            <span role="columnheader">Balance</span>
+            {details && (
+                <span role="columnheader" className="sr-only">
+                    Details
+                </span>
+            )}
         </div>
     );
 }

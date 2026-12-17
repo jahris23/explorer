@@ -66,7 +66,6 @@ export const WithMemos: Story = {
     },
 };
 
-// A failed transaction shows the warning badge.
 export const Failed: Story = {
     args: {
         rowTransaction: {
@@ -75,7 +74,7 @@ export const Failed: Story = {
             summaries: [{ name: 'Transfer', programName: 'System' }],
         },
         statusLabel: 'Failed',
-        statusVariant: 'warning',
+        statusVariant: 'danger',
     },
 };
 

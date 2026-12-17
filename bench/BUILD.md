@@ -52,7 +52,7 @@
 | Dynamic | `/api/token-price/[mintAddress]` | — | — |
 | Dynamic | `/api/verification/coingecko/[address]` | — | — |
 | Dynamic | `/api/verification/rugcheck/[mintAddress]` | — | — |
-| Dynamic | `/block/[slot]` | 260 kB | 580 kB |
+| Dynamic | `/block/[slot]` | 240 kB | 560 kB |
 | Dynamic | `/block/[slot]/accounts` | 250 kB | 560 kB |
 | Dynamic | `/block/[slot]/programs` | 250 kB | 560 kB |
 | Dynamic | `/block/[slot]/rewards` | 250 kB | 560 kB |
@@ -67,6 +67,6 @@
 | Static | `/opengraph-image.png` | — | — |
 | Dynamic | `/robots.txt` | — | — |
 | Static | `/tos` | 10 kB | 330 kB |
-| Dynamic | `/tx/[signature]` | 570 kB | 880 kB |
+| Dynamic | `/tx/[signature]` | 490 kB | 800 kB |
 | Dynamic | `/tx/[signature]/inspect` | 530 kB | 840 kB |
 | Static | `/tx/inspector` | 530 kB | 840 kB |

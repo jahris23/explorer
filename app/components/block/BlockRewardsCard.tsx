@@ -50,7 +50,7 @@ export function BlockRewardsCard({ block }: { block: BlockData }) {
 
     return (
         <DataListCard title="Block Rewards" breakpoint="md" stickyHeader>
-            <div className="text-sm text-white">
+            <div role="table" aria-label="Block rewards" className="text-sm text-white">
                 <GridHeaderRow headers={HEADERS} style={GRID_TEMPLATE} rightAlignFrom={2} />
 
                 {visible.map(reward => {
@@ -91,9 +91,8 @@ export function BlockRewardsCard({ block }: { block: BlockData }) {
                         />
                     );
                 })}
-
-                {rewards.length > displayed && <LoadMoreButton onClick={() => setDisplayed(d => d + PAGE_SIZE)} />}
             </div>
+            {rewards.length > displayed && <LoadMoreButton onClick={() => setDisplayed(d => d + PAGE_SIZE)} />}
         </DataListCard>
     );
 }

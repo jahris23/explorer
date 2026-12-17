@@ -98,7 +98,7 @@ export function UpgradeableProgramSection({
                     {
                         label: 'Balance (SOL)',
                         value: (
-                            <span className="text-base font-medium">
+                            <span className="font-medium">
                                 <SolBalance lamports={account.lamports} />
                             </span>
                         ),
@@ -196,7 +196,7 @@ export function UpgradeableProgramDataSection({
                     {
                         label: 'Balance (SOL)',
                         value: (
-                            <span className="text-base font-medium">
+                            <span className="font-medium">
                                 <SolBalance lamports={account.lamports} />
                             </span>
                         ),
@@ -254,7 +254,7 @@ export function UpgradeableProgramBufferSection({
                     {
                         label: 'Balance (SOL)',
                         value: (
-                            <span className="text-base font-medium">
+                            <span className="font-medium">
                                 <SolBalance lamports={account.lamports} />
                             </span>
                         ),

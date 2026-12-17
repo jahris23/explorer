@@ -39,6 +39,15 @@ const HISTORY_ROW: HistoryRow = {
 };
 
 describe('TransactionHistoryCard', () => {
+    it('should expose transaction history and its mobile details action', () => {
+        renderCard();
+        expect(screen.getByRole('table', { name: 'Transaction History' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Open transaction details' })).toHaveAttribute(
+            'aria-haspopup',
+            'dialog',
+        );
+    });
+
     it('should show one numbered Memo row per memo on the phone card', () => {
         memo = '[2] ok; [2] hi';
         renderCard();

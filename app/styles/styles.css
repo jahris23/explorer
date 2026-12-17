@@ -205,7 +205,7 @@ kbd kbd {
 }
 
 a {
-    color: var(--accent);
+    color: theme('colors.link');
     text-decoration: none;
     text-underline-offset: 3px;
 }
@@ -404,11 +404,11 @@ tr {
     }
 
     .eyebrow {
-        @apply text-xs font-medium uppercase tracking-wider text-muted;
+        @apply text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.12em] text-muted;
     }
 
     .metric {
-        @apply text-3xl font-medium tabular-nums leading-none tracking-[-0.045em] md:text-4xl md:leading-none;
+        @apply text-[2rem] font-[475] tabular-nums leading-none tracking-[-0.045em] md:text-[2.5rem];
     }
 
     .field-label {
@@ -420,17 +420,25 @@ tr {
     }
 
     .section-title {
-        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.03em] text-white md:text-xl;
+        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.025em] text-white md:text-[1.3125rem] md:leading-7;
+    }
+
+    .section-count {
+        @apply inline-block text-sm font-normal tabular-nums tracking-normal text-muted;
     }
 }
 
 @layer utilities {
+    .icon-action {
+        @apply inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 text-muted transition-colors hover:bg-white/10 hover:text-white focus-visible:bg-white/10 active:bg-white/15 active:text-accent;
+    }
+
     .column-heading {
-        @apply bg-dark-background text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.06em] text-outer-space-300 lg:text-xs;
+        @apply bg-dark-background text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.075em] text-muted lg:text-xs;
     }
 
     .table-rule {
-        @apply border-b border-solid border-white/40;
+        @apply border-b border-solid border-outer-space-800;
     }
 
     .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
@@ -441,13 +449,18 @@ tr {
         @apply focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight;
     }
 
+    @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (not (any-pointer: coarse)) {
+        .data-row:not(:hover, :focus-within, [data-state='selected']) .row-action {
+            opacity: 0;
+        }
+    }
+
     .data-row[data-state='selected'] {
         @apply bg-heavy-metal-800 shadow-[inset_2px_0_var(--accent)];
     }
 
     .row-highlight {
         background-color: color-mix(in srgb, var(--foreground) 7%, theme('colors.outer-space.900'));
-        box-shadow: inset 2px 0 theme('colors.outer-space.700');
     }
 }
 
@@ -460,7 +473,7 @@ tr {
 /* toggled imperatively in Address.tsx to highlight identical addresses on hover */
 @layer components {
     .address-highlight {
-        @apply box-border rounded outline outline-dashed outline-1 outline-dk-primary-dark;
+        @apply rounded bg-accent/15;
     }
 }
 

@@ -8,7 +8,6 @@ import { percentage } from '@utils/math';
 import React from 'react';
 
 import { DataState } from '@/app/shared/ui/DataState';
-import { ROW_INSET } from '@/app/shared/ui/spacing';
 
 // Stake is drawn against total supply, so it cannot render before supply does. The wait is one-way: once
 // supply is in hand its card stays up while stake is still coming.
@@ -111,7 +110,12 @@ function ActiveStakeCard({ totalSupply, voteAccounts }: { totalSupply: bigint; v
 
 function StatsSection({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <CollapsibleSection title={title} collapsible={false} fill>
+        <CollapsibleSection
+            title={title}
+            collapsible={false}
+            fill
+            className="grid min-h-[5.8125rem] items-center md:min-h-[6.1875rem]"
+        >
             {children}
         </CollapsibleSection>
     );
@@ -120,12 +124,9 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 /** The figure in the primary colour, the total it is measured against and the caption in the secondary one. */
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
-        <div className={`flex flex-col gap-2 py-4 tabular-nums ${ROW_INSET}`}>
+        <div className="flex flex-col gap-2 py-4 tabular-nums">
             <div className="metric">
-                {displayLamports(value)}{' '}
-                <span className="text-base font-normal tracking-normal text-outer-space-300">
-                    / {displayLamports(total)}
-                </span>
+                {displayLamports(value)} <span className="section-count text-base">/ {displayLamports(total)}</span>
             </div>
             {children && <div className="text-sm">{children}</div>}
         </div>

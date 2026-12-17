@@ -168,7 +168,7 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                 <button
                     type="button"
                     className={cn(
-                        'inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 leading-snug [text-align:inherit]',
+                        'inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 [text-align:inherit]',
                         'break-normal font-[family-name:var(--explorer-default-font)]',
                         'rounded-sm text-neutral-200 hover:text-white',
                         className,
@@ -177,7 +177,7 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                     <time dateTime={dateTime} className={cn('min-w-0', !children && 'tabular-nums')}>
                         {children ?? getOwn(labels, effective)}
                     </time>
-                    <ChevronDown size="0.875rem" className="mt-0.5 shrink-0 text-neutral-500" />
+                    <ChevronDown size="0.875rem" className="mt-[calc(0.5lh-0.4375rem)] shrink-0 text-neutral-500" />
                 </button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-80 p-0">

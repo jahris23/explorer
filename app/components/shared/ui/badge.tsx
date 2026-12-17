@@ -52,17 +52,21 @@ const badgeVariants = cva(badgeBase, {
         {
             class: 'bg-white/[0.06] text-outer-space-200',
             tone: ['original', 'soft'],
-            variant: ['gray', 'secondary', 'info'],
+            variant: ['gray', 'secondary'],
         },
+        { class: 'bg-dk-info/10 text-dk-info', tone: ['original', 'soft'], variant: 'info' },
+        { class: 'text-dk-info', tone: ['plain', 'dot'], variant: 'info' },
+        { class: 'text-dk-danger', tone: ['plain', 'dot'], variant: ['danger', 'destructive'] },
         { class: 'text-dk-success-on-dark', tone: 'plain', variant: 'success' },
         { class: 'text-outer-space-200 before:bg-dk-success-on-dark', tone: 'dot', variant: 'success' },
         { class: 'text-dk-warning-on-dark', tone: ['plain', 'dot'], variant: 'warning' },
-        { class: 'before:bg-current', tone: 'dot', variant: 'warning' },
+        { class: 'before:bg-current', tone: 'dot', variant: ['warning', 'danger', 'destructive', 'info'] },
         { class: 'bg-dark-background text-outer-space-200', variant: 'dark' },
+        { class: 'bg-dk-info text-neutral-950', tone: 'solid', variant: 'info' },
         { class: 'bg-dk-success-on-dark text-neutral-950', tone: 'solid', variant: 'success' },
         { class: 'bg-dk-danger text-neutral-950', tone: 'solid', variant: ['danger', 'destructive'] },
         { class: 'bg-dk-warning-on-dark text-neutral-950', tone: 'solid', variant: 'warning' },
-        { class: 'bg-outer-space-200 text-neutral-950', tone: 'solid', variant: ['gray', 'secondary', 'info'] },
+        { class: 'bg-outer-space-200 text-neutral-950', tone: 'solid', variant: ['gray', 'secondary'] },
 
         // ===== ui="dashkit" =====
         {

@@ -1,4 +1,5 @@
-import type { InstructionSummary } from '@entities/transaction-data';
+import { Copyable } from '@components/common/Copyable';
+import { type InstructionSummary, UNKNOWN_INSTRUCTION_NAME, UNKNOWN_PROGRAM_NAME } from '@entities/transaction-data';
 
 import { Skeleton } from '@/app/components/shared/ui/skeleton';
 
@@ -30,7 +31,7 @@ type InstructionListProps = {
 export function InstructionList({ instructions }: InstructionListProps) {
     const summarized = summarizeInstructions(instructions);
     return (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0.5">
             {summarized.map(({ instruction, count }, i) => (
                 <InstructionLine key={i} instruction={instruction} count={count} />
             ))}
@@ -48,11 +49,25 @@ function InstructionListSkeleton() {
 }
 
 function InstructionLine({ instruction, count }: { instruction: InstructionSummary; count: number }) {
+    const programId = instruction.nameLookup?.programId;
     return (
         <span className="cursor-default text-dk-sm leading-5 [overflow-wrap:anywhere]">
             {count > 1 && <span className="mr-1.5 whitespace-nowrap font-mono text-outer-space-300">{count} ×</span>}
-            <span className="text-outer-space-300">{instruction.programName}: </span>
-            <span className="text-outer-space-200">{instruction.name}</span>
+            <span className="text-program">
+                {programId && instruction.programName === UNKNOWN_PROGRAM_NAME ? (
+                    <Copyable text={programId} noun="program ID">
+                        <span className="font-mono" title={programId}>
+                            {programId.slice(0, 5)}…{programId.slice(-5)}
+                        </span>
+                    </Copyable>
+                ) : (
+                    instruction.programName
+                )}
+                :{' '}
+            </span>
+            <span className="text-outer-space-200">
+                {instruction.name === UNKNOWN_INSTRUCTION_NAME ? 'Undecoded instruction' : instruction.name}
+            </span>
         </span>
     );
 }

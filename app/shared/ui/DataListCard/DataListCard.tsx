@@ -71,8 +71,14 @@ export function DataListCard({
                 titleClassName={titleClassName}
                 sectionClassName={sectionClassName}
             >
-                {header}
-                {children}
+                {header ? (
+                    <div role="table" aria-label={typeof title === 'string' ? title : undefined}>
+                        {header}
+                        {children}
+                    </div>
+                ) : (
+                    children
+                )}
                 {footer}
             </CollapsibleSection>
         </BreakpointContext.Provider>
@@ -81,12 +87,18 @@ export function DataListCard({
 
 export const DataListRow = forwardRef<
     HTMLDivElement,
-    { className?: string; onClick?: React.MouseEventHandler<HTMLDivElement> | undefined; children: ReactNode }
->(function DataListRow({ className, onClick, children }, ref) {
+    {
+        className?: string;
+        role?: 'row';
+        onClick?: React.MouseEventHandler<HTMLDivElement> | undefined;
+        children: ReactNode;
+    }
+>(function DataListRow({ className, role, onClick, children }, ref) {
     const breakpoint = useContext(BreakpointContext);
     return (
         <div
             ref={ref}
+            role={role}
             onClick={onClick}
             className={cn(
                 'data-row mb-2 bg-outer-space-900 tabular-nums last:mb-0',

@@ -3,6 +3,7 @@ import './styles/styles.css';
 import { Footer } from '@components/Footer';
 import { MessageBanner } from '@components/MessageBanner';
 import { Navbar } from '@components/Navbar';
+import { LoadingShell } from '@components/navbar/shared';
 import { themeScript } from '@components/navbar/theme';
 import { Toaster } from '@components/shared/ui/sonner/toaster';
 import { ClusterModal, PendingCustomUrlConsent } from '@features/cluster-switcher';
@@ -21,6 +22,7 @@ import { rubikFont } from '@/app/styles';
 import { botIdProtectedRoutes } from '@/config/botid-middleware.mjs';
 
 export const metadata: Metadata = {
+    alternates: { canonical: './' },
     description: 'Inspect transactions, accounts, blocks, and more on the Solana blockchain',
     manifest: '/manifest.json',
     metadataBase: new URL(EXPLORER_BASE_URL),
@@ -53,7 +55,7 @@ export default function RootLayout({ analytics, children }: { analytics: React.R
             </head>
             {/* suppressHydrationWarning: browser extensions (e.g. wallet adapters, password managers) may inject attributes onto <body>, causing a mismatch */}
             <body suppressHydrationWarning>
-                <Suspense fallback={null}>
+                <Suspense fallback={<LoadingShell />}>
                     <ScrollAnchorProvider>
                         <ClusterProvider>
                             <VisibilityProvider>
@@ -61,11 +63,23 @@ export default function RootLayout({ analytics, children }: { analytics: React.R
                                 <PendingCustomUrlConsent />
                                 <div className="flex min-h-screen flex-col">
                                     <div className="min-w-[292px] flex-1 overflow-x-clip pb-6">
+                                        <a
+                                            href="#main"
+                                            className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-dark-background focus:p-3 focus:text-accent"
+                                        >
+                                            Skip to content
+                                        </a>
                                         <Navbar>
                                             <SearchBar />
                                         </Navbar>
                                         <MessageBanner />
-                                        {children}
+                                        <main
+                                            id="main"
+                                            tabIndex={-1}
+                                            className="has-[[role=status]_.spinner-grow]:min-h-screen"
+                                        >
+                                            {children}
+                                        </main>
                                     </div>
                                     <Footer />
                                 </div>

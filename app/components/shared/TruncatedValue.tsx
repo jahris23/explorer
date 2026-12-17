@@ -7,22 +7,25 @@ import { cn } from '@components/shared/utils';
 import { cva, type VariantProps } from 'class-variance-authority';
 import Link from 'next/link';
 
-const truncatedValueVariants = cva('relative flex w-full min-w-0 justify-start overflow-x-clip', {
-    defaultVariants: {
-        alignItems: 'center',
-        alignRight: false,
-    },
-    variants: {
-        alignItems: {
-            center: 'items-center',
-            start: 'items-start',
+const truncatedValueVariants = cva(
+    'relative flex w-full min-w-0 justify-start overflow-clip leading-6 [overflow-clip-margin:6px] [&>[data-copy-icon]]:h-6',
+    {
+        defaultVariants: {
+            alignItems: 'center',
+            alignRight: false,
         },
-        alignRight: {
-            false: '',
-            true: 'md:justify-end',
+        variants: {
+            alignItems: {
+                center: 'items-center',
+                start: 'items-start',
+            },
+            alignRight: {
+                false: '',
+                true: 'md:justify-end',
+            },
         },
     },
-});
+);
 
 export type TruncationOptions = {
     enabled: boolean;
@@ -84,7 +87,11 @@ export function TruncatedValue({
                             className="relative min-w-0 overflow-hidden font-mono"
                         >
                             {href ? (
-                                <Link href={href} className="font-mono" aria-label={isMidTruncated ? value : undefined}>
+                                <Link
+                                    href={href}
+                                    className="block min-h-6 font-mono"
+                                    aria-label={isMidTruncated ? value : undefined}
+                                >
                                     {visibleText}
                                 </Link>
                             ) : (

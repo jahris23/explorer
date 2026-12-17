@@ -38,7 +38,7 @@ const alertVariants = cva(['relative', 'mb-6', 'rounded-dk', 'border', 'border-s
         { appearance: 'outlined', class: 'border-outer-space-800', variant: 'default' },
         {
             appearance: 'outlined',
-            class: cn('border-outer-space-800 bg-dk-gray-800-dark text-dark-foreground', '[&_a]:underline'),
+            class: cn('border-dk-info/25 bg-dk-info/10 text-dark-foreground', '[&_a]:underline'),
             variant: 'info',
         },
         { appearance: 'outlined', class: 'border-dk-success-on-dark text-dk-success-on-dark', variant: 'success' },

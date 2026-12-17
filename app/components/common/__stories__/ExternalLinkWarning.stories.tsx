@@ -16,7 +16,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
     args: {
         children: (
-            <span className="text-link inline-flex items-center">
+            <span className="inline-flex items-center text-link">
                 Visit External Site
                 <ExternalLink className="ml-1.5" size={13} />
             </span>
@@ -46,7 +46,7 @@ export const WithSimpleText: Story = {
 export const WithLongURL: Story = {
     args: {
         children: (
-            <span className="text-link inline-flex items-center">
+            <span className="inline-flex items-center text-link">
                 View Transaction
                 <ExternalLink className="ml-1.5" size={13} />
             </span>
