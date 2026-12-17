@@ -68,7 +68,7 @@ export function FeatureGateTable<T extends FeatureRow>({
                             <button
                                 type="button"
                                 onClick={secondColumn.sort.onToggle}
-                                className="inline-flex items-center gap-2 border-0 bg-transparent p-0 uppercase text-white"
+                                className="-my-1 -ml-1 inline-flex min-h-6 cursor-pointer items-center gap-2 rounded-sm border-0 bg-transparent px-1 uppercase text-white hover:bg-white/10 focus-visible:bg-white/10"
                             >
                                 {secondColumn.header}
                                 <SortIndicator direction={secondColumn.sort.direction} />
@@ -152,7 +152,7 @@ const rowVariants = cva('', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: cn(
-                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[contain-intrinsic-block-size:auto_7rem] flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
+                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[content-visibility:visible] flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
                 'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:rounded-none lg:border-0 lg:border-t lg:border-dark-border lg:bg-transparent lg:p-0',
             ),
             header: 'hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',

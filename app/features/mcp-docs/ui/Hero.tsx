@@ -74,7 +74,9 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                                 )}
                             />
                             <div className="flex min-w-0 flex-col gap-0.5">
-                                <EndpointAddress display={`${host}/mcp`} value={`${origin}/mcp`} />
+                                {status.state !== EndpointState.Disabled && (
+                                    <EndpointAddress display={`${host}/mcp`} value={`${origin}/mcp`} />
+                                )}
                                 <StatusNote status={status} />
                             </div>
                         </div>

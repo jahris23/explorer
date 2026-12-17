@@ -52,10 +52,10 @@ describe('RawInput', () => {
         >);
     });
 
-    test('should focus the input on mount and hides Clear while it is empty', () => {
+    test('should preserve initial tab order and hide Clear while the input is empty', () => {
         render(<RawInput setTransactionData={vi.fn()} />);
 
-        expect(screen.getByLabelText('Inspector input')).toHaveFocus();
+        expect(screen.getByLabelText('Inspector input')).not.toHaveFocus();
         expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull();
     });
 

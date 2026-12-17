@@ -33,7 +33,7 @@ export function BaseInstructionIntentList({
                 type="button"
                 aria-expanded={open}
                 aria-controls={listId}
-                className="group flex min-h-9 w-full cursor-pointer items-start justify-between gap-3 border-0 bg-transparent p-0 text-left"
+                className="group -mx-2 -my-1 flex min-h-9 cursor-pointer items-start justify-between gap-3 rounded-sm border-0 bg-transparent px-2 py-1 text-left hover:bg-white/5 focus-visible:bg-white/5"
                 onClick={onToggle}
                 data-testid="instruction-intent-list-toggle"
             >
@@ -46,7 +46,7 @@ export function BaseInstructionIntentList({
                 <ChevronDown
                     aria-hidden
                     size={16}
-                    className="mt-0.5 shrink-0 text-outer-space-300 transition-transform duration-200 ease-in-out group-aria-expanded:rotate-180"
+                    className="mt-0.5 shrink-0 text-outer-space-300 transition-transform duration-200 ease-in-out group-hover:text-white group-aria-expanded:rotate-180"
                 />
             </button>
             <div className={revealVariants({ open })}>

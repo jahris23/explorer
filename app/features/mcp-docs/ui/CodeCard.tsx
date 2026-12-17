@@ -15,11 +15,13 @@ const CODE_CARD_COLLAPSED = 168;
 export function CodeCard({
     code,
     collapsible,
+    copyable = true,
     header,
     label,
 }: {
     code: string;
     collapsible?: boolean;
+    copyable?: boolean;
     header?: React.ReactNode;
     label?: string;
 }) {
@@ -70,18 +72,20 @@ export function CodeCard({
                         <span className="h-px flex-1" />
                     </>
                 )}
-                <button
-                    type="button"
-                    aria-label="Copy to clipboard"
-                    onClick={() => copy(code)}
-                    className={cn(
-                        'icon-action',
-                        state === 'copied' && 'text-dark-accent hover:text-dark-accent',
-                        state === 'errored' && 'text-red-500 hover:text-red-500',
-                    )}
-                >
-                    {icon}
-                </button>
+                {copyable && (
+                    <button
+                        type="button"
+                        aria-label="Copy to clipboard"
+                        onClick={() => copy(code)}
+                        className={cn(
+                            'icon-action',
+                            state === 'copied' && 'text-dark-accent hover:text-dark-accent',
+                            state === 'errored' && 'text-red-500 hover:text-red-500',
+                        )}
+                    >
+                        {icon}
+                    </button>
+                )}
             </div>
             <div className="relative">
                 <pre

@@ -26,9 +26,9 @@ export function Setup({
 
     return (
         <>
-            <BandIntro title="Pick your client, paste one line">
+            <BandIntro title={disabled ? 'Run the server first' : 'Pick your client, paste one line'}>
                 {disabled
-                    ? 'This endpoint is unavailable. Run the server first, then replace the URL in the snippet with your endpoint.'
+                    ? 'This endpoint is unavailable. Replace the example URL with your own server URL before connecting.'
                     : isRestricted
                       ? 'Pick your tool, copy the config — snippets already point at this deployment and carry an Authorization header. Replace <access-key> with the key this deployment was configured with before connecting.'
                       : 'Pick your tool, copy the config — snippets already point at this deployment. No API key needed.'}
@@ -53,7 +53,8 @@ export function Setup({
                 {isRestricted ? (active.restrictedWhere ?? active.where) : active.where}
             </p>
             <CodeCard
-                code={active.snippet(origin, isRestricted)}
+                code={active.snippet(disabled ? 'https://your-server.example' : origin, isRestricted)}
+                copyable={!disabled}
                 header={
                     <>
                         <select
