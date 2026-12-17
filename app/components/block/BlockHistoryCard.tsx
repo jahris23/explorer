@@ -54,8 +54,9 @@ import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
+import { STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
-import { STACKED_LABEL_WIDTH, TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
+import { TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 const PAGE_SIZE = 25;
 const VOTE_PROGRAM_ADDRESS = address('Vote111111111111111111111111111111111111111');
@@ -281,7 +282,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
                     <span className="mr-1 sm:mr-2">Block Transactions</span>
                     {/* `inline-block` keeps the count atomic: it wraps to the next line whole rather than
                         breaking mid-phrase when it can't sit beside the title. */}
-                    <span className="inline-block text-sm font-normal tabular-nums tracking-normal text-outer-space-300">
+                    <span className="section-count">
                         {filteredTransactions.length} {isFilterSet ? 'filtered records' : 'records'}
                     </span>
                 </>
@@ -364,8 +365,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
 
 // Domain status → badge label/variant.
 const HISTORY_STATUS = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
+    ...STATUS_BADGE,
     unavailable: { label: 'Unavailable', variant: 'warning' },
 } as const;
 
@@ -507,7 +507,7 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-start gap-x-1.5 text-dk-sm leading-6 [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                className="grid items-start gap-x-1.5 text-dk-sm leading-6"
                 style={{ gridTemplateColumns: 'auto 1fr' }}
             >
                 {entries.map(([programId, count]) => (
@@ -515,7 +515,7 @@ function BlockHistoryGridRow({
                         <span className="whitespace-nowrap text-right tabular-nums text-outer-space-300">
                             {count} ×
                         </span>
-                        <Address address={address(programId)} link wrapLabel />
+                        <Address address={address(programId)} className="text-program" link wrapLabel />
                     </React.Fragment>
                 ))}
             </div>
@@ -525,7 +525,7 @@ function BlockHistoryGridRow({
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
         <div className="flex min-w-0 flex-wrap items-center gap-1 md:gap-x-2">
-            <span className="min-w-0 has-[[data-copy-icon]]:-ml-5 md:has-[[data-copy-icon]]:ml-0">{signatureNode}</span>
+            <span className="min-w-0">{signatureNode}</span>
             <span className="inline-flex items-center gap-1 md:gap-2">
                 {badge}
                 {versionLabel}
@@ -553,7 +553,6 @@ function BlockHistoryGridRow({
             key: 'signature',
             label: 'Signature',
             mobile: <div className="pr-10">{signatureHeader}</div>,
-            mobileAlign: 'start',
         },
         {
             children: feeNode,
@@ -571,18 +570,19 @@ function BlockHistoryGridRow({
             label: 'CUs Reserved',
         },
         { children: txnCost, desktopClassName: NUMBER_CELL, key: 'cost', label: 'Cost' },
-        { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs', mobileAlign: 'start' },
+        { children: invokedNode, hideDesktop: true, key: 'programs', label: 'Programs' },
     ];
 
     return (
         <ResponsiveGridRow
             cells={cells}
             gridStyle={gridStyle}
-            mobileClassName="relative gap-1.5"
-            mobileLabelWidth={STACKED_LABEL_WIDTH}
-            desktopClassName={cn(HISTORY_GRID_GAP, TABLE_ROW_PADDING, 'leading-6')}
+            mobileClassName="relative"
+            desktopClassName={cn(HISTORY_GRID_GAP, TABLE_ROW_PADDING)}
             pinnedTopRight={
-                <span className="absolute right-2 top-2.5 text-outer-space-300 xs:right-3">#{tx.index + 1}</span>
+                <span className="absolute right-2 top-2.5 leading-6 text-outer-space-300 xs:right-3">
+                    #{tx.index + 1}
+                </span>
             }
         />
     );

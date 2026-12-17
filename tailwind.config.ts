@@ -52,12 +52,12 @@ const dkColors = {
     'gray-700-dark': themeColor('divider'),
     'gray-800-dark': themeColor('surface'),
     'gray-900-dark': themeColor('control'),
-    'primary-dark': themeColor('accent'),
+    'primary-dark': themeColor('link'),
     'primary-on-dark': themeColor('accent'),
     'success-on-dark': themeColor('success'),
     'warning-on-dark': themeColor('warning'),
     danger: themeColor('danger'),
-    info: themeColor('secondary'),
+    info: themeColor('info'),
 };
 
 const config: Config = {
@@ -142,7 +142,9 @@ const config: Config = {
                     foreground: themeColor('text'),
                     'muted-foreground': themeColor('muted'),
                 },
+                link: themeColor('link'),
                 muted: themeColor('muted'),
+                program: themeColor('program'),
                 'heavy-metal': {
                     ...neutral,
                     DEFAULT: themeColor('surface'),

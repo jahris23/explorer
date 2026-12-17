@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => import('@/app/__tests__/next-navigation'));
 describe('InstructionCardFrame', () => {
     it.each([
         { case: 'a transaction that succeeds', err: null, variant: 'success' },
-        { case: 'the instruction that fails', err: { InstructionError: [0, 'Custom'] }, variant: 'warning' },
+        { case: 'the instruction that fails', err: { InstructionError: [0, 'Custom'] }, variant: 'danger' },
         { case: 'another instruction that fails', err: { InstructionError: [1, 'Custom'] }, variant: 'dark' },
         { case: 'a transaction that fails outside an instruction', err: 'AccountInUse', variant: 'dark' },
     ])('should show a $variant badge for $case', ({ err, variant }) => {

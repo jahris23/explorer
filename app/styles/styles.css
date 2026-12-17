@@ -205,7 +205,7 @@ kbd kbd {
 }
 
 a {
-    color: var(--accent);
+    color: theme('colors.link');
     text-decoration: none;
     text-underline-offset: 3px;
 }
@@ -404,11 +404,11 @@ tr {
     }
 
     .eyebrow {
-        @apply text-xs font-medium uppercase tracking-wider text-muted;
+        @apply text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.12em] text-muted;
     }
 
     .metric {
-        @apply text-3xl font-medium tabular-nums leading-none tracking-[-0.045em] md:text-4xl md:leading-none;
+        @apply text-[2rem] font-[475] tabular-nums leading-none tracking-[-0.045em] md:text-[2.5rem];
     }
 
     .field-label {
@@ -420,7 +420,11 @@ tr {
     }
 
     .section-title {
-        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.03em] text-white md:text-xl;
+        @apply m-0 text-lg font-[550] leading-6 tracking-[-0.025em] text-white md:text-[1.3125rem] md:leading-7;
+    }
+
+    .section-count {
+        @apply inline-block text-sm font-normal tabular-nums tracking-normal text-muted;
     }
 }
 
@@ -430,7 +434,7 @@ tr {
     }
 
     .column-heading {
-        @apply bg-dark-background text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.06em] text-outer-space-300 lg:text-xs;
+        @apply bg-dark-background text-[0.6875rem] font-medium uppercase leading-4 tracking-[0.075em] text-muted lg:text-xs;
     }
 
     .table-rule {

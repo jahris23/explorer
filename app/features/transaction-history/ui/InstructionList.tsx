@@ -53,7 +53,7 @@ function InstructionLine({ instruction, count }: { instruction: InstructionSumma
     return (
         <span className="cursor-default text-dk-sm leading-5 [overflow-wrap:anywhere]">
             {count > 1 && <span className="mr-1.5 whitespace-nowrap font-mono text-outer-space-300">{count} ×</span>}
-            <span className="text-outer-space-300">
+            <span className="text-program">
                 {programId && instruction.programName === UNKNOWN_PROGRAM_NAME ? (
                     <Copyable text={programId} noun="program ID">
                         <span className="font-mono" title={programId}>

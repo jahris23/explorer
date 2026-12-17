@@ -8,17 +8,12 @@ import { Timestamp } from '@components/shared/ui/timestamp';
 import type { TokenAmount } from '@entities/token-amount';
 import { RetryButton } from '@features/transaction-history/ui/RetryButton';
 import type { ScaledUiAmountMultiplier } from '@providers/accounts/tokens';
-import { HistoryCardFooterContent } from '@shared/ui/HistoryCard';
+import { HistoryCardFooterContent, STATUS_BADGE } from '@shared/ui/HistoryCard';
 import type { PublicKey } from '@solana/web3.js';
 
 import { GridTableCard, type GridTableColumn } from '@/app/shared/ui/grid-table';
 
-export const TRANSFER_STATUS_BADGE = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
-} as const;
-
-export type TransferStatus = keyof typeof TRANSFER_STATUS_BADGE;
+export type TransferStatus = keyof typeof STATUS_BADGE;
 
 export type TokenTransferRowView = {
     key: string;
@@ -79,7 +74,7 @@ export function BaseTokenTransfersCard({
             header: 'Transaction Signature',
             mobileLabel: 'Signature',
             render: row => {
-                const badge = TRANSFER_STATUS_BADGE[row.status];
+                const badge = STATUS_BADGE[row.status];
                 return (
                     <div className="flex min-w-0 items-baseline gap-2">
                         <span className="min-w-0">

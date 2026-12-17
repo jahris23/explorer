@@ -29,7 +29,7 @@ export function BalanceDelta({
     const gain = value.gt(0);
     const amount = value.abs();
     return (
-        <Badge ui="dashkit" tone="plain" variant={gain ? 'success' : 'warning'} className="font-mono xs:text-sm">
+        <Badge ui="dashkit" tone="plain" variant={gain ? 'success' : 'danger'} className="font-mono xs:text-sm">
             {gain ? '+' : '-'}
             {isSol ? (
                 <SolBalance lamports={BigInt(amount.toFixed())} alignDecimals={alignDecimals} />

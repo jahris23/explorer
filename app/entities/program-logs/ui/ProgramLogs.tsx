@@ -84,7 +84,7 @@ function RowHeading({ index, status, title }: { index: number; status: LogRow['s
     );
 }
 
-const BADGE_VARIANT = { failed: 'warning', none: 'default', success: 'success' } as const;
+const BADGE_VARIANT = { failed: 'danger', none: 'default', success: 'success' } as const;
 
 const UNNAMED_INSTRUCTION_TITLE = 'Instruction';
 const PROGRAM_SUFFIX = ' Program';
@@ -100,10 +100,10 @@ function toTitle({ name, programName, programId }: InstructionTitle): string {
 const logTextVariants = cva('', {
     variants: {
         variant: {
+            danger: 'text-dk-danger',
             info: 'text-dk-info',
             muted: 'text-dk-gray-700',
             success: 'text-dk-success-on-dark',
-            warning: 'text-dk-warning-on-dark',
         },
     },
 });

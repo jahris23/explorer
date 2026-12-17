@@ -6,7 +6,7 @@ import { useTokenInfo } from '@entities/token-info';
 import { useCluster } from '@providers/cluster';
 import type { Address } from '@solana/kit';
 import type { PublicKey } from '@solana/web3.js';
-import { displayAddress, type TokenLabelInfo } from '@utils/tx';
+import { displayAddress, programLabel, type TokenLabelInfo } from '@utils/tx';
 import { useClusterPath } from '@utils/url';
 import { cva } from 'class-variance-authority';
 import Link from 'next/link';
@@ -129,6 +129,8 @@ export function Address({
         !nickname && !noTruncate && !wraps && 'truncate',
         wraps && 'whitespace-normal [overflow-wrap:anywhere]',
         nickname && 'block min-w-0',
+        className,
+        display !== address && programLabel(address, cluster) && 'text-program',
     );
 
     // When a nickname is set, render it and the address label as two stacked lines
@@ -145,7 +147,7 @@ export function Address({
             {nickname ? nicknameDisplay : visibleText}
         </Link>
     ) : (
-        <span className={cn(innerTextClassName, className)}>{nickname ? nicknameDisplay : visibleText}</span>
+        <span className={innerTextClassName}>{nickname ? nicknameDisplay : visibleText}</span>
     );
 
     const addressDisplay = isMidTruncateCandidate ? (

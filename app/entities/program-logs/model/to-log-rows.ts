@@ -14,7 +14,7 @@ export type LogRow = {
 type LogLine = {
     text: string;
     prefix: string;
-    style: 'muted' | 'info' | 'success' | 'warning';
+    style: 'muted' | 'info' | 'success' | 'danger';
 };
 
 export function toInstructionLogRows({
@@ -67,7 +67,7 @@ function toLogRow({
     if (runtimeError === undefined) return { lines, status: invocation ? 'success' : 'none' };
 
     return {
-        lines: [...lines, { prefix: PREFIX, style: 'warning', text: `Runtime error: ${runtimeError}` }],
+        lines: [...lines, { prefix: PREFIX, style: 'danger', text: `Runtime error: ${runtimeError}` }],
         status: 'failed',
     };
 }
@@ -118,9 +118,9 @@ function toStyledText(entry: Exclude<InvocationEntry, { kind: 'invocation' }>): 
         case 'success':
             return { style: 'success', text: 'Program returned success' };
         case 'failed':
-            return { style: 'warning', text: `Program returned error: "${entry.text}"` };
+            return { style: 'danger', text: `Program returned error: "${entry.text}"` };
         case 'error':
-            return { style: 'warning', text: toErrorText(entry.text) };
+            return { style: 'danger', text: toErrorText(entry.text) };
         case 'text':
             return { style: 'muted', text: entry.text };
     }

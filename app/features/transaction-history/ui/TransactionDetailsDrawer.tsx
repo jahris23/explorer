@@ -41,7 +41,7 @@ export function TransactionDetailsDrawer({
     blockTime: number | null | undefined;
     memos: RpcMemo[];
     statusLabel: string;
-    statusVariant: 'success' | 'warning';
+    statusVariant: 'success' | 'danger';
     rowTransaction: RowTransactionState;
 }) {
     const txPath = useClusterPath({ pathname: `/tx/${signature}` });
@@ -135,7 +135,7 @@ export function TransactionDetailsDrawer({
                         />
                     }
                 >
-                    <Link href={blockPath} className="font-mono text-sm">
+                    <Link href={blockPath} className="font-mono text-sm text-dk-info">
                         {slot.toLocaleString('en-US')}
                     </Link>
                 </CompactKeyValue>

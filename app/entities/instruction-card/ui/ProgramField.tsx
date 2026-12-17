@@ -17,7 +17,7 @@ export function ProgramField({ programId, validateProgram = false, colSpan, name
     return (
         <BaseTable.Row>
             <BaseTable.Cell>Program</BaseTable.Cell>
-            <BaseTable.Cell colSpan={colSpan}>
+            <BaseTable.Cell colSpan={colSpan} className="[&_a]:text-program">
                 {validateProgram ? (
                     <AddressWithContext pubkey={programId} validator={programValidator} align="left" wrapLabel />
                 ) : (

@@ -7,12 +7,9 @@ import type { ReactNode } from 'react';
 import { cnPrefixed } from '@/app/components/shared/utils';
 import { DATA_LIST_HEADER, DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
-import { HistoryCardFooterContent } from '@/app/shared/ui/HistoryCard';
+import { HistoryCardFooterContent, STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 
-export const STATUS_BADGE = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
-} as const;
+export { STATUS_BADGE };
 
 export type TransactionStatus = keyof typeof STATUS_BADGE;
 

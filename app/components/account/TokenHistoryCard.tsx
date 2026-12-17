@@ -43,6 +43,7 @@ import { INITIAL_TOKENS_TO_FETCH, INITIAL_VISIBLE_COUNT, LOAD_MORE_COUNT } from 
 import { Logger } from '@/app/shared/lib/logger';
 import { toKitAddress } from '@/app/shared/lib/web3js-compat';
 import { Card, CardBody, CardFooter, CardHeader, CardTitle } from '@/app/shared/ui/Card';
+import { STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 import { BaseTable } from '@/app/shared/ui/Table';
 
 const TRUNCATE_TOKEN_LENGTH = 10;
@@ -378,15 +379,7 @@ const TokenTransactionRow = React.memo(function TokenTransactionRow({
     tx: ConfirmedSignatureInfo;
     details: CacheEntry<Details> | undefined;
 }) {
-    let statusText: string;
-    let statusClass: 'success' | 'warning';
-    if (tx.err) {
-        statusClass = 'warning';
-        statusText = 'Failed';
-    } else {
-        statusClass = 'success';
-        statusText = 'Success';
-    }
+    const badge = tx.err ? STATUS_BADGE.failed : STATUS_BADGE.success;
 
     return (
         <tr key={tx.signature}>
@@ -395,8 +388,8 @@ const TokenTransactionRow = React.memo(function TokenTransactionRow({
             </td>
 
             <td>
-                <Badge ui="dashkit" variant={statusClass}>
-                    {statusText}
+                <Badge ui="dashkit" variant={badge.variant}>
+                    {badge.label}
                 </Badge>
             </td>
 
