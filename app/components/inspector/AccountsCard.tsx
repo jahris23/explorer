@@ -3,7 +3,7 @@
 // simulation:
 //   • before a run — the first row shows a small Simulate button in place of the value; every other row
 //     shows a grey dash that turns into a Simulate button on row hover;
-//   • after a run — each account shows its SOL balance delta (a grey dash if it did not change).
+//   • after a run — each account shows its SOL balance delta (zero if it did not change).
 // On mobile each account renders as its own tappable card that opens a bottom detail drawer.
 import { Address } from '@components/common/Address';
 import { BalanceDelta } from '@components/common/BalanceDelta';
@@ -324,7 +324,6 @@ function AccountFromLookupTableRow({
     );
 }
 
-// Zero delta reused for unchanged accounts after a run — BalanceDelta renders it as the "+0" badge.
 const ZERO_DELTA = new BN(0);
 
 function ChangeDash() {
@@ -461,7 +460,6 @@ function ChangeCell({
 }) {
     if (hasReliableChanges(simulation)) {
         const change = pubkey ? changeByKey.get(pubkey.toBase58()) : undefined;
-        // Unchanged accounts render a "+0" delta badge, matching the transaction details page.
         return <BalanceDelta delta={change ? change.delta : ZERO_DELTA} isSol />;
     }
 

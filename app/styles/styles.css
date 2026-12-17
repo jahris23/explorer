@@ -434,7 +434,7 @@ tr {
     }
 
     .table-rule {
-        @apply border-b border-solid border-white/40;
+        @apply border-b border-solid border-outer-space-800;
     }
 
     .row-stripe:where(:nth-child(even):not([data-section], [data-state='selected'])) {
@@ -445,13 +445,18 @@ tr {
         @apply focus-within:row-highlight [@media(hover:hover)]:hover:row-highlight;
     }
 
+    @media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (not (any-pointer: coarse)) {
+        .data-row:not(:hover, :focus-within, [data-state='selected']) .row-action {
+            opacity: 0;
+        }
+    }
+
     .data-row[data-state='selected'] {
         @apply bg-heavy-metal-800 shadow-[inset_2px_0_var(--accent)];
     }
 
     .row-highlight {
         background-color: color-mix(in srgb, var(--foreground) 7%, theme('colors.outer-space.900'));
-        box-shadow: inset 2px 0 theme('colors.outer-space.700');
     }
 }
 
@@ -464,7 +469,7 @@ tr {
 /* toggled imperatively in Address.tsx to highlight identical addresses on hover */
 @layer components {
     .address-highlight {
-        @apply box-border rounded outline outline-dashed outline-1 outline-dk-primary-dark;
+        @apply rounded bg-accent/15;
     }
 }
 

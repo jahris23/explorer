@@ -13,7 +13,7 @@ vi.mock('@providers/stats/solanaClusterStats', async importOriginal => ({
         historyMaxTps: 2000,
         perfHistory: { long: [], medium: [], short: [null, 0, 1234] },
         status: ClusterStatsStatus.Ready,
-        transactionCount: 0n,
+        transactionCount: 9007199254740993n,
     }),
 }));
 
@@ -22,13 +22,20 @@ import { lightPalette, palette } from '@/app/styles/palette';
 import { LiveTransactionStatsCard } from '../LiveTransactionStatsCard';
 
 describe('LiveTransactionStatsCard', () => {
+    it('should show the reported count without approximating it', () => {
+        render(<LiveTransactionStatsCard />);
+        expect(screen.getByText('9,007,199,254,740,993')).toBeVisible();
+    });
+
     it('should label the chart with the selected range', async () => {
         const user = userEvent.setup();
         render(<LiveTransactionStatsCard />);
 
         expect(screen.getByRole('button', { name: '30m', pressed: true })).toBeVisible();
+        const oldTooltip = showTooltip({ dataIndex: 5, raw: 1000 });
         await user.click(screen.getByRole('button', { name: '2h' }));
 
+        expect(oldTooltip).not.toBeInTheDocument();
         expect(textOf(showTooltip({ dataIndex: 5, raw: 1000 }), '.label')).toBe('1h 40m ago');
         expect(screen.getByRole('button', { pressed: true })).toHaveTextContent('2h');
         expect(Bar.mock.calls.at(-1)?.[0]).toMatchObject({ 'aria-label': 'TPS history · 2h' });

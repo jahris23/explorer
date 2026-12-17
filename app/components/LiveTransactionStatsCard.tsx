@@ -2,31 +2,18 @@
 
 import { CollapsibleSection } from '@components/shared/ui/collapsible-section';
 import { StatsNotReady } from '@components/StatsNotReady';
-import { ClusterStatsStatus, PERF_UPDATE_SEC, usePerformanceInfo } from '@providers/stats/solanaClusterStats';
+import { ClusterStatsStatus, usePerformanceInfo } from '@providers/stats/solanaClusterStats';
 import type { PerformanceInfo } from '@providers/stats/solanaPerformanceInfo';
 import { getOwn } from '@shared/lib/object';
-import {
-    BarElement,
-    CategoryScale,
-    Chart,
-    type ChartData,
-    type ChartOptions,
-    LinearScale,
-    type Plugin,
-    Tooltip,
-} from 'chart.js';
-import { renderText } from 'chart.js/helpers';
+import { BarElement, CategoryScale, Chart, type ChartData, type ChartOptions, LinearScale, Tooltip } from 'chart.js';
 import React from 'react';
 import { Bar } from 'react-chartjs-2';
-import CountUp from 'react-countup';
 
 import { Button } from '@/app/components/shared/ui/button';
 import { ExternalLink } from '@/app/components/shared/ui/external-link';
-import { useReducedMotion } from '@/app/shared/lib/use-reduced-motion';
 import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
-import { ROW_INSET } from '@/app/shared/ui/spacing';
 import type { Palette } from '@/app/styles/palette';
-import { currentPalette, usePalette } from '@/app/styles/use-palette';
+import { usePalette } from '@/app/styles/use-palette';
 
 Chart.register(BarElement, CategoryScale, LinearScale, Tooltip);
 
@@ -34,9 +21,9 @@ type Series = 'short' | 'medium' | 'long';
 type SetSeries = (series: Series) => void;
 const SERIES: Series[] = ['short', 'medium', 'long'];
 // Wider than KeyValue's default: this card and Live Cluster Stats share a row at half the page width each,
-// where the default 20% wraps "Transactions per second (TPS)" onto three lines. Both cards use it, so their
+// where the default 20% wraps "Transactions per second" onto three lines. Both cards use it, so their
 // value columns line up.
-export const STATS_LABEL_WIDTH = 'w-2/5';
+export const STATS_ROW = { className: '!px-0', labelWidth: 'w-2/5' };
 // The stats provider keeps the 30 latest bars of each series: one-minute samples as they come, then averaged by 4 and
 // by 12. So 30 bars of `minutesPerBar` span exactly the `interval` on the button.
 const BAR_COUNT = 30;
@@ -77,7 +64,8 @@ function TpsCardBody({ series, setSeries }: { series: Series; setSeries: SetSeri
 
 // Chart.js needs the computed pixel size when the canvas resizes.
 function tickFont({ chart }: { chart: Chart }) {
-    return { size: Number.parseFloat(getComputedStyle(chart.canvas).fontSize) };
+    const { fontSize, fontFamily } = getComputedStyle(chart.canvas);
+    return { family: fontFamily, size: Number.parseFloat(fontSize) };
 }
 
 const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette: Palette): ChartOptions<'bar'> => {
@@ -130,22 +118,15 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
         resizeDelay: 0,
         scales: {
             x: {
-                // No side padding: Chart.js would size it from the outermost labels and move the first bar off the edge.
-                // `TIME_SCALE_PLUGIN` starts the first label at the edge instead; the last one stays centred, with room
-                // to spare under the TPS scale.
-                afterFit: scale => {
-                    scale.paddingLeft = 0;
-                    scale.paddingRight = 0;
-                },
                 border: { display: false },
                 grid: {
                     display: false,
                 },
                 ticks: {
+                    align: 'inner',
                     autoSkip: false,
-                    // The hovered bar's own time is drawn over these by `TIME_SCALE_PLUGIN`.
                     callback(_value, index) {
-                        const step = this.chart.width < 340 ? BARS_PER_TICK * 2 : BARS_PER_TICK;
+                        const step = this.chart.width < 400 ? BARS_PER_TICK * 2 : BARS_PER_TICK;
                         return index === BAR_COUNT - 1 || index % step === 0 ? barTime(index, minutesPerBar) : '';
                     },
                     color: palette.muted,
@@ -184,8 +165,8 @@ type TpsBarChartProps = {
 function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
     const palette = usePalette();
     const { perfHistory, avgTps, historyMaxTps } = performanceInfo;
-    const averageTps = Math.round(avgTps != null ? avgTps : 0.0).toLocaleString('en-US');
-    const transactionCount = <AnimatedTransactionCount info={performanceInfo} />;
+    const averageTps = Math.round(avgTps ?? 0).toLocaleString('en-US');
+    const transactionCount = performanceInfo.transactionCount.toLocaleString('en-US');
     const { interval, minutesPerBar } = getOwn(SERIES_INFO, series);
     // A node with less history than the interval returns fewer bars; the empty slots in front keep the axis at the
     // full interval instead of stretching the bars it has across it.
@@ -195,9 +176,8 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
         [historyMaxTps, minutesPerBar, palette],
     );
 
-    // The external tooltip div is appended to document.body, outside React; without mouseout (e.g. keyboard
-    // navigation) it would otherwise linger after the chart unmounts.
-    React.useEffect(() => () => document.getElementById('chartjs-tooltip')?.remove(), []);
+    // Touch and keyboard range changes can leave the old tooltip on document.body.
+    React.useEffect(() => () => document.getElementById('chartjs-tooltip')?.remove(), [series]);
 
     const chartData: ChartData<'bar'> = {
         datasets: [
@@ -213,20 +193,19 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 hoverBorderColor: 'transparent',
             },
         ],
-        // Each bar's place on the time scale; `TIME_SCALE_PLUGIN` shows it under the hovered bar.
         labels: seriesData.map((_val, i) => barTime(i, minutesPerBar)),
     };
 
     return (
         <div className="flex grow flex-col">
-            <KeyValue label="Transaction count" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Transaction count" {...STATS_ROW}>
                 <TextValue mono={false}>{transactionCount}</TextValue>
             </KeyValue>
-            <KeyValue label="Transactions per second (TPS)" labelWidth={STATS_LABEL_WIDTH} valueClassName="text-accent">
+            <KeyValue label="Transactions per second" {...STATS_ROW} valueClassName="text-accent">
                 <TextValue mono={false}>{averageTps}</TextValue>
             </KeyValue>
 
-            <div className={`flex grow flex-col gap-3 py-3 ${ROW_INSET}`}>
+            <div className="flex grow flex-col gap-3 py-3">
                 <div className="flex w-full items-center justify-between gap-3">
                     <span className="text-sm text-outer-space-300">TPS history</span>
 
@@ -255,7 +234,6 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                         className="absolute inset-0 text-xs"
                         data={chartData}
                         options={chartOptions}
-                        plugins={[TIME_SCALE_PLUGIN]}
                     />
                 </div>
 
@@ -271,64 +249,12 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                     })}
                 </ol>
 
-                <p className="m-0 text-sm text-outer-space-300">
-                    Transaction confirmation stats are available on{' '}
-                    <ExternalLink href="https://www.validators.app">validators.app</ExternalLink> and{' '}
-                    <ExternalLink href="https://solscan.io">solscan.io</ExternalLink>
+                <p className="m-0 text-dk-sm text-muted">
+                    Confirmation stats on <ExternalLink href="https://www.validators.app">validators.app</ExternalLink>{' '}
+                    and <ExternalLink href="https://solscan.io">solscan.io</ExternalLink>
                 </p>
             </div>
         </div>
-    );
-}
-
-function AnimatedTransactionCount({ info }: { info: PerformanceInfo }) {
-    const reducedMotion = useReducedMotion();
-    const txCountRef = React.useRef(0);
-    const countUpRef = React.useRef({ lastUpdate: 0, period: 0, start: 0 });
-    const countUp = countUpRef.current;
-
-    const { transactionCount, avgTps } = info;
-    const txCount = Number(transactionCount);
-
-    // Skip the running count-up animation under reduced motion — render the settled value directly.
-    if (reducedMotion) return <>{txCount.toLocaleString('en-US')}</>;
-
-    // Track last tx count to reset count up options
-    if (txCount !== txCountRef.current) {
-        if (countUp.lastUpdate > 0) {
-            // Since we overshoot below, calculate the elapsed value
-            // and start from there.
-            const elapsed = Date.now() - countUp.lastUpdate;
-            const elapsedPeriods = elapsed / (PERF_UPDATE_SEC * 1000);
-            countUp.start = Math.floor(countUp.start + elapsedPeriods * countUp.period);
-
-            // if counter gets ahead of actual count, just hold for a bit
-            // until txCount catches up (this will sometimes happen when a tab is
-            // sent to the background and/or connection drops)
-            countUp.period = Math.max(txCount - countUp.start, 1);
-        } else {
-            // Since this is the first tx count value, estimate the previous
-            // tx count in order to have a starting point for our animation
-            countUp.period = PERF_UPDATE_SEC * (avgTps != null ? avgTps : 0.0);
-            countUp.start = txCount - countUp.period;
-        }
-        countUp.lastUpdate = Date.now();
-        txCountRef.current = txCount;
-    }
-
-    // Overshoot the target tx count in case the next update is delayed
-    const COUNT_PERIODS = 3;
-    const countUpEnd = countUp.start + COUNT_PERIODS * countUp.period;
-    return (
-        <CountUp
-            start={countUp.start}
-            end={countUpEnd}
-            duration={PERF_UPDATE_SEC * COUNT_PERIODS}
-            delay={0}
-            useEasing={false}
-            preserveValue={true}
-            separator=","
-        />
     );
 }
 
@@ -336,57 +262,6 @@ function AnimatedTransactionCount({ info }: { info: PerformanceInfo }) {
 function padStart<T>(series: T[], length: number): (T | undefined)[] {
     return [...Array<undefined>(Math.max(0, length - series.length)).fill(undefined), ...series.slice(-length)];
 }
-
-/**
- * Two touches to the time scale Chart.js cannot express per label.
- *
- * 1. The first label starts at the first bar's left edge, in line with the text above and below the chart; centred
- *    under a bar at the canvas edge it would be cut.
- * 2. The hovered bar's time is written under it over the regular ticks: the labels it covers are cleared
- *    first, and the canvas is transparent, so the card shows through instead of a painted patch. The ticks themselves
- *    never change, so neither does the layout.
- */
-const TIME_SCALE_PLUGIN: Plugin<'bar'> = {
-    afterDraw(chart) {
-        const index = chart.getActiveElements()[0]?.index;
-        const scale = chart.scales['x'];
-        const text = index === undefined ? undefined : chart.data.labels?.at(index);
-        const item = index === undefined ? undefined : scale?.getLabelItems().at(index);
-        if (!scale || !item || typeof text !== 'string') return;
-
-        const { ctx } = chart;
-        ctx.save();
-        ctx.font = item.font.string;
-        const textWidth = ctx.measureText(text).width;
-        const [x] = item.options.translation ?? [0, 0];
-        const { textAlign } = item.options;
-        const textLeft = textAlign === 'left' ? x : textAlign === 'right' ? x - textWidth : x - textWidth / 2;
-        // Kept whole on the canvas: under a bar at either edge the time would otherwise be cut.
-        const left = Math.min(Math.max(textLeft, 0), chart.width - textWidth);
-        const [, y] = item.options.translation ?? [0, 0];
-        ctx.clearRect(left - HOVERED_TIME_GAP, scale.top, textWidth + 2 * HOVERED_TIME_GAP, scale.height);
-        renderText(ctx, text, 0, item.textOffset, item.font, {
-            ...item.options,
-            color: currentPalette().text,
-            textAlign: 'left',
-            translation: [left, y],
-        });
-        ctx.restore();
-    },
-    // The scale draws from the label items it caches, so moving the first one here moves the drawn label.
-    beforeDraw(chart) {
-        const scale = chart.scales['x'];
-        const first = scale?.getLabelItems()[0];
-        if (!scale || !first) return;
-        const [, y] = first.options.translation ?? [0, 0];
-        first.options.translation = [scale.left, y];
-        first.options.textAlign = 'left';
-    },
-    id: 'timeScale',
-};
-
-// Clear space either side of the hovered time, so a covered tick never shows a sliver against it.
-const HOVERED_TIME_GAP = 4;
 
 function formatTps(value: number) {
     return `${value.toLocaleString('en-US')} TPS`;

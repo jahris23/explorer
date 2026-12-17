@@ -55,7 +55,7 @@ import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
-import { STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
+import { STACKED_LABEL_WIDTH, TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 const PAGE_SIZE = 25;
 const VOTE_PROGRAM_ADDRESS = address('Vote111111111111111111111111111111111111111');
@@ -484,7 +484,7 @@ function BlockHistoryGridRow({
           ? HISTORY_STATUS.failed
           : HISTORY_STATUS.success;
     const badge = (
-        <Badge ui="dashkit" tone="dot" variant={status.variant} className="min-w-[3.75rem]">
+        <Badge ui="dashkit" tone="dot" variant={status.variant} className="md:min-w-[3.75rem]">
             {status.label}
         </Badge>
     );
@@ -507,7 +507,7 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-baseline gap-x-1.5 gap-y-0.5 text-dk-sm leading-[1.125rem] [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                className="grid items-start gap-x-1.5 text-dk-sm leading-6 [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
                 style={{ gridTemplateColumns: 'auto 1fr' }}
             >
                 {entries.map(([programId, count]) => (
@@ -524,9 +524,9 @@ function BlockHistoryGridRow({
     // Signature with the Result badge to its right. On desktop the invoked programs stack beneath it
     // (`signatureBlock`); on mobile they move to their own labelled "Programs" field.
     const signatureHeader = (
-        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+        <div className="flex min-w-0 flex-wrap items-center gap-1 md:gap-x-2">
             <span className="min-w-0 has-[[data-copy-icon]]:-ml-5 md:has-[[data-copy-icon]]:ml-0">{signatureNode}</span>
-            <span className="inline-flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 md:gap-2">
                 {badge}
                 {versionLabel}
             </span>
@@ -546,13 +546,14 @@ function BlockHistoryGridRow({
             desktop: (
                 <>
                     {signatureHeader}
-                    <div className="mt-1 lg:pl-5">{invokedNode}</div>
+                    <div className="lg:pl-5">{invokedNode}</div>
                 </>
             ),
             desktopClassName: 'min-w-0',
             key: 'signature',
             label: 'Signature',
             mobile: <div className="pr-10">{signatureHeader}</div>,
+            mobileAlign: 'start',
         },
         {
             children: feeNode,
@@ -579,7 +580,7 @@ function BlockHistoryGridRow({
             gridStyle={gridStyle}
             mobileClassName="relative gap-1.5"
             mobileLabelWidth={STACKED_LABEL_WIDTH}
-            desktopClassName={HISTORY_GRID_GAP}
+            desktopClassName={cn(HISTORY_GRID_GAP, TABLE_ROW_PADDING, 'leading-6')}
             pinnedTopRight={
                 <span className="absolute right-2 top-2.5 text-outer-space-300 xs:right-3">#{tx.index + 1}</span>
             }

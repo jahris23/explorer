@@ -397,9 +397,6 @@ importers:
       react-content-loader:
         specifier: 7.1.1
         version: 7.1.1(react@19.2.8)
-      react-countup:
-        specifier: 6.4.0
-        version: 6.4.0(@babel/core@7.29.7)(@types/babel__core@7.20.5)(react@19.2.8)(rollup@4.64.3)
       react-day-picker:
         specifier: ^10.0.1
         version: 10.0.1(@types/react@19.2.14)(react@19.2.8)
@@ -3907,19 +3904,6 @@ packages:
   '@radix-ui/rect@1.1.1':
     resolution: {integrity: sha512-HPwpGIzkl28mWyZqG52jiqDJ12waP11Pa1lGoiyUkIEuMLBP0oeK/C89esbXrxsky5we7dfd8U58nm0SgAWpVw==}
 
-  '@rollup/plugin-babel@6.0.3':
-    resolution: {integrity: sha512-fKImZKppa1A/gX73eg4JGo+8kQr/q1HBQaCGKECZ0v4YBBv3lFqi14+7xyApECzvkLTHCifx+7ntcrvtBIRcpg==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      '@babel/core': ^7.0.0
-      '@types/babel__core': ^7.1.9
-      rollup: ^1.20.0||^2.0.0||^3.0.0
-    peerDependenciesMeta:
-      '@types/babel__core':
-        optional: true
-      rollup:
-        optional: true
-
   '@rollup/plugin-commonjs@28.0.1':
     resolution: {integrity: sha512-+tNWdlWKbpB3WgBN7ijjYkq9X5uhjmcvyjEght4NmH5fAU++zfQzAJ6wumLS+dNcvwEZhKx2Z+skY8m7v0wGSA==}
     engines: {node: '>=16.0.0 || 14 >= 14.17'}
@@ -6818,9 +6802,6 @@ packages:
     resolution: {integrity: sha512-tJtZBBHA6vjIAaF6EnIaq6laBBP9aq/Y3ouVJjEfoHbRBcHBAHYcMh/w8LDrk2PvIMMq8gmopa5D4V8RmbrxGw==}
     engines: {node: '>= 0.10'}
 
-  countup.js@2.6.2:
-    resolution: {integrity: sha512-PRvoilkebwr1MKaRAllyJl2cD7mgunGZWXLaSFL+YqHXlJpjLX7SHTWonRfIx2xg1Xf7SPbo92bOOonSIomRYQ==}
-
   create-ecdh@4.0.4:
     resolution: {integrity: sha512-mf+TCx8wWc9VpuxfP2ht0iSISLZnt0JgWlrOKZiNqyUZWnjIaCIVNQArMHnCZKfEYRg6IM7A+NeJoN8gf/Ws0A==}
 
@@ -9461,11 +9442,6 @@ packages:
     engines: {node: '>=10'}
     peerDependencies:
       react: '>=16.0.0'
-
-  react-countup@6.4.0:
-    resolution: {integrity: sha512-7vvz0IIcDwWdd1JDzDB3z+9wSWL5Cf7pqwMPUXnIe66M3UXZyMWrvTp1p96wpPgg8/v4Gvf8YLvJoO+34G0GMA==}
-    peerDependencies:
-      react: '>= 16.3.0'
 
   react-day-picker@10.0.1:
     resolution: {integrity: sha512-eNh6BlwcYInWaJtRv18mXQ06Ys/H6rdTZAnTaSdOYJuTpwP1JMCHNd1FDRadA+gbeinq+psdULN5Xnowy9mV8w==}
@@ -13512,17 +13488,6 @@ snapshots:
 
   '@radix-ui/rect@1.1.1': {}
 
-  '@rollup/plugin-babel@6.0.3(@babel/core@7.29.7)(@types/babel__core@7.20.5)(rollup@4.64.3)':
-    dependencies:
-      '@babel/core': 7.29.7
-      '@babel/helper-module-imports': 7.25.9
-      '@rollup/pluginutils': 5.3.0(rollup@4.64.3)
-    optionalDependencies:
-      '@types/babel__core': 7.20.5
-      rollup: 4.64.3
-    transitivePeerDependencies:
-      - supports-color
-
   '@rollup/plugin-commonjs@28.0.1(rollup@4.64.3)':
     dependencies:
       '@rollup/pluginutils': 5.4.0(rollup@4.64.3)
@@ -16752,8 +16717,6 @@ snapshots:
     dependencies:
       object-assign: 4.1.1
       vary: 1.1.2
-
-  countup.js@2.6.2: {}
 
   create-ecdh@4.0.4:
     dependencies:
@@ -20221,17 +20184,6 @@ snapshots:
   react-content-loader@7.1.1(react@19.2.8):
     dependencies:
       react: 19.2.8
-
-  react-countup@6.4.0(@babel/core@7.29.7)(@types/babel__core@7.20.5)(react@19.2.8)(rollup@4.64.3):
-    dependencies:
-      '@rollup/plugin-babel': 6.0.3(@babel/core@7.29.7)(@types/babel__core@7.20.5)(rollup@4.64.3)
-      countup.js: 2.6.2
-      react: 19.2.8
-    transitivePeerDependencies:
-      - '@babel/core'
-      - '@types/babel__core'
-      - rollup
-      - supports-color
 
   react-day-picker@10.0.1(@types/react@19.2.14)(react@19.2.8):
     dependencies:

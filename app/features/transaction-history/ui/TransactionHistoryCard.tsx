@@ -25,7 +25,7 @@ import { ChevronRight } from 'react-feather';
 import { useBreakpoint } from '@/app/shared/lib/use-breakpoint';
 import { useVisibility } from '@/app/shared/lib/visibility';
 import { DataListRow } from '@/app/shared/ui/DataListCard';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 import { isGtfaDisabled } from '../lib/gtfa-disabled-addresses';
 import { previewMemos } from '../lib/preview-memos';
@@ -157,7 +157,7 @@ function TransactionRow({
 
     const signatureLink = <Signature signature={signature} link className="whitespace-nowrap" />;
     const statusBadge = (
-        <Badge ui="dashkit" tone="dot" variant={badge.variant} className="min-w-[4rem] shrink-0">
+        <Badge ui="dashkit" tone="dot" variant={badge.variant} className="shrink-0 lg:min-w-[4rem]">
             {badge.label}
         </Badge>
     );
@@ -176,17 +176,17 @@ function TransactionRow({
                 onClick={!isLg ? handleRowClick : undefined}
                 className="cursor-pointer lg:cursor-auto lg:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]"
             >
-                <div role="cell" className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
+                <div role="cell" className={cn('flex flex-col text-sm lg:hidden', TABLE_ROW_PADDING)}>
                     <MobileField label="Signature">
-                        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                            <span className="-ml-5 min-w-0">{signatureLink}</span>
+                        <div className="flex w-full min-w-0 flex-wrap items-center gap-0.5 xs:gap-x-2">
+                            <span className="-ml-5 min-w-0 text-dk-sm xs:text-sm">{signatureLink}</span>
                             {statusBadge}
                             <button
                                 type="button"
                                 ref={triggerRef}
                                 aria-label="Open transaction details"
                                 aria-haspopup="dialog"
-                                className="icon-action ml-auto"
+                                className="icon-action -mr-2 ml-auto xs:mr-0"
                                 onClick={openDrawer}
                             >
                                 <ChevronRight size={14} aria-hidden />
@@ -216,25 +216,29 @@ function TransactionRow({
                     <MobileField label="Programs">{programsBlock}</MobileField>
                 </div>
 
-                <div className={cn('hidden items-baseline gap-4 lg:grid', ROW_PADDING, historyGridCols(hasTimeColumn))}>
+                <div
+                    className={cn(
+                        'hidden items-start gap-4 lg:grid',
+                        TABLE_ROW_PADDING,
+                        historyGridCols(hasTimeColumn),
+                    )}
+                >
                     <div role="cell" className="min-w-0">
                         <div className="flex min-w-0 items-center gap-2">
                             <span className="min-w-0 text-sm">{signatureLink}</span>
                             {statusBadge}
                         </div>
-                        <div className="ml-5 mt-1.5">{programsBlock}</div>
+                        <div className="ml-5 mt-1">{programsBlock}</div>
                     </div>
 
                     {hasTimeColumn && (
-                        <div role="cell" className="min-w-0">
+                        <div role="cell" className="min-w-0 pt-0.5">
                             <TimeWithMemos blockTime={blockTime} memos={memos} />
                         </div>
                     )}
 
-                    <div role="cell">
-                        <span className="text-sm">
-                            <Slot slot={slot} link />
-                        </span>
+                    <div role="cell" className="text-sm leading-6">
+                        <Slot slot={slot} link />
                     </div>
 
                     {isLg && (

@@ -31,7 +31,7 @@ type InstructionListProps = {
 export function InstructionList({ instructions }: InstructionListProps) {
     const summarized = summarizeInstructions(instructions);
     return (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-0.5">
             {summarized.map(({ instruction, count }, i) => (
                 <InstructionLine key={i} instruction={instruction} count={count} />
             ))}

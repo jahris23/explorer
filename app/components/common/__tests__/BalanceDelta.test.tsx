@@ -7,7 +7,15 @@ import { BalanceDelta } from '../BalanceDelta';
 describe('BalanceDelta', () => {
     it('should keep zero visible without highlighting it as a change', () => {
         render(<BalanceDelta delta={new BigNumber(0)} isSol />);
-        expect(screen.getByText('+0')).not.toHaveAttribute('data-slot', 'badge');
+        expect(screen.getByText('0')).not.toHaveAttribute('data-slot', 'badge');
+    });
+
+    it('should keep the SOL unit and precision when lining up changes', () => {
+        const { rerender } = render(<BalanceDelta delta={new BigNumber(0)} isSol alignDecimals />);
+        expect(screen.getByText('◎0')).toBeVisible();
+
+        rerender(<BalanceDelta delta={new BigNumber(-1)} isSol alignDecimals />);
+        expect(screen.getByText('-')).toHaveTextContent('-◎0.000000001');
     });
 
     it.each([

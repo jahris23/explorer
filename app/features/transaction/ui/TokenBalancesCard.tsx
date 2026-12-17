@@ -14,7 +14,7 @@ import type { SignatureProps } from '@utils/index';
 import { getAmountMultiplier, useScaledUiAmountMultiplier } from '@/app/providers/accounts/tokens';
 import { useCluster } from '@/app/providers/cluster';
 import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 import { BALANCE_COLUMNS, BALANCE_INDEX, BALANCE_ROW, BalanceHeader } from './BalanceHeader';
 
@@ -123,7 +123,7 @@ function TokenBalanceRow({
                 role="row"
                 className={cn(
                     'grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-sm sm:grid-cols-[auto_minmax(0,1fr)_48%] lg:items-center',
-                    ROW_PADDING,
+                    TABLE_ROW_PADDING,
                     BALANCE_COLUMNS,
                 )}
             >

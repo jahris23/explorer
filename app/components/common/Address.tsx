@@ -202,7 +202,7 @@ export function Address({
                     <button
                         type="button"
                         ref={editBtnRef}
-                        className="icon-action ms-0.5"
+                        className="icon-action row-action ms-0.5"
                         onClick={e => {
                             e.stopPropagation();
                             setEditor('open');

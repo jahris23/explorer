@@ -17,7 +17,7 @@ import { ChevronDown } from 'react-feather';
 
 import { useBreakpoint } from '@/app/shared/lib/use-breakpoint';
 import { DataListCard, DataListRow } from '@/app/shared/ui/DataListCard';
-import { ROW_PADDING } from '@/app/shared/ui/spacing';
+import { ROW_PADDING, TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
 import { AccountBadges } from './AccountBadges';
 import { AccountDetailDrawer } from './AccountDetailDrawer';
@@ -81,8 +81,8 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                 <div
                     role="row"
                     className={cn(
-                        'relative flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid',
-                        ROW_PADDING,
+                        'relative flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid lg:leading-6',
+                        TABLE_ROW_PADDING,
                         BALANCE_COLUMNS,
                     )}
                     onClick={handleRowClick}
@@ -117,7 +117,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                     <div className="ml-auto flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right lg:contents lg:[&>*]:justify-self-end">
                         <span role="cell">
                             <span className="sr-only lg:hidden">Change </span>
-                            <BalanceDelta delta={delta} isSol />
+                            <BalanceDelta delta={delta} isSol alignDecimals={isDesktop} />
                         </span>
                         <span role="cell">
                             <span className="sr-only lg:hidden">Balance </span>
