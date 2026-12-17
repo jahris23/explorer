@@ -2,7 +2,7 @@
 
 import { Epoch } from '@components/common/Epoch';
 import { Slot } from '@components/common/Slot';
-import { LiveTransactionStatsCard, STATS_LABEL_WIDTH } from '@components/LiveTransactionStatsCard';
+import { LiveTransactionStatsCard, STATS_ROW } from '@components/LiveTransactionStatsCard';
 import { CollapsibleSection } from '@components/shared/ui/collapsible-section';
 import { StatsNotReady } from '@components/StatsNotReady';
 import { AlpenglowCard } from '@features/alpenglow';
@@ -30,6 +30,7 @@ export default function Page() {
     return (
         <StatsProvider>
             <PageContainer className="flex flex-col gap-section pb-14 pt-section">
+                <h1 className="sr-only">Solana Explorer dashboard</h1>
                 <StakingSection />
 
                 <div className="grid gap-x-6 gap-y-section md:grid-cols-2">
@@ -57,7 +58,12 @@ function StatsCardBody() {
     }, [setActive, cluster]);
 
     return (
-        <CollapsibleSection title="Live Cluster Stats" collapsible={false} fill>
+        <CollapsibleSection
+            title="Live Cluster Stats"
+            collapsible={false}
+            fill
+            className="min-h-[25rem] sm:min-h-[20.5rem]"
+        >
             <ClusterStatsRows />
         </CollapsibleSection>
     );
@@ -81,34 +87,36 @@ function ClusterStatsRows() {
 
     return (
         <>
-            <KeyValue label="Slot" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Slot" {...STATS_ROW}>
                 <Slot slot={absoluteSlot} link />
             </KeyValue>
             {blockHeight !== undefined && (
-                <KeyValue label="Block height" labelWidth={STATS_LABEL_WIDTH}>
+                <KeyValue label="Block height" {...STATS_ROW}>
                     <Slot slot={blockHeight} />
                 </KeyValue>
             )}
-            {blockTime && (
-                <KeyValue label="Cluster time" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Cluster time" {...STATS_ROW}>
+                {blockTime ? (
                     <Timestamp unixTimestamp={Math.floor(blockTime / 1000)} />
-                </KeyValue>
-            )}
-            {msPerSlot_1min !== undefined && (
-                <KeyValue label="Slot time (1min average)" labelWidth={STATS_LABEL_WIDTH}>
-                    <TextValue mono={false}>{msPerSlot_1min}ms</TextValue>
-                </KeyValue>
-            )}
-            <KeyValue label="Slot time (1hr average)" labelWidth={STATS_LABEL_WIDTH}>
-                <TextValue mono={false}>{msPerSlot_1h}ms</TextValue>
+                ) : (
+                    <span className="text-muted">—</span>
+                )}
             </KeyValue>
-            <KeyValue label="Epoch" labelWidth={STATS_LABEL_WIDTH}>
+            {msPerSlot_1min !== undefined && (
+                <KeyValue label="Slot time (1 min avg.)" {...STATS_ROW}>
+                    <TextValue mono={false}>{msPerSlot_1min}&nbsp;ms</TextValue>
+                </KeyValue>
+            )}
+            <KeyValue label="Slot time (1 hr avg.)" {...STATS_ROW}>
+                <TextValue mono={false}>{msPerSlot_1h}&nbsp;ms</TextValue>
+            </KeyValue>
+            <KeyValue label="Epoch" {...STATS_ROW}>
                 <Epoch epoch={epochInfo.epoch} link />
             </KeyValue>
-            <KeyValue label="Epoch progress" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Epoch progress" {...STATS_ROW}>
                 <TextValue mono={false}>{epochProgress}</TextValue>
             </KeyValue>
-            <KeyValue label="Epoch time remaining (approx.)" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Epoch time remaining" {...STATS_ROW}>
                 <TextValue mono={false}>~{epochTimeRemaining}</TextValue>
             </KeyValue>
         </>

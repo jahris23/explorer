@@ -101,17 +101,18 @@ export function BaseNavigationTabs({
 
     const tabBar = (
         <NavigationTabsContext.Provider value={contextValue}>
-            <div ref={tablistRef} role="tablist" className={cn('inline-flex w-full gap-5 overflow-hidden', className)}>
-                {visibleTabs.map(tab => (
-                    <TabLink
-                        key={tab.path}
-                        path={tab.path}
-                        title={tab.title}
-                        disabled={disabledPaths.has(tab.path)}
-                        disabledHint={disabledHint}
-                    />
-                ))}
-
+            <div ref={tablistRef} className={cn('inline-flex w-full gap-5 overflow-hidden', className)}>
+                <div role="tablist" className="contents">
+                    {visibleTabs.map(tab => (
+                        <TabLink
+                            key={tab.path}
+                            path={tab.path}
+                            title={tab.title}
+                            disabled={disabledPaths.has(tab.path)}
+                            disabledHint={disabledHint}
+                        />
+                    ))}
+                </div>
                 {measuring && allTabs.length > 0 && (
                     <div ref={moreMeasureRef} aria-hidden="true">
                         <MobileMoreDropdown tabs={[]} />

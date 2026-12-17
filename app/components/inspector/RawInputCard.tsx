@@ -132,10 +132,6 @@ export function RawInput({
     }, [currentSearchParams, router, currentPathname, setTransactionData]);
 
     React.useEffect(() => {
-        rawInput.current?.focus({ preventScroll: true });
-    }, []);
-
-    React.useEffect(() => {
         const input = rawInput.current;
         if (input && value) {
             input.value = value;

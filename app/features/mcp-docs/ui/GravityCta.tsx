@@ -111,7 +111,7 @@ export function GravityCta({
     }, [fieldRef]);
 
     useEffect(() => {
-        if (reduced) return;
+        if (reduced || window.matchMedia('(hover: none)').matches) return;
         const wrap = wrapRef.current;
         const canvas = canvasRef.current;
         const link = linkRef.current;

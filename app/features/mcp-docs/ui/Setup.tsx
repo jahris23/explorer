@@ -11,17 +11,27 @@ import { BandIntro } from './NumberedBand';
 
 const MCP_README = 'https://github.com/solana-foundation/explorer/blob/master/app/mcp/README.md';
 
-export function Setup({ isRestricted, origin }: { isRestricted: boolean; origin: string }) {
+export function Setup({
+    disabled,
+    isRestricted,
+    origin,
+}: {
+    disabled?: boolean;
+    isRestricted: boolean;
+    origin: string;
+}) {
     const [client, setClient] = useState(SETUP_CLIENTS[0]?.id);
     const active = SETUP_CLIENTS.find(candidate => candidate.id === client) ?? SETUP_CLIENTS[0];
     if (!active) return undefined;
 
     return (
         <>
-            <BandIntro title="Pick your client, paste one line">
-                {isRestricted
-                    ? 'Pick your tool, copy the config — snippets already point at this deployment and carry an Authorization header. Replace <access-key> with the key this deployment was configured with before connecting.'
-                    : 'Pick your tool, copy the config — snippets already point at this deployment. No API key needed.'}
+            <BandIntro title={disabled ? 'Run the server first' : 'Pick your client, paste one line'}>
+                {disabled
+                    ? 'This endpoint is unavailable. Replace the example URL with your own server URL before connecting.'
+                    : isRestricted
+                      ? 'Pick your tool, copy the config — snippets already point at this deployment and carry an Authorization header. Replace <access-key> with the key this deployment was configured with before connecting.'
+                      : 'Pick your tool, copy the config — snippets already point at this deployment. No API key needed.'}
             </BandIntro>
             {isRestricted && (
                 <p className="m-0 flex w-full flex-wrap items-baseline gap-x-1.5 gap-y-1 rounded-lg border border-solid border-amber-400/20 bg-amber-400/10 px-4 py-3 text-sm leading-5 text-amber-200">
@@ -43,8 +53,27 @@ export function Setup({ isRestricted, origin }: { isRestricted: boolean; origin:
                 {isRestricted ? (active.restrictedWhere ?? active.where) : active.where}
             </p>
             <CodeCard
-                code={active.snippet(origin, isRestricted)}
-                header={<CardTabs items={SETUP_CLIENTS} onChange={setClient} value={active.id} />}
+                code={active.snippet(disabled ? 'https://your-server.example' : origin, isRestricted)}
+                copyable={!disabled}
+                header={
+                    <>
+                        <select
+                            aria-label="MCP client"
+                            value={active.id}
+                            onChange={event => setClient(event.target.value)}
+                            className="h-10 min-w-0 flex-1 border-0 bg-transparent text-sm text-white sm:hidden"
+                        >
+                            {SETUP_CLIENTS.map(item => (
+                                <option key={item.id} value={item.id} className="bg-dark-background">
+                                    {item.label}
+                                </option>
+                            ))}
+                        </select>
+                        <div className="hidden min-w-0 flex-1 sm:flex">
+                            <CardTabs items={SETUP_CLIENTS} onChange={setClient} value={active.id} />
+                        </div>
+                    </>
+                }
             />
             <p className="m-0 flex w-full items-start gap-2.5 text-sm leading-5 text-heavy-metal-300">
                 <Check size={14} aria-hidden className="mt-1 shrink-0 text-dark-accent" />

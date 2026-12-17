@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from '@components/shared/utils';
-import { useHotkeys } from '@mantine/hooks';
+import { useHotkeys, useMediaQuery } from '@mantine/hooks';
 import * as PopoverPrimitive from '@radix-ui/react-popover';
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList } from 'cmdk';
 import React, { useCallback, useRef } from 'react';
@@ -43,6 +43,7 @@ export function BaseSearch({
     onFilterChange,
     onSelect,
 }: BaseSearchProps) {
+    const wide = useMediaQuery('(min-width: 1200px)');
     const inputRef = useRef<HTMLInputElement>(null);
     const hasValue = value.length > 0;
     const hasResults = filteredResults.some(g => g.options.length > 0);
@@ -107,14 +108,15 @@ export function BaseSearch({
                             <Command.Input
                                 ref={inputRef}
                                 aria-keyshortcuts="/ Control+k Meta+k"
-                                autoFocus
                                 className={cn(
                                     'w-full min-w-0 flex-1',
                                     'border-none bg-transparent outline-none',
                                     'text-base text-white placeholder:text-muted sm:text-sm',
                                     'overflow-hidden',
                                 )}
-                                placeholder="Search for tokens, validators, programs, and accounts"
+                                placeholder={
+                                    wide ? 'Search for tokens, validators, programs, and accounts' : 'Search Solana'
+                                }
                                 value={value}
                                 onBlur={() => onOpenChange(false)}
                                 onFocus={() => {

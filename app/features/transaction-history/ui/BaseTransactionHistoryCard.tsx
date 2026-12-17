@@ -60,16 +60,19 @@ export function BaseTransactionHistoryCard({
 
     const header = !isEmpty ? (
         <div
+            role="row"
             className={cnPrefixed(
                 DATA_LIST_HEADER,
                 historyGridCols(hasTimeColumn),
                 'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 lg:grid',
             )}
         >
-            <div>Transaction Signature</div>
-            {hasTimeColumn && <div>{hasMemos ? 'Time / Memo' : 'Time'}</div>}
-            <div>Block</div>
-            <div className="text-right">Size (bytes)</div>
+            <div role="columnheader">Transaction Signature</div>
+            {hasTimeColumn && <div role="columnheader">{hasMemos ? 'Time / Memo' : 'Time'}</div>}
+            <div role="columnheader">Block</div>
+            <div role="columnheader" className="text-right">
+                Size (bytes)
+            </div>
         </div>
     ) : undefined;
 

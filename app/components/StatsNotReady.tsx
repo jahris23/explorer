@@ -42,7 +42,10 @@ export function StatsNotReady({ error }: { error: boolean }) {
     }
 
     return (
-        <div className="flex items-center justify-center gap-2 p-6 text-sm text-outer-space-300">
+        <div
+            role="status"
+            className="flex h-full flex-1 items-center justify-center gap-2 p-6 text-sm text-outer-space-300"
+        >
             <span className="spinner-grow spinner-grow-sm shrink-0" />
             Loading
         </div>

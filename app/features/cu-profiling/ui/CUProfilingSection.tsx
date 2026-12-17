@@ -37,5 +37,5 @@ export function CUProfilingSection({ signature }: SignatureProps) {
 
     if (instructionsForCU.length === 0) return undefined;
 
-    return <BaseCUProfilingCard instructions={instructionsForCU} unitsConsumed={unitsConsumed} />;
+    return <BaseCUProfilingCard linkInstructions instructions={instructionsForCU} unitsConsumed={unitsConsumed} />;
 }

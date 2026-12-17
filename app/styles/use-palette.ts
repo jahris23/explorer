@@ -10,7 +10,7 @@ function subscribe(redraw: () => void) {
     return () => observer.disconnect();
 }
 
-export function currentPalette() {
+function currentPalette() {
     return document.documentElement.dataset['theme'] === 'light' ? lightPalette : palette;
 }
 

@@ -77,7 +77,7 @@ export function CardTabs({
 }
 
 const tabVariants = cva(
-    'flex shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-solid bg-transparent px-0 transition-colors',
+    'flex shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-solid bg-transparent px-0 transition-colors hover:bg-white/5 hover:text-white focus-visible:-outline-offset-2',
     {
         compoundVariants: [
             { active: true, class: 'border-dark-accent text-dark-accent', look: 'mono' },

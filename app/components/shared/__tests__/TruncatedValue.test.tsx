@@ -9,8 +9,8 @@ describe('TruncatedValue', () => {
         const { container } = render(<TruncatedValue value={value} noun="signature" href={`/tx/${value}`} />);
 
         // eslint-disable-next-line testing-library/no-node-access -- the overflow rule belongs to the unlabelled wrapper.
-        expect(container.firstElementChild).toHaveClass('overflow-x-clip');
+        expect(container.firstElementChild).toHaveClass('overflow-clip', '[overflow-clip-margin:6px]');
         expect(screen.getByRole('link', { name: value })).toHaveTextContent('KM5m2…717er');
-        expect(screen.getByRole('button', { name: 'Copy signature' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Copy signature' })).toHaveClass('icon-action');
     });
 });

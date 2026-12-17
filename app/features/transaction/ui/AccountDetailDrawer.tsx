@@ -19,9 +19,10 @@ type Props = {
     message: ParsedMessage;
     onOpenChange: (open: boolean) => void;
     open: boolean;
+    triggerRef?: React.RefObject<HTMLElement | null>;
 };
 
-export function AccountDetailDrawer({ account, index, message, onOpenChange, open }: Props) {
+export function AccountDetailDrawer({ account, index, message, onOpenChange, open, triggerRef }: Props) {
     const pubkey = account.pubkey;
     const address = pubkey.toBase58();
     const nickname = useNickname(address);
@@ -79,6 +80,7 @@ export function AccountDetailDrawer({ account, index, message, onOpenChange, ope
     return (
         <>
             <Drawer
+                triggerRef={triggerRef}
                 open={open}
                 onOpenChange={handleOpenChange}
                 onEscapeKeyDown={handleEscapeKeyDown}

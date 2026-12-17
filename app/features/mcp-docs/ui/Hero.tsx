@@ -43,7 +43,7 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                         </p>
 
                         <GravityCta
-                            href="#setup"
+                            href={status.state === EndpointState.Disabled ? MCP_README : '#setup'}
                             fieldRef={fieldRef}
                             className="text-base"
                             desktopScope="heroDesktop"
@@ -52,7 +52,9 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                             zoneTop={1 / 3}
                             zoneBottom={2 / 3}
                         >
-                            Give your agent the context
+                            {status.state === EndpointState.Disabled
+                                ? 'How to run Explorer MCP'
+                                : 'Give your agent the context'}
                         </GravityCta>
                     </div>
 
@@ -72,7 +74,9 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                                 )}
                             />
                             <div className="flex min-w-0 flex-col gap-0.5">
-                                <EndpointAddress display={`${host}/mcp`} value={`${origin}/mcp`} />
+                                {status.state !== EndpointState.Disabled && (
+                                    <EndpointAddress display={`${host}/mcp`} value={`${origin}/mcp`} />
+                                )}
                                 <StatusNote status={status} />
                             </div>
                         </div>
@@ -170,8 +174,7 @@ function EndpointAddress({ display, value }: { display: string; value: string })
                 aria-label="Copy endpoint to clipboard"
                 onClick={() => copy(value)}
                 className={cn(
-                    'ml-1 inline-flex size-5 cursor-pointer items-center justify-center rounded border-0 bg-transparent p-0 align-middle',
-                    'text-heavy-metal-500 hover:bg-dark-border hover:text-dark-foreground',
+                    'icon-action ml-1 align-middle',
                     state === 'copied' && 'text-dark-accent hover:text-dark-accent',
                     state === 'errored' && 'text-red-500 hover:text-red-500',
                 )}

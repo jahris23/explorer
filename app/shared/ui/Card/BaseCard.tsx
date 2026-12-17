@@ -39,7 +39,7 @@ const cardVariants = cva(['relative flex min-w-0 flex-col break-words'], {
         variant: {
             default: '',
             narrow: '',
-            section: 'border-0 border-t border-solid border-white/40 bg-dark-background',
+            section: 'border-0 border-t border-solid border-outer-space-800 bg-dark-background',
             table: 'border-0 bg-dark-background',
             tight: '',
         },
