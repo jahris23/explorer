@@ -186,7 +186,7 @@ const cellVariants = cva('min-w-0', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: '',
-            header: 'items-center whitespace-nowrap py-2.5 text-xs uppercase tracking-wider text-outer-space-300',
+            header: 'column-heading items-center whitespace-nowrap py-2.5',
         },
     },
 });

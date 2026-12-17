@@ -8,6 +8,9 @@ import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
 
 import type { AlpenglowUpgrade } from '../lib/genesis-cert';
 
+// Align with the stats above, which share the page width and a 1.5rem gap on desktop.
+const STATS_ROW = { className: '!px-0', labelWidth: 'w-2/5 md:w-[calc((100%-1.5rem)/5)]' };
+
 const ALPENGLOW_UPGRADE_URL = 'https://solana.com/upgrades/alpenglow';
 
 export function BaseAlpenglowCard({ cluster, upgrade }: { cluster: Cluster; upgrade: AlpenglowUpgrade }) {
@@ -23,7 +26,7 @@ export function BaseAlpenglowCard({ cluster, upgrade }: { cluster: Cluster; upgr
             collapsible={false}
             fill
         >
-            <KeyValue label="Consensus">
+            <KeyValue {...STATS_ROW} label="Consensus">
                 {upgrade.kind === 'migrated' ? (
                     <TextValue mono={false}>Alpenglow</TextValue>
                 ) : (
@@ -32,10 +35,10 @@ export function BaseAlpenglowCard({ cluster, upgrade }: { cluster: Cluster; upgr
             </KeyValue>
             {upgrade.kind === 'migrated' && (
                 <>
-                    <KeyValue label="Genesis slot">
+                    <KeyValue {...STATS_ROW} label="Genesis slot">
                         <Slot slot={upgrade.cert.slot} link />
                     </KeyValue>
-                    <KeyValue label="Certified block">
+                    <KeyValue {...STATS_ROW} label="Certified block">
                         <Copyable text={upgrade.cert.blockId}>
                             <TextValue>{upgrade.cert.blockId}</TextValue>
                         </Copyable>

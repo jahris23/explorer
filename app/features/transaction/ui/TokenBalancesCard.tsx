@@ -122,7 +122,7 @@ function TokenBalanceRow({
             <div
                 role="row"
                 className={cn(
-                    'grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-sm sm:grid-cols-[auto_minmax(0,1fr)_48%] lg:items-center',
+                    'grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-sm leading-6 sm:grid-cols-[auto_minmax(0,1fr)_48%] lg:items-center',
                     TABLE_ROW_PADDING,
                     BALANCE_COLUMNS,
                 )}

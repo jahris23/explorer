@@ -9,7 +9,7 @@ const pageTitleVariants = cva('page-title', {
     defaultVariants: { size: 'default' },
     variants: {
         size: {
-            default: 'text-2xl md:text-[2rem]',
+            default: 'text-[1.75rem] md:text-[2.25rem]',
             sm: 'text-xl md:text-2xl',
         },
     },

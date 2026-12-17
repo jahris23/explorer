@@ -126,10 +126,7 @@ function StatsFigure({ value, total, children }: { value: bigint; total: bigint;
     return (
         <div className="flex flex-col gap-2 py-4 tabular-nums">
             <div className="metric">
-                {displayLamports(value)}{' '}
-                <span className="text-base font-normal tracking-normal text-outer-space-300">
-                    / {displayLamports(total)}
-                </span>
+                {displayLamports(value)} <span className="section-count text-base">/ {displayLamports(total)}</span>
             </div>
             {children && <div className="text-sm">{children}</div>}
         </div>

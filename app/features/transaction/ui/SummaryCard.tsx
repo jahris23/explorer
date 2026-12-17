@@ -230,7 +230,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             label: 'Status',
             value: (
                 <>
-                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3">
+                    <Badge ui="dashkit" tone="dot" variant={statusClass} className="-ml-3 min-h-6">
                         {statusText}
                     </Badge>
                     {loadingDetails && !info.result.err && (
@@ -256,7 +256,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
                     )}
                 </>
             ),
-            valueClassName: 'flex-wrap items-center gap-x-3 gap-y-2',
+            valueClassName: 'flex-wrap items-center gap-x-3 gap-y-1',
         },
         { label: 'Confirmation', value: <TextValue mono={false}>{statusFinality}</TextValue> },
         {

@@ -5,8 +5,8 @@ import { HelpCircle } from 'react-feather';
 import { Button } from '@/app/components/shared/ui/button';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/app/components/shared/ui/tooltip';
 import { DATA_LIST_HEADER, DataListRow } from '@/app/shared/ui/DataListCard';
-import { KeyValue, LABEL_WIDTH } from '@/app/shared/ui/key-value';
-import { ROW_INSET, ROW_PADDING } from '@/app/shared/ui/spacing';
+import { KeyValue } from '@/app/shared/ui/key-value';
+import { ROW_INSET, ROW_PADDING, STACKED_LABEL_WIDTH } from '@/app/shared/ui/spacing';
 
 export const BLOCK_GRID_HEADER = cnPrefixed(
     DATA_LIST_HEADER,
@@ -54,26 +54,6 @@ export function GridHeaderRow({
     );
 }
 
-// Stacked, labelled key/value field for the block cards' mobile layouts: the shared KeyValue in its
-// flat (padding-less) form so the cards line up with every other detail row.
-export function LabeledField({
-    label,
-    labelWidth = LABEL_WIDTH,
-    children,
-    align = 'baseline',
-}: {
-    label: string;
-    labelWidth?: string | undefined;
-    children: React.ReactNode;
-    align?: 'baseline' | 'center' | 'start' | undefined;
-}) {
-    return (
-        <KeyValue label={label} labelWidth={labelWidth} density="flat" divider={false} align={align}>
-            {children}
-        </KeyValue>
-    );
-}
-
 // Percentage of `part` within `whole`, formatted to `digits` decimals. Guards the empty-block case
 // (`whole === 0`, e.g. a block with no processed transactions/instructions) so it reads "0.00%" rather
 // than "NaN%".
@@ -89,7 +69,7 @@ export function CountWithPercent({ count, percent }: { count: React.ReactNode; p
         <>
             {count}
             {/* Non-breaking space, not a plain " ", so the gap survives the flex value column in the mobile
-                LabeledField (flexbox strips a whitespace-only node between children). */}
+                KeyValue (flexbox strips a whitespace-only node between children). */}
             <span className="text-outer-space-300 md:inline-block md:min-w-20">&nbsp;({percent})</span>
         </>
     );
@@ -103,8 +83,6 @@ export type ResponsiveCell = {
     children?: React.ReactNode;
     mobile?: React.ReactNode;
     desktop?: React.ReactNode;
-    // Mobile field alignment (see LabeledField); defaults to 'baseline'.
-    mobileAlign?: 'baseline' | 'center' | 'start';
     // Extra classes on the desktop grid cell, e.g. 'text-right', 'min-w-0', 'tabular-nums'.
     desktopClassName?: string;
     // Drop the cell from one layout: a desktop-only column (pinned/first cell) or a mobile-only field
@@ -122,7 +100,6 @@ export function ResponsiveGridRow({
     gridStyle,
     pinnedTopRight,
     mobileClassName,
-    mobileLabelWidth,
     desktopClassName,
 }: {
     cells: ResponsiveCell[];
@@ -130,7 +107,6 @@ export function ResponsiveGridRow({
     // Absolutely-positioned element in the mobile card corner (e.g. the transaction index).
     pinnedTopRight?: React.ReactNode;
     mobileClassName?: string;
-    mobileLabelWidth?: string;
     desktopClassName?: string;
 }) {
     return (
@@ -142,21 +118,27 @@ export function ResponsiveGridRow({
                 {pinnedTopRight}
                 {cells
                     .filter(cell => !cell.hideMobile)
-                    .map(cell => (
-                        <LabeledField
+                    .map((cell, index) => (
+                        <KeyValue
                             key={cell.key}
                             label={cell.label}
-                            labelWidth={mobileLabelWidth}
-                            align={cell.mobileAlign}
+                            density="flat"
+                            divider={false}
+                            labelWidth={STACKED_LABEL_WIDTH}
+                            valueClassName={index === 0 ? 'has-[[data-copy-icon]]:-ml-5' : undefined}
                         >
                             {cell.mobile ?? cell.children}
-                        </LabeledField>
+                        </KeyValue>
                     ))}
             </div>
 
             <div
                 style={gridStyle}
-                className={cnPrefixed('hidden items-start gap-5 md:grid', `${ROW_INSET} py-3`, desktopClassName)}
+                className={cnPrefixed(
+                    'hidden items-start gap-5 leading-6 md:grid',
+                    `${ROW_INSET} py-3`,
+                    desktopClassName,
+                )}
             >
                 {cells
                     .filter(cell => !cell.hideDesktop)

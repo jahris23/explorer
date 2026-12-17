@@ -81,7 +81,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                 <div
                     role="row"
                     className={cn(
-                        'relative flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid lg:leading-6',
+                        'relative flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm leading-6 lg:grid',
                         TABLE_ROW_PADDING,
                         BALANCE_COLUMNS,
                     )}
@@ -114,7 +114,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                             <AccountBadges index={index} message={message} pubkey={pubkey} account={account} />
                         </span>
                     </div>
-                    <div className="ml-auto flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right lg:contents lg:[&>*]:justify-self-end">
+                    <div className="ml-auto flex shrink-0 flex-col items-end whitespace-nowrap text-right lg:contents lg:[&>*]:justify-self-end">
                         <span role="cell">
                             <span className="sr-only lg:hidden">Change </span>
                             <BalanceDelta delta={delta} isSol alignDecimals={isDesktop} />

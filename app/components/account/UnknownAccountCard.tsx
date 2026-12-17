@@ -24,7 +24,7 @@ export function UnknownAccountCard({ account }: { account: Account }) {
                 account.lamports === 0 ? (
                     <AccountNofFound account={account} />
                 ) : (
-                    <span className="text-base font-medium">
+                    <span className="font-medium">
                         <SolBalance lamports={account.lamports} />
                     </span>
                 ),

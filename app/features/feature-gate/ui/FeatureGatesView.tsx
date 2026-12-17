@@ -150,7 +150,7 @@ function SectionTitle({ children, count }: { children: ReactNode; count: number 
     return (
         <>
             <span className="mr-2">{children}</span>
-            <span className="inline-block text-sm font-normal text-outer-space-300">{count} records</span>
+            <span className="section-count">{count} records</span>
         </>
     );
 }
