@@ -178,7 +178,7 @@ function ProgramRow({
     const successRate = showSuccessRate ? percentOf(successes, txFreq, 0) : undefined;
     const cells: ResponsiveCell[] = [
         {
-            children: <Address address={programId} link wrapLabel />,
+            children: <Address address={programId} className="text-program" link wrapLabel />,
             desktopClassName: 'min-w-0',
             key: 'program',
             label: 'Program',

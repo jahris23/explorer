@@ -16,7 +16,7 @@ const meta: Meta = {
             canvas: { sourceState: 'none' },
             description: {
                 component:
-                    'Use mint for actions, focus and live data. Pair status colors with words. Switch the canvas background to check both themes.',
+                    'Teal links, blue slots and epochs, violet programs. Mint highlights focus and live data. Pair status colors with labels.',
             },
         },
     },
@@ -78,7 +78,13 @@ export const Controls: Story = {
                 Success
             </Badge>
             <Badge ui="dashkit" tone="dot" variant="warning">
+                Unavailable
+            </Badge>
+            <Badge ui="dashkit" tone="dot" variant="danger">
                 Failed
+            </Badge>
+            <Badge ui="dashkit" variant="info">
+                Info
             </Badge>
             <Input className="max-w-56" aria-label="Slot" placeholder="Slot" />
             <Input className="max-w-56" aria-label="Invalid slot" aria-invalid defaultValue="-1" />

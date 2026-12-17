@@ -13,6 +13,12 @@ import { Address } from '../Address';
 const PUBKEY = gen.publicKey(1);
 
 describe('Address wrapLabel', () => {
+    test('should distinguish known programs from other linked addresses', () => {
+        renderAddress({ pubkey: PublicKey.default, wrapLabel: true });
+
+        expect(screen.getByRole('link', { name: 'System Program' })).toHaveClass('text-program');
+    });
+
     // `noTruncate` also drops mid-truncation, so this case tells the two props apart.
     test('should still mid-truncate a raw address', () => {
         const address = PUBKEY.toBase58();

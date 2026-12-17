@@ -54,6 +54,7 @@ import { invariant } from '@/app/shared/lib/invariant';
 import { isSortDirection } from '@/app/shared/lib/sort-direction';
 import { DataListCard } from '@/app/shared/ui/DataListCard';
 import { DataState } from '@/app/shared/ui/DataState';
+import { STATUS_BADGE } from '@/app/shared/ui/HistoryCard';
 import { SortIndicator } from '@/app/shared/ui/SortIndicator';
 import { TABLE_ROW_PADDING } from '@/app/shared/ui/spacing';
 
@@ -364,8 +365,7 @@ export function BlockHistoryCard({ block, epoch }: { block: BlockData; epoch: bi
 
 // Domain status → badge label/variant.
 const HISTORY_STATUS = {
-    failed: { label: 'Failed', variant: 'warning' },
-    success: { label: 'Success', variant: 'success' },
+    ...STATUS_BADGE,
     unavailable: { label: 'Unavailable', variant: 'warning' },
 } as const;
 
@@ -507,7 +507,7 @@ function BlockHistoryGridRow({
             // Two-column grid so the "N ×" counters share one right-aligned column and the program names
             // line up in the next. Inline grid template so the Storybook JIT can't purge it.
             <div
-                className="grid items-start gap-x-1.5 text-dk-sm leading-6 [&_a:focus-visible]:text-dark-accent-hover [&_a:hover]:text-dark-accent-hover [&_a]:text-muted"
+                className="grid items-start gap-x-1.5 text-dk-sm leading-6"
                 style={{ gridTemplateColumns: 'auto 1fr' }}
             >
                 {entries.map(([programId, count]) => (
@@ -515,7 +515,7 @@ function BlockHistoryGridRow({
                         <span className="whitespace-nowrap text-right tabular-nums text-outer-space-300">
                             {count} ×
                         </span>
-                        <Address address={address(programId)} link wrapLabel />
+                        <Address address={address(programId)} className="text-program" link wrapLabel />
                     </React.Fragment>
                 ))}
             </div>

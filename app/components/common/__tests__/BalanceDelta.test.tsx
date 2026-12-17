@@ -20,7 +20,7 @@ describe('BalanceDelta', () => {
 
     it.each([
         [1, '+1', 'success'],
-        [-1, '-1', 'warning'],
+        [-1, '-1', 'danger'],
     ] as const)('should show the sign and direction of %i', (delta, text, tone) => {
         render(<BalanceDelta delta={new BigNumber(delta)} />);
         expect(screen.getByText(text)).toHaveAttribute('data-variant', tone);

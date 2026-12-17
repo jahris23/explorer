@@ -196,16 +196,13 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
         );
     })();
 
-    let statusClass: 'success' | 'warning' = 'success';
-    let statusText = 'Success';
+    const statusClass = info.result.err ? 'danger' : 'success';
+    const statusText = info.result.err ? 'Error' : 'Success';
     let statusFinality = 'Finalized (MAX Confirmations)';
     let errorReason = undefined;
     let errorLink = undefined;
 
     if (info.result.err) {
-        statusClass = 'warning';
-        statusText = 'Error';
-
         const err = getTransactionErrorReason(info, transaction);
         errorReason = err.errorReason;
         if (err.errorLink !== undefined) {

@@ -6,6 +6,7 @@ import { Bar } from 'react-chartjs-2';
 
 import { Logger } from '@/app/shared/lib/logger';
 import { baseCardVariants, CardBody } from '@/app/shared/ui/Card';
+import { categoryColors } from '@/app/styles/palette';
 import { usePalette } from '@/app/styles/use-palette';
 
 import { formatTooltipTitle, toInstructionCUDisplay } from '../lib/instruction-display';
@@ -219,8 +220,11 @@ export function BaseCUProfilingCard({
     const peak = Math.max(0, ...instructionsWithDisplay.map(item => item.displayCU));
     const peakIndex = peak > 0 ? instructionsWithDisplay.findIndex(item => item.displayCU === peak) : -1;
     const colors = useMemo(() => {
-        const neutral = [palette.series, palette.text, palette.muted];
-        return instructionsWithDisplay.map((_, i) => (i === peakIndex ? palette.accent : neutral[i % neutral.length]));
+        const categories = categoryColors(palette);
+        let category = 0;
+        return instructionsWithDisplay.map((_, i) =>
+            i === peakIndex ? palette.accent : categories[category++ % categories.length],
+        );
     }, [instructionsWithDisplay, palette, peakIndex]);
 
     const totalDisplayCU = useMemo(

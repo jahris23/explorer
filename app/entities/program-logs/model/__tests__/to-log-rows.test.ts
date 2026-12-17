@@ -27,7 +27,7 @@ describe('toInstructionLogRows', () => {
         const [row] = toRows({ lines: errorLogs, programAddresses: [VOTING] });
 
         expect(row?.status).toBe('failed');
-        expect(row?.lines.filter(line => line.style === 'warning').map(line => line.text)).toEqual([
+        expect(row?.lines.filter(line => line.style === 'danger').map(line => line.text)).toEqual([
             'Program returned error: "custom program error: 0x0"',
             'Program returned error: "custom program error: 0x0"',
         ]);
@@ -55,7 +55,7 @@ describe('toInstructionLogRows', () => {
 
         expect(rows.map(row => row.status)).toEqual(['none', 'success', 'failed']);
         expect(rows[2]?.lines).toEqual([
-            { prefix: '> ', style: 'warning', text: 'Runtime error: insufficient funds for instruction' },
+            { prefix: '> ', style: 'danger', text: 'Runtime error: insufficient funds for instruction' },
         ]);
     });
 
@@ -82,7 +82,7 @@ describe('toInstructionLogRows', () => {
             lines: [
                 {
                     prefix: '> ',
-                    style: 'warning',
+                    style: 'danger',
                     text: 'Program returned error: "exceeded CUs meter at BPF instruction"',
                 },
             ],
@@ -111,7 +111,7 @@ describe('toInstructionLogRows', () => {
             expect(rows).toEqual([
                 {
                     lines: [
-                        { prefix: '> ', style: 'warning', text: 'Runtime error: invalid account data for instruction' },
+                        { prefix: '> ', style: 'danger', text: 'Runtime error: invalid account data for instruction' },
                     ],
                     status: 'failed',
                 },

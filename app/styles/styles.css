@@ -205,7 +205,7 @@ kbd kbd {
 }
 
 a {
-    color: var(--accent);
+    color: theme('colors.link');
     text-decoration: none;
     text-underline-offset: 3px;
 }

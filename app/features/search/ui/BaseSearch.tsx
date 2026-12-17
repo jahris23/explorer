@@ -114,9 +114,7 @@ export function BaseSearch({
                                     'text-base text-white placeholder:text-muted sm:text-sm',
                                     'overflow-hidden',
                                 )}
-                                placeholder={
-                                    wide ? 'Search for tokens, validators, programs, and accounts' : 'Search Solana'
-                                }
+                                placeholder={wide ? 'Search tokens, accounts, programs' : 'Search Solana'}
                                 value={value}
                                 onBlur={() => onOpenChange(false)}
                                 onFocus={() => {

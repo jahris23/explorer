@@ -56,7 +56,7 @@ const buttonVariants = cva(buttonBase, {
             ui: 'tw',
             variant: 'ghost',
         },
-        { class: 'border-0 bg-transparent text-accent underline-offset-4 hover:underline', ui: 'tw', variant: 'link' },
+        { class: 'border-0 bg-transparent text-link underline-offset-4 hover:underline', ui: 'tw', variant: 'link' },
         {
             class: 'border border-outer-space-700 bg-transparent text-dark-foreground hover:border-neutral-500 hover:bg-heavy-metal-800 active:bg-neutral-800 data-[state=open]:border-accent data-[state=open]:bg-heavy-metal-800',
             ui: 'tw',
