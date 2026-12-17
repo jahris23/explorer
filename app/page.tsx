@@ -30,6 +30,7 @@ export default function Page() {
     return (
         <StatsProvider>
             <PageContainer className="flex flex-col gap-section pb-14 pt-section">
+                <h1 className="sr-only">Solana Explorer dashboard</h1>
                 <StakingSection />
 
                 <div className="grid gap-x-6 gap-y-section md:grid-cols-2">
@@ -57,7 +58,12 @@ function StatsCardBody() {
     }, [setActive, cluster]);
 
     return (
-        <CollapsibleSection title="Live Cluster Stats" collapsible={false} fill>
+        <CollapsibleSection
+            title="Live Cluster Stats"
+            collapsible={false}
+            fill
+            className="min-h-[25rem] sm:min-h-[20.5rem]"
+        >
             <ClusterStatsRows />
         </CollapsibleSection>
     );
@@ -89,11 +95,13 @@ function ClusterStatsRows() {
                     <Slot slot={blockHeight} />
                 </KeyValue>
             )}
-            {blockTime && (
-                <KeyValue label="Cluster time" labelWidth={STATS_LABEL_WIDTH}>
+            <KeyValue label="Cluster time" labelWidth={STATS_LABEL_WIDTH}>
+                {blockTime ? (
                     <Timestamp unixTimestamp={Math.floor(blockTime / 1000)} />
-                </KeyValue>
-            )}
+                ) : (
+                    <span className="text-muted">—</span>
+                )}
+            </KeyValue>
             {msPerSlot_1min !== undefined && (
                 <KeyValue label="Slot time (1min average)" labelWidth={STATS_LABEL_WIDTH}>
                     <TextValue mono={false}>{msPerSlot_1min}ms</TextValue>

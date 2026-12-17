@@ -36,7 +36,7 @@ export function useScrollSpy({
                 el = el.offsetParent as HTMLElement | null;
             }
             window.scrollTo({
-                behavior: 'smooth',
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
                 top: naturalTop - offset - SCROLL_OFFSET,
             });
         },

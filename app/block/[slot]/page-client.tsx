@@ -1,12 +1,17 @@
 'use client';
 
-import { BlockHistoryCard } from '@components/block/BlockHistoryCard';
+import { LoadingCard } from '@components/common/LoadingCard';
 import { useBlock, useFetchBlock } from '@providers/block';
 import { useCluster, useEpochSchedule } from '@providers/cluster';
 import { ClusterStatus } from '@utils/cluster';
 import { getEpochForSlot } from '@utils/epoch-schedule';
+import dynamic from 'next/dynamic';
 import { notFound } from 'next/navigation';
 import React from 'react';
+
+const BlockHistoryCard = dynamic(() => import('@components/block/BlockHistoryCard').then(m => m.BlockHistoryCard), {
+    loading: () => <LoadingCard message="Loading transactions" />,
+});
 
 type Props = Readonly<{ params: { slot: string } }>;
 

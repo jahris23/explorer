@@ -49,6 +49,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
 }: TransactionAccountRowProps) {
     const [expandedState, setExpandedState] = useState<DetailsState>('unmounted');
     const expanded = expandedState === 'open';
+    const triggerRef = React.useRef<HTMLButtonElement>(null);
     const [drawerOpen, setDrawerOpen] = useState(false);
     // Mount the mobile drawer only once the row is first tapped — otherwise every account row mounts a
     // closed drawer up front.
@@ -78,15 +79,27 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
         <>
             <DataListRow className={BALANCE_ROW}>
                 <div
+                    role="row"
                     className={cn(
-                        'flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid',
+                        'relative flex min-h-9 cursor-pointer flex-wrap items-start gap-2 text-sm lg:grid',
                         ROW_PADDING,
                         BALANCE_COLUMNS,
                     )}
                     onClick={handleRowClick}
                 >
-                    <div className={BALANCE_INDEX}>{index + 1}</div>
-                    <div className="min-w-[6rem] flex-1 lg:min-w-0">
+                    <div role="cell" className={BALANCE_INDEX}>
+                        {index + 1}
+                        {!isDesktop && (
+                            <button
+                                type="button"
+                                ref={triggerRef}
+                                aria-label={`Open account ${index + 1} details`}
+                                aria-haspopup="dialog"
+                                className="absolute inset-0 z-[1] w-full cursor-pointer border-0 bg-transparent p-0 focus-visible:-outline-offset-2"
+                            />
+                        )}
+                    </div>
+                    <div role="cell" className="min-w-[6rem] flex-1 lg:min-w-0">
                         <div className="min-w-0" onClick={e => isDesktop && e.stopPropagation()}>
                             <Address
                                 className={!isDesktop ? 'text-dk-primary-dark' : ''}
@@ -102,15 +115,21 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
                         </span>
                     </div>
                     <div className="ml-auto flex shrink-0 flex-col items-end gap-0.5 whitespace-nowrap text-right lg:contents lg:[&>*]:justify-self-end">
-                        <BalanceDelta delta={delta} isSol />
-                        <SolBalance lamports={post} alignDecimals={isDesktop} />
+                        <span role="cell">
+                            <span className="sr-only lg:hidden">Change </span>
+                            <BalanceDelta delta={delta} isSol />
+                        </span>
+                        <span role="cell">
+                            <span className="sr-only lg:hidden">Balance </span>
+                            <SolBalance lamports={post} alignDecimals={isDesktop} />
+                        </span>
                     </div>
 
-                    <div className="hidden shrink-0 items-center lg:flex landscape:flex">
+                    <div role="cell" className="hidden shrink-0 items-center lg:flex landscape:flex">
                         <Button
                             aria-expanded={expanded}
                             aria-label={expanded ? 'Collapse account details' : 'Expand account details'}
-                            className="!h-5 !w-5 [&_svg]:size-4"
+                            className="-mx-0.5 !size-6 [&_svg]:size-4"
                             onClick={e => {
                                 e.stopPropagation();
                                 toggleExpanded();
@@ -131,6 +150,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
 
                 {/* Desktop-only animated reveal; the shared flat layout stacks the KeyValue detail rows. */}
                 <div
+                    inert={!expanded}
                     className={cn(
                         'hidden lg:grid landscape:grid',
                         'transition-[grid-template-rows,opacity] duration-200 ease-in-out',
@@ -147,6 +167,7 @@ const TransactionAccountRow = React.memo(function TransactionAccountRow({
 
             {drawerMounted && (
                 <AccountDetailDrawer
+                    triggerRef={triggerRef}
                     account={account}
                     index={index}
                     message={message}
@@ -232,7 +253,7 @@ export function AccountsCard({ signature }: SignatureProps) {
             className="mb-6"
             footer={footer}
             stickyHeader
-            header={<BalanceHeader label="Account" />}
+            header={<BalanceHeader label="Account" details />}
         >
             {accountRows}
         </DataListCard>

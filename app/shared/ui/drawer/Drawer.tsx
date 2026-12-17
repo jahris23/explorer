@@ -18,6 +18,7 @@ const DRAWER_Z_INDEX = 1201;
 
 export type DrawerProps = {
     open: boolean;
+    triggerRef?: React.RefObject<HTMLElement | null> | undefined;
     onOpenChange: (open: boolean) => void;
     header?: React.ReactNode;
     footer?: React.ReactNode;
@@ -28,6 +29,7 @@ export type DrawerProps = {
 
 export function Drawer({
     open,
+    triggerRef,
     onOpenChange,
     header,
     footer,
@@ -57,6 +59,12 @@ export function Drawer({
                         // instead so screen readers announce it and Tab still starts from the top.
                         e.preventDefault();
                         surfaceRef.current?.focus();
+                    }}
+                    onCloseAutoFocus={event => {
+                        // Controlled drawers have no Radix trigger to restore.
+                        if (!triggerRef?.current) return;
+                        event.preventDefault();
+                        triggerRef.current.focus({ preventScroll: true });
                     }}
                     {...(onEscapeKeyDown !== undefined && { onEscapeKeyDown })}
                     className={cn(

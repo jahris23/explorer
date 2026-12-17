@@ -19,6 +19,16 @@ beforeEach(() => vi.clearAllMocks());
 
 describe('BaseCUProfilingCard', () => {
     describe('legend', () => {
+        it('should link reported costs to their original instructions', () => {
+            render(
+                <BaseCUProfilingCard linkInstructions instructions={transferAndComputeBudget()} unitsConsumed={255} />,
+            );
+            expect(screen.getByText('Highest reported · #2 · 150 CU')).toBeInTheDocument();
+            expect(screen.getByRole('link', { name: '#2 Set Compute Unit Price: 150' })).toHaveAttribute(
+                'href',
+                '#ix-2',
+            );
+        });
         it('should label each instruction with its resolved name', () => {
             render(<BaseCUProfilingCard instructions={transferAndComputeBudget()} unitsConsumed={405} />);
 
@@ -130,7 +140,7 @@ describe('BaseCUProfilingCard', () => {
             const swatch = showTooltip().tooltip.querySelector<HTMLElement>('.cu-tooltip-swatch');
 
             expect(datasets()[0]?.backgroundColor).toBe(palette.series);
-            expect(datasets()[1]?.backgroundColor).toBe(palette.text);
+            expect(datasets()[1]?.backgroundColor).toBe(palette.accent);
             expect(swatch).toHaveStyle({ backgroundColor: palette.series });
         });
 

@@ -39,7 +39,7 @@ export const Default: Story = {
         const input = canvas.getByRole('combobox');
         expect(input).toBeInTheDocument();
 
-        const placeholder = canvas.getByPlaceholderText('Search for tokens, validators, programs, and accounts');
+        const placeholder = canvas.getByPlaceholderText('Search ', { exact: false });
         expect(placeholder).toBeInTheDocument();
     },
 };

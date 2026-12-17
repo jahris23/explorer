@@ -18,7 +18,9 @@ import { FetchStatus } from '@providers/cache';
 import { getOwn } from '@shared/lib/object';
 import { address as toAddress } from '@solana/kit';
 import { displayTimestampUtc } from '@utils/date';
+import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ChevronRight } from 'react-feather';
 
 import { useBreakpoint } from '@/app/shared/lib/use-breakpoint';
 import { useVisibility } from '@/app/shared/lib/visibility';
@@ -41,7 +43,10 @@ import { ProgramsBlock } from './InstructionList';
 import { HiddenMemoCount, MemoPreview } from './MemoPreview';
 import { RawDataSizeField } from './RawDataSizeField';
 import { TimeWithMemos } from './TimeWithMemos';
-import { TransactionDetailsDrawer } from './TransactionDetailsDrawer';
+
+const TransactionDetailsDrawer = dynamic(() =>
+    import('./TransactionDetailsDrawer').then(m => m.TransactionDetailsDrawer),
+);
 
 export function TransactionHistoryCard({ address }: { address: string }) {
     const historyAddress = useMemo(() => toAddress(address), [address]);
@@ -131,6 +136,7 @@ function TransactionRow({
     const memoPreview = previewMemos(memos);
     const { isVisible, ref } = useVisibility<HTMLDivElement>(true);
     const rowTransaction = useResolvedRowTransaction(signature, isVisible);
+    const triggerRef = useRef<HTMLButtonElement>(null);
     const [drawerOpen, setDrawerOpen] = useState(false);
     // Mount the mobile drawer only once the row is first tapped, so the page does not mount a closed
     // drawer for every row up front.
@@ -158,22 +164,33 @@ function TransactionRow({
 
     const handleRowClick = (e: React.MouseEvent) => {
         // Skip the drawer when the user actually clicked a real link/button in the row.
-        if (e.target instanceof HTMLElement && e.target.closest('a, button')) return;
+        if (e.target instanceof Element && e.target.closest('a, button')) return;
         if (!isLg) openDrawer();
     };
 
     return (
         <>
             <DataListRow
+                role="row"
                 ref={ref}
                 onClick={!isLg ? handleRowClick : undefined}
                 className="cursor-pointer lg:cursor-auto lg:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]"
             >
-                <div className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
+                <div role="cell" className={cn('flex flex-col text-sm lg:hidden', ROW_PADDING)}>
                     <MobileField label="Signature">
                         <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                             <span className="-ml-5 min-w-0">{signatureLink}</span>
                             {statusBadge}
+                            <button
+                                type="button"
+                                ref={triggerRef}
+                                aria-label="Open transaction details"
+                                aria-haspopup="dialog"
+                                className="icon-action ml-auto"
+                                onClick={openDrawer}
+                            >
+                                <ChevronRight size={14} aria-hidden />
+                            </button>
                         </div>
                     </MobileField>
                     {blockTime ? (
@@ -200,7 +217,7 @@ function TransactionRow({
                 </div>
 
                 <div className={cn('hidden items-baseline gap-4 lg:grid', ROW_PADDING, historyGridCols(hasTimeColumn))}>
-                    <div className="min-w-0">
+                    <div role="cell" className="min-w-0">
                         <div className="flex min-w-0 items-center gap-2">
                             <span className="min-w-0 text-sm">{signatureLink}</span>
                             {statusBadge}
@@ -208,16 +225,20 @@ function TransactionRow({
                         <div className="ml-5 mt-1.5">{programsBlock}</div>
                     </div>
 
-                    {hasTimeColumn && <TimeWithMemos blockTime={blockTime} memos={memos} />}
+                    {hasTimeColumn && (
+                        <div role="cell" className="min-w-0">
+                            <TimeWithMemos blockTime={blockTime} memos={memos} />
+                        </div>
+                    )}
 
-                    <div>
+                    <div role="cell">
                         <span className="text-sm">
                             <Slot slot={slot} link />
                         </span>
                     </div>
 
                     {isLg && (
-                        <div className="flex justify-end">
+                        <div role="cell" className="flex justify-end">
                             <RawDataSizeField state={rowTransaction} filename={signature} />
                         </div>
                     )}
@@ -226,6 +247,7 @@ function TransactionRow({
 
             {drawerMounted && (
                 <TransactionDetailsDrawer
+                    triggerRef={triggerRef}
                     open={drawerOpen}
                     onOpenChange={setDrawerOpen}
                     signature={signature}

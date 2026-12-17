@@ -54,7 +54,12 @@ const BAR_GAP = 2;
 export function LiveTransactionStatsCard() {
     const [series, setSeries] = React.useState<Series>('short');
     return (
-        <CollapsibleSection title="Live Transaction Stats" collapsible={false} fill>
+        <CollapsibleSection
+            title="Live Transaction Stats"
+            collapsible={false}
+            fill
+            className="flex min-h-[25rem] flex-col md:min-h-[20.5rem]"
+        >
             <TpsCardBody series={series} setSeries={setSeries} />
         </CollapsibleSection>
     );
@@ -230,7 +235,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                             <Button
                                 key={key}
                                 variant="outline"
-                                className="min-w-10 tabular-nums aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent"
+                                className="min-w-10 tabular-nums aria-pressed:border-accent aria-pressed:bg-accent/10 aria-pressed:text-accent aria-pressed:hover:bg-accent/20"
                                 size="sm"
                                 aria-pressed={series === key}
                                 onClick={() => setSeries(key)}

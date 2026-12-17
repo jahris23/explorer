@@ -82,7 +82,7 @@ export function BlockAccountsCard({ block, blockSlot }: { block: BlockData; bloc
 
     return (
         <DataListCard title="Block Account Usage" breakpoint="md" stickyHeader>
-            <div className="text-sm text-white">
+            <div role="table" aria-label="Block accounts" className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={ACCOUNTS_GRID} rightAlignFrom={1} />
 
                 {visible.map(([address, stats]) => (
@@ -95,9 +95,8 @@ export function BlockAccountsCard({ block, blockSlot }: { block: BlockData; bloc
                         writes={stats.writes}
                     />
                 ))}
-
-                {hasMore && <LoadMoreButton onClick={() => setNumDisplayed(displayed => displayed + PAGE_SIZE)} />}
             </div>
+            {hasMore && <LoadMoreButton onClick={() => setNumDisplayed(displayed => displayed + PAGE_SIZE)} />}
         </DataListCard>
     );
 }

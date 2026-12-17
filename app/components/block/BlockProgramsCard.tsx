@@ -130,7 +130,7 @@ function ProgramsCollapsible({ stats }: { stats: ProgramStats }) {
 
     return (
         <DataListCard title="Block Programs" collapsible={false} breakpoint="md" stickyHeader>
-            <div className="text-sm text-white">
+            <div role="table" aria-label="Block programs" className="text-sm text-white">
                 <GridHeaderRow headers={headers} style={gridStyle} rightAlignFrom={1} />
 
                 {programEntries.map(([programId, txFreq]) => (

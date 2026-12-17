@@ -120,14 +120,17 @@ function TokenBalanceRow({
     return (
         <DataListRow className={BALANCE_ROW}>
             <div
+                role="row"
                 className={cn(
                     'grid min-h-9 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 text-sm sm:grid-cols-[auto_minmax(0,1fr)_48%] lg:items-center',
                     ROW_PADDING,
                     BALANCE_COLUMNS,
                 )}
             >
-                <div className={BALANCE_INDEX}>{index + 1}</div>
-                <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <div role="cell" className={BALANCE_INDEX}>
+                    {index + 1}
+                </div>
+                <div role="cell" className="flex min-w-0 flex-1 flex-col gap-0.5">
                     {ownerPubkey && (
                         <div className="flex items-center gap-3">
                             <span className="w-14 shrink-0 text-outer-space-300">Owner</span>
@@ -144,8 +147,12 @@ function TokenBalanceRow({
                     </div>
                 </div>
                 <div className="col-span-full flex min-w-0 flex-wrap items-center gap-1 border-0 border-t border-solid border-outer-space-850 pt-2 text-right [overflow-wrap:anywhere] sm:col-auto sm:flex-col sm:flex-nowrap sm:items-end sm:border-t-0 sm:pt-0 lg:contents [&>*]:max-w-full lg:[&>*]:justify-self-end [&>[data-slot=badge]]:whitespace-normal">
-                    <BalanceDelta delta={scaledDelta} />
-                    <span className="ml-auto text-dk-sm sm:ml-0 sm:text-sm">
+                    <span role="cell">
+                        <span className="sr-only lg:hidden">Change </span>
+                        <BalanceDelta delta={scaledDelta} />
+                    </span>
+                    <span role="cell" className="ml-auto text-dk-sm sm:ml-0 sm:text-sm">
+                        <span className="sr-only lg:hidden">Balance </span>
                         <span className="font-mono">{formatUiAmount(scaledBalance)}</span>{' '}
                         <span className="text-outer-space-300">{units}</span>
                         <ScaledUiAmountMultiplierTooltip

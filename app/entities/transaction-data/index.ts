@@ -4,7 +4,12 @@ export { parseMessageWithLookupTables, type ParsedMessage } from './api/parse-me
 export { adaptParsedTransaction } from './lib/adapt-parsed-transaction';
 export { encodeTransactionData, type EncodingFormat } from './lib/encoding';
 export { formatTransactionVersion } from './lib/format-transaction-version';
-export { getInstructionSummaries, toNamedInstruction, UNKNOWN_PROGRAM_NAME } from './lib/instruction-summary';
+export {
+    getInstructionSummaries,
+    toNamedInstruction,
+    UNKNOWN_INSTRUCTION_NAME,
+    UNKNOWN_PROGRAM_NAME,
+} from './lib/instruction-summary';
 export {
     getTransactionMemos,
     type MemoDisplayText,

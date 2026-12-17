@@ -49,7 +49,7 @@ export function McpDocsOverviewView() {
             <Hero status={status} origin={origin} />
             <SectionTabs />
             <NumberedBand section={SECTIONS[0]} flushTop>
-                <Setup origin={origin} isRestricted={isRestricted} />
+                <Setup disabled={status.state === EndpointState.Disabled} origin={origin} isRestricted={isRestricted} />
             </NumberedBand>
             <NumberedBand section={SECTIONS[1]}>
                 <Instructions />

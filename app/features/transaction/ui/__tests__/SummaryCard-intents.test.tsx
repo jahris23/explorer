@@ -22,6 +22,7 @@ describe('SummaryCard intents', () => {
     it('should show the intent list with the top-level instruction count', () => {
         renderSummary({ raw: MOCK_RAW_TX });
 
+        expect(screen.getByText('Transfer')).toBeInTheDocument();
         expect(screen.getByTestId('instruction-intent-list')).toBeInTheDocument();
         expect(screen.getByTestId('instruction-intent-list-count')).toHaveTextContent('1 instruction');
     });

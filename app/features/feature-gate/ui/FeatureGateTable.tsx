@@ -152,7 +152,7 @@ const rowVariants = cva('', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: cn(
-                'relative flex flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
+                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[contain-intrinsic-block-size:auto_7rem] flex-wrap items-start gap-x-4 gap-y-2 rounded-lg border border-solid border-outer-space-800 bg-outer-space-900 p-3',
                 'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:rounded-none lg:border-0 lg:border-t lg:border-dark-border lg:bg-transparent lg:p-0',
             ),
             header: 'hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',

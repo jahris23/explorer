@@ -44,9 +44,9 @@ export function GridHeaderRow({
     rightAlignFrom: number;
 }) {
     return (
-        <div style={style} className={cn(BLOCK_GRID_HEADER, 'gap-5')}>
+        <div role="row" style={style} className={cn(BLOCK_GRID_HEADER, 'gap-5')}>
             {headers.map((h, i) => (
-                <div key={i} className={cn(i >= rightAlignFrom && 'text-right')}>
+                <div role="columnheader" key={i} className={cn(i >= rightAlignFrom && 'text-right')}>
                     <HeaderLabel help={h.help} label={h.label} />
                 </div>
             ))}
@@ -134,8 +134,11 @@ export function ResponsiveGridRow({
     desktopClassName?: string;
 }) {
     return (
-        <DataListRow className="md:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]">
-            <div className={cnPrefixed('flex flex-col gap-1 md:hidden', ROW_PADDING, mobileClassName)}>
+        <DataListRow
+            role="row"
+            className="md:[&_:focus-visible]:scroll-mt-[calc(var(--sticky-header-height,0px)+3rem)]"
+        >
+            <div role="cell" className={cnPrefixed('flex flex-col gap-1 md:hidden', ROW_PADDING, mobileClassName)}>
                 {pinnedTopRight}
                 {cells
                     .filter(cell => !cell.hideMobile)
@@ -158,7 +161,7 @@ export function ResponsiveGridRow({
                 {cells
                     .filter(cell => !cell.hideDesktop)
                     .map(cell => (
-                        <div key={cell.key} className={cn(cell.desktopClassName)}>
+                        <div role="cell" key={cell.key} className={cn(cell.desktopClassName)}>
                             {cell.desktop ?? cell.children}
                         </div>
                     ))}

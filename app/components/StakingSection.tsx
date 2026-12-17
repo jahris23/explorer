@@ -111,7 +111,12 @@ function ActiveStakeCard({ totalSupply, voteAccounts }: { totalSupply: bigint; v
 
 function StatsSection({ title, children }: { title: string; children: React.ReactNode }) {
     return (
-        <CollapsibleSection title={title} collapsible={false} fill>
+        <CollapsibleSection
+            title={title}
+            collapsible={false}
+            fill
+            className="grid min-h-[5.8125rem] items-center md:min-h-[6.1875rem]"
+        >
             {children}
         </CollapsibleSection>
     );

@@ -179,6 +179,7 @@ function AddressLayoutInner({ children, params: { address } }: InnerProps) {
 
     return (
         <PageLayout>
+            <h1 className="sr-only">Account {address}</h1>
             <Header
                 address={address}
                 account={info?.data}

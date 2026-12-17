@@ -23,6 +23,7 @@ import { SizeRetryButton } from './RawDataSizeField';
 
 export function TransactionDetailsDrawer({
     open,
+    triggerRef,
     onOpenChange,
     signature,
     slot,
@@ -33,6 +34,7 @@ export function TransactionDetailsDrawer({
     rowTransaction,
 }: {
     open: boolean;
+    triggerRef?: React.RefObject<HTMLElement | null>;
     onOpenChange: (open: boolean) => void;
     signature: string;
     slot: number;
@@ -83,7 +85,14 @@ export function TransactionDetailsDrawer({
     );
 
     return (
-        <Drawer open={open} onOpenChange={onOpenChange} header={header} footer={footer} aria-describedby={undefined}>
+        <Drawer
+            triggerRef={triggerRef}
+            open={open}
+            onOpenChange={onOpenChange}
+            header={header}
+            footer={footer}
+            aria-describedby={undefined}
+        >
             <div className="flex flex-col px-4 pb-4 text-sm">
                 {blockTime && (
                     <CompactKeyValue label="Time">

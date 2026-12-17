@@ -18,17 +18,20 @@ import { useVisibility } from '@/app/shared/lib/visibility';
 import { Copyable } from './Copyable';
 import { useMidTruncation } from './useMidTruncation';
 
-const rowVariants = cva('relative flex w-full min-w-0 items-baseline overflow-x-clip pr-px', {
-    defaultVariants: {
-        alignRight: false,
-    },
-    variants: {
-        alignRight: {
-            false: '',
-            true: 'md:justify-end',
+const rowVariants = cva(
+    'relative flex w-full min-w-0 items-start overflow-clip pr-px leading-6 [overflow-clip-margin:6px] [&>[data-copy-icon]]:h-6',
+    {
+        defaultVariants: {
+            alignRight: false,
+        },
+        variants: {
+            alignRight: {
+                false: '',
+                true: 'md:justify-end',
+            },
         },
     },
-});
+);
 
 type Props = {
     alignRight?: boolean;
@@ -121,6 +124,7 @@ export function Address({
 
     const wraps = wrapLabel && !nickname;
     const innerTextClassName = cn(
+        link && 'block min-h-6',
         (!wraps || addressLabel === address) && 'font-mono',
         !nickname && !noTruncate && !wraps && 'truncate',
         wraps && 'whitespace-normal [overflow-wrap:anywhere]',
@@ -196,8 +200,9 @@ export function Address({
                 )}
                 {!noNicknameEditing && (
                     <button
+                        type="button"
                         ref={editBtnRef}
-                        className="ms-1.5 flex-none shrink-0 cursor-pointer border-0 bg-transparent p-0 text-muted"
+                        className="icon-action ms-0.5"
                         onClick={e => {
                             e.stopPropagation();
                             setEditor('open');

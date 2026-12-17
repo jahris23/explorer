@@ -414,40 +414,46 @@ function BlockHistoryGrid({
     );
 
     return (
-        <div className="text-sm text-white">
-            <div style={gridStyle} className={cn(BLOCK_GRID_HEADER, HISTORY_GRID_GAP)}>
+        <div role="table" aria-label="Block transactions" className="text-sm text-white">
+            <div role="row" style={gridStyle} className={cn(BLOCK_GRID_HEADER, HISTORY_GRID_GAP)}>
                 {headers.map(header => {
                     const sortKey = header.sortKey;
-                    if (sortKey === undefined) return <div key={header.label}>{header.label}</div>;
+                    if (sortKey === undefined)
+                        return (
+                            <div role="columnheader" key={header.label}>
+                                {header.label}
+                            </div>
+                        );
                     const active = sortMode === sortKey;
                     const label = sortKey === 'index' ? 'Index' : header.label;
                     const direction = sortDirection === 'asc' ? 'ascending' : 'descending';
                     return (
-                        <button
-                            key={header.label}
-                            type="button"
-                            aria-label={active ? `${label}, sorted ${direction}` : label}
-                            className={cn(
-                                'relative cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
-                                header.numeric ? 'text-right' : 'text-left',
-                                active ? 'text-accent' : 'text-muted',
-                            )}
-                            onClick={() => onSort(sortKey)}
-                        >
-                            <span className="inline-flex items-center gap-1 align-middle">
-                                {header.label}
-                                <span aria-hidden className="inline-flex w-3 justify-center">
-                                    {active ? (
-                                        <ChevronUp
-                                            size="0.875rem"
-                                            className={sortDirection === 'desc' ? 'rotate-180' : undefined}
-                                        />
-                                    ) : (
-                                        <SortIndicator />
-                                    )}
+                        <div key={header.label} role="columnheader" aria-sort={active ? direction : undefined}>
+                            <button
+                                type="button"
+                                aria-label={active ? `${label}, sorted ${direction}` : label}
+                                className={cn(
+                                    'relative w-full cursor-pointer select-none rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
+                                    header.numeric ? 'text-right' : 'text-left',
+                                    active ? 'text-accent' : 'text-muted',
+                                )}
+                                onClick={() => onSort(sortKey)}
+                            >
+                                <span className="inline-flex items-center gap-1 align-middle">
+                                    {header.label}
+                                    <span aria-hidden className="inline-flex w-3 justify-center">
+                                        {active ? (
+                                            <ChevronUp
+                                                size="0.875rem"
+                                                className={sortDirection === 'desc' ? 'rotate-180' : undefined}
+                                            />
+                                        ) : (
+                                            <SortIndicator />
+                                        )}
+                                    </span>
                                 </span>
-                            </span>
-                        </button>
+                            </button>
+                        </div>
                     );
                 })}
             </div>

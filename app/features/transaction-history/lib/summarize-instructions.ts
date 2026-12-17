@@ -8,7 +8,7 @@ export type SummarizedInstruction = {
 export function summarizeInstructions(instructions: readonly InstructionSummary[]): SummarizedInstruction[] {
     const groups = new Map<string, SummarizedInstruction>();
     for (const instruction of instructions) {
-        const key = JSON.stringify([instruction.programName, instruction.name]);
+        const key = JSON.stringify([instruction.programName, instruction.name, instruction.nameLookup?.programId]);
         const existing = groups.get(key);
         if (existing) {
             existing.count += 1;

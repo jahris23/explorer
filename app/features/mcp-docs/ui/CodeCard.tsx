@@ -60,7 +60,7 @@ export function CodeCard({
             <div
                 className={cn(
                     'flex w-full gap-2.5 px-5',
-                    header ? 'items-stretch' : 'items-center py-3',
+                    header ? 'items-center' : 'items-center py-3',
                     'border-0 border-b border-solid border-dark-border',
                 )}
             >
@@ -75,7 +75,7 @@ export function CodeCard({
                     aria-label="Copy to clipboard"
                     onClick={() => copy(code)}
                     className={cn(
-                        'flex cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-heavy-metal-500 hover:text-heavy-metal-300',
+                        'icon-action',
                         state === 'copied' && 'text-dark-accent hover:text-dark-accent',
                         state === 'errored' && 'text-red-500 hover:text-red-500',
                     )}
