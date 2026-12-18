@@ -22,7 +22,7 @@ import { generateTokenBalanceRows, TokenBalancesCard } from '@/app/features/tran
 import { AutoRefresh, useAutoRefreshState } from '@/app/shared/lib/use-auto-refresh';
 import { useBreakpoint } from '@/app/shared/lib/use-breakpoint';
 import { BaseNavigationTabs } from '@/app/shared/ui/navigation-tabs/ui/BaseNavigationTabs';
-import { PageHeader, PageLayout, PageSections } from '@/app/shared/ui/page-layout';
+import { PageHeader, PageLayout, PageSections, RecordId } from '@/app/shared/ui/page-layout';
 import { useLogsPanelScrollSync } from '@/app/tx/[signature]/use-logs-scroll-sync';
 import useTabVisibility from '@/app/utils/use-tab-visibility';
 
@@ -97,7 +97,7 @@ export function TransactionDetailsPageClient({ params: { signature: raw } }: Pro
 
     return (
         <PageLayout>
-            <PageHeader eyebrow="Details" title="Transaction" />
+            <PageHeader eyebrow="Details" title={<>Transaction {signature && <RecordId value={signature} />}</>} />
             <PageSections>
                 {signature === undefined ? (
                     <ErrorCard text={`Signature "${raw}" is not valid`} />

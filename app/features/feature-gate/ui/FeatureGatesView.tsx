@@ -29,7 +29,7 @@ const PAGE_BOTTOM = 'pb-10';
 const SORT_PARAM = 'dir';
 
 // Bottom-aligns the title with its count and the collapse toggle, as in `BlockHistoryCard`.
-const SECTION_TITLE_CLASS_NAME = 'items-end gap-4';
+const SECTION_TITLE_CLASS_NAME = 'sticky top-0 z-20 -my-2 items-end gap-4 bg-dark-background py-2';
 
 /** Everything a countdown needs but the target epoch. Absent until the whole set is in hand. */
 type CountdownInput = {
@@ -101,10 +101,12 @@ export function FeatureGatesView() {
                 {upcoming.length > 0 && (
                     <CollapsibleSection
                         title={<SectionTitle count={upcoming.length}>Upcoming</SectionTitle>}
+                        stickyHeader
                         titleClassName={SECTION_TITLE_CLASS_NAME}
                         className=""
                     >
                         <FeatureGateTable<UpcomingFeature>
+                            stickyHeader
                             features={visibleUpcoming}
                             cluster={cluster}
                             secondColumn={{
@@ -119,10 +121,12 @@ export function FeatureGatesView() {
                 {sortedActivated.length > 0 && (
                     <CollapsibleSection
                         title={<SectionTitle count={sortedActivated.length}>Activated</SectionTitle>}
+                        stickyHeader
                         titleClassName={SECTION_TITLE_CLASS_NAME}
                         className=""
                     >
                         <FeatureGateTable<ActivatedFeature>
+                            stickyHeader
                             features={sortedActivated}
                             cluster={cluster}
                             secondColumn={{

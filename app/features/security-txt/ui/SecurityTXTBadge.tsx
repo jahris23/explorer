@@ -35,7 +35,7 @@ export function SecurityTXTBadge({
     if (error) {
         return (
             <Badge
-                className="relative -top-0.5 justify-start whitespace-normal text-left"
+                className="max-w-full justify-start self-start whitespace-normal py-1 text-left"
                 size={size}
                 tone="soft"
                 ui="tw"
@@ -48,7 +48,7 @@ export function SecurityTXTBadge({
 
     return (
         <Badge
-            className="relative -top-0.5 cursor-pointer justify-start whitespace-normal text-left"
+            className="max-w-full cursor-pointer justify-start self-start whitespace-normal py-1 text-left"
             size={size}
             tone="soft"
             ui="tw"

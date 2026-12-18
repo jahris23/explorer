@@ -21,7 +21,12 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
         { key: 'Transport', value: 'Streamable HTTP, stateless' },
         {
             key: 'Auth',
-            value: status.state === EndpointState.Restricted ? 'Access key required' : 'Open — no key required',
+            value:
+                status.state === EndpointState.Disabled
+                    ? 'Set by your server'
+                    : status.state === EndpointState.Restricted
+                      ? 'Access key required'
+                      : 'Open, no key required',
         },
         { key: 'Clusters', value: 'mainnet-beta · devnet · testnet' },
         { key: 'Tools', value: 'inspect_entity · ping' },
@@ -37,9 +42,9 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                 <div className="-mt-6 flex w-full flex-col gap-14 pt-3 sm:gap-16 lg:mt-0 lg:flex-row lg:gap-16">
                     <div className="flex w-full flex-col items-start gap-7 lg:flex-1">
                         <p className="m-0 text-base leading-6 text-heavy-metal-300 sm:text-lg sm:leading-7 lg:max-w-3xl">
-                            Connect your MCP client to the Explorer and let your agent read decoded on-chain state —
-                            accounts, programs, tokens and transactions — with the same IDL decoding and enrichments the
-                            Explorer renders.
+                            {status.state === EndpointState.Disabled
+                                ? 'This endpoint is unavailable. Run your own Explorer MCP server to read Solana accounts, programs, tokens and transactions from your coding agent.'
+                                : 'Connect your coding agent to Explorer MCP to read accounts, programs, tokens and transactions with the same decoding you see in Explorer.'}
                         </p>
 
                         <GravityCta
@@ -52,9 +57,7 @@ export function Hero({ origin, status }: { origin: string; status: EndpointStatu
                             zoneTop={1 / 3}
                             zoneBottom={2 / 3}
                         >
-                            {status.state === EndpointState.Disabled
-                                ? 'How to run Explorer MCP'
-                                : 'Give your agent the context'}
+                            {status.state === EndpointState.Disabled ? 'Run your own server' : 'Set up your agent'}
                         </GravityCta>
                     </div>
 
@@ -124,7 +127,7 @@ function StatusNote({ status }: { status: EndpointStatus }) {
                     href={MCP_README}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-dark-accent no-underline"
+                    className="inline-flex min-h-6 items-center gap-1 text-dark-accent hover:underline"
                 >
                     How to run
                     <ExternalLink size={11} aria-hidden />
@@ -145,7 +148,7 @@ function StatusNote({ status }: { status: EndpointStatus }) {
                     href={MCP_README}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-dark-accent no-underline"
+                    className="inline-flex min-h-6 items-center gap-1 text-dark-accent hover:underline"
                 >
                     How to run
                     <ExternalLink size={11} aria-hidden />

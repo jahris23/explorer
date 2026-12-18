@@ -77,6 +77,7 @@ describe('ClusterModal', () => {
     it('should render the cluster modal with built-in clusters', () => {
         renderWithStore();
         expect(screen.getByText('Choose a Cluster')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Close cluster settings' })).toBeInTheDocument();
         expect(screen.getByText('Mainnet')).toBeInTheDocument();
         expect(screen.getByText('Testnet')).toBeInTheDocument();
         expect(screen.getByText('Devnet')).toBeInTheDocument();

@@ -49,7 +49,7 @@ const captionTextVariants = cva('text-xs', {
     variants: {
         variant: {
             panel: 'font-mono text-neutral-500',
-            reference: 'font-normal uppercase text-outer-space-300',
+            reference: 'eyebrow',
         },
     },
 });
@@ -117,7 +117,7 @@ export function BaseCodeBlock({
             )}
 
             <pre className={preVariants({ variant, wrap })}>
-                <code className="bg-transparent p-0 font-mono text-xs leading-relaxed text-neutral-200">{code}</code>
+                <code className="bg-transparent p-0 font-mono text-dk-sm leading-relaxed text-neutral-200">{code}</code>
             </pre>
 
             {/* role="status" carries the polite live region; the button's own name change is not announced on its own. */}

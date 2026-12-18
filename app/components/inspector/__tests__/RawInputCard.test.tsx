@@ -111,7 +111,7 @@ describe('RawInput', () => {
     test('should explain the instructions below the input', () => {
         render(<RawInput setTransactionData={vi.fn()} />);
 
-        expect(screen.getByRole('heading', { name: 'How to get the input for the field above' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Prepare your input' })).toBeInTheDocument();
     });
 
     test('should show an example in every instructions tab', () => {

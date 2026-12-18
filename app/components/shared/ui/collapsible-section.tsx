@@ -18,24 +18,27 @@ const sectionVariants = cva('flex flex-col gap-3', {
 // link under the title when the row cannot hold both, so a long title keeps its width; on one line the link shares
 // the title's baseline. `top` keeps a compact control (an icon button) at the end, level with the title's first line
 // while the title wraps below `sm`, and from `sm`, where the link is text again, on the title's baseline.
-const titleRowVariants = cva('flex justify-between', {
+const titleRowVariants = cva('flex min-h-7 justify-between', {
     defaultVariants: { actions: 'inline' },
     variants: {
         actions: {
-            inline: 'items-center',
+            inline: 'items-center gap-2',
             top: 'items-start gap-3 sm:items-baseline',
             wrap: 'flex-wrap items-baseline gap-x-4 gap-y-1',
         },
     },
 });
 
-const bodyVariants = cva('grid transition-[grid-template-rows] duration-200 ease-in-out', {
-    defaultVariants: { fill: false },
-    variants: {
-        fill: { false: '', true: 'flex-1' },
-        open: { false: 'grid-rows-[0fr]', true: 'grid-rows-[1fr]' },
+const bodyVariants = cva(
+    'grid motion-safe:transition-[grid-template-rows] motion-safe:duration-200 motion-safe:ease-in-out',
+    {
+        defaultVariants: { fill: false },
+        variants: {
+            fill: { false: '', true: 'flex-1' },
+            open: { false: 'grid-rows-[0fr]', true: 'grid-rows-[1fr]' },
+        },
     },
-});
+);
 
 // The clip hides the body while it collapses. `bleed` lifts it, so content can reach past the section's sides (a row
 // that scrolls into the page gutter); only for a section that does not collapse. `min-w-0` takes over the clip's other
@@ -135,7 +138,7 @@ export function CollapsibleSection({
                                 <ChevronDown
                                     size={12}
                                     className={cn(
-                                        'transition-transform duration-200 ease-in-out',
+                                        'motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-in-out',
                                         // Rotate via an explicit `transform` rather than the `rotate-*` utility so an
                                         // ancestor's `translate` transform can't override the flip.
                                         expanded && '[transform:rotate(180deg)]',

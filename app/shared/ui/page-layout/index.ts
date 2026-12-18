@@ -3,5 +3,5 @@ export type { PageLayoutProps } from './PageLayout';
 
 export { PageSections } from './PageSections';
 
-export { PageHeader, pageTitleVariants } from './PageHeader';
+export { PageHeader, pageTitleVariants, RecordId } from './PageHeader';
 export type { PageHeaderProps } from './PageHeader';

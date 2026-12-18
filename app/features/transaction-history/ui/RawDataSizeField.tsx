@@ -9,8 +9,7 @@ import { Code } from 'react-feather';
 import type { RowTransactionState } from '../model/use-row-transaction';
 import { RetryButton } from './RetryButton';
 
-// Moves the text-height button down to the baseline of the row's other cells.
-const ROW_BASELINE = 'relative top-0.5';
+const ROW_BASELINE = 'min-h-6';
 
 export function RawDataSizeField({ state, filename }: { state: RowTransactionState; filename: string }) {
     switch (state.status) {

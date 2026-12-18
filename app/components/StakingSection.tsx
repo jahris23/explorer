@@ -7,6 +7,7 @@ import { abbreviatedNumber, lamportsToSol } from '@utils/index';
 import { percentage } from '@utils/math';
 import React from 'react';
 
+import { CapacityMarks } from '@/app/shared/ui/CapacityMarks';
 import { DataState } from '@/app/shared/ui/DataState';
 
 // Stake is drawn against total supply, so it cannot render before supply does. The wait is one-way: once
@@ -125,8 +126,12 @@ function StatsSection({ title, children }: { title: string; children: React.Reac
 function StatsFigure({ value, total, children }: { value: bigint; total: bigint; children?: React.ReactNode }) {
     return (
         <div className="flex flex-col gap-2 py-4 tabular-nums">
-            <div className="metric">
-                {displayLamports(value)} <span className="section-count text-base">/ {displayLamports(total)}</span>
+            <div className="metric flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                {displayLamports(value)}{' '}
+                <span className="whitespace-nowrap text-sm font-normal tracking-normal text-muted lg:text-base">
+                    / {displayLamports(total)} SOL
+                </span>
+                <CapacityMarks value={value} total={total} />
             </div>
             {children && <div className="text-sm">{children}</div>}
         </div>

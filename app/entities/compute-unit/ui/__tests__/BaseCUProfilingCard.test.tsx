@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import type { ChartData, ChartOptions } from 'chart.js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { categoryColors, palette } from '@/app/styles/palette';
+import { categoryColors, lightPalette, palette } from '@/app/styles/palette';
 
 import { cuData } from '../../__fixtures__/cu-data';
 import type { InstructionCUData } from '../../lib/types';
@@ -131,6 +131,12 @@ describe('BaseCUProfilingCard', () => {
             render(<BaseCUProfilingCard instructions={[cuData({ computeUnits: 159483 })]} />);
 
             expect(textOf(showTooltip().tooltip, '.cu-tooltip-cu')).toBe('159,483 CU consumed');
+        });
+
+        it('should distinguish eight instructions in both themes', () => {
+            for (const theme of [lightPalette, palette]) {
+                expect(new Set([theme.accent, ...categoryColors(theme)]).size).toBeGreaterThanOrEqual(8);
+            }
         });
 
         it('should keep the peak distinct without skipping a category', () => {

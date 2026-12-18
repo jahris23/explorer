@@ -13,7 +13,7 @@ import {
     useMintAccountInfo,
 } from '@providers/accounts';
 import { useMetadataJsonLink } from '@providers/compressed-nft';
-import { pageTitleVariants } from '@shared/ui/page-layout';
+import { pageTitleVariants, RecordId } from '@shared/ui/page-layout';
 import type { MintAccountInfo } from '@validators/accounts/token';
 import { MetadataPointer, TokenMetadata } from '@validators/accounts/token-extension';
 import { Suspense, useMemo } from 'react';
@@ -44,7 +44,15 @@ export function AccountHeader({
     const isProgram = parsedData && isUpgradeableLoaderAccountData(parsedData) && parsedData?.parsed.type === 'program';
     const isNativeProgram = Boolean(account?.executable);
 
-    const fallback = <AccountDetailsHeader title="Account" />;
+    const fallback = (
+        <AccountDetailsHeader
+            title={
+                <>
+                    Account <RecordId value={address} />
+                </>
+            }
+        />
+    );
 
     // NFT and program headers read only account data and must still render while the token-info fetch loads.
     // TODO: adopt @explorer/entity-inspector's accounts module (src/accounts: classifyAccountKindBase + kinds.ts; needs a browser-safe ./accounts subpath) instead of this inline kind chain
@@ -96,7 +104,7 @@ export function AccountHeader({
     return fallback;
 }
 
-function AccountDetailsHeader({ title }: { title: string }) {
+function AccountDetailsHeader({ title }: { title: React.ReactNode }) {
     return (
         <div className="flex flex-col gap-1.5">
             <span className="eyebrow">Details</span>
@@ -199,10 +207,10 @@ export function TokenMintHeaderCard({
     return (
         <div className="-mx-3 flex flex-wrap items-center">
             <div className="flex-none px-3">
-                <div className="relative inline-block h-16 w-16">
+                <div className="relative size-16">
                     <ProxiedImage
                         alt="Token logo"
-                        className="h-full w-full rounded-full border-4 border-solid border-dk-black-dark object-cover"
+                        className="h-full w-full rounded-full object-cover"
                         height={64}
                         uri={token.logoURI}
                         width={64}
@@ -211,9 +219,9 @@ export function TokenMintHeaderCard({
             </div>
 
             <div className="-ml-3 min-w-0 flex-1 px-3 md:-ml-1.5">
-                <h6 className="uppercase tracking-[0.08em] text-dk-gray-700">Token</h6>
-                <h2 className="mb-0">{token?.name || 'Unknown Token'}</h2>
-                <div className="overflow-hidden text-ellipsis whitespace-nowrap uppercase tracking-[0.08em] text-dk-gray-700">
+                <span className="eyebrow">Token</span>
+                <h2 className="section-title [overflow-wrap:anywhere]">{token?.name || 'Unknown Token'}</h2>
+                <div className="truncate font-mono text-sm uppercase text-muted">
                     {token?.symbol ? token.symbol : 'No Symbol was found'}
                 </div>
             </div>

@@ -54,7 +54,10 @@ export function DeveloperResources({ resources = DEFAULT_RESOURCES }: { resource
             id="developer-resources"
             title="Build on Solana"
             actions={
-                <ExternalLink href="https://solana.com/developers" className="inline-flex items-center gap-1 text-sm">
+                <ExternalLink
+                    href="https://solana.com/developers"
+                    className="inline-flex min-h-6 items-center gap-1 text-sm"
+                >
                     All resources <ArrowUpRight aria-hidden size={14} />
                 </ExternalLink>
             }

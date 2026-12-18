@@ -41,7 +41,7 @@ function CopyButton({ text }: { text: string }) {
             type="button"
             onClick={() => copy(text)}
             title={state === 'copied' ? 'Copied' : state === 'errored' ? 'Copy failed' : 'Copy'}
-            className={cn('flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0', color)}
+            className={cn('icon-action', color)}
         >
             <Icon size="0.875rem" />
         </button>
@@ -84,10 +84,7 @@ function TimestampRow({
                     onClick={onTogglePin}
                     aria-pressed={isPinned}
                     title={isPinned ? `Unpin ${label}` : `Pin ${label} as default`}
-                    className={cn(
-                        'flex cursor-pointer items-center rounded-sm border-0 bg-transparent p-0',
-                        isPinned ? 'text-accent' : 'text-neutral-500 hover:text-neutral-200',
-                    )}
+                    className={cn('icon-action', isPinned ? 'text-accent' : 'text-neutral-500 hover:text-neutral-200')}
                 >
                     <Star size="0.875rem" fill={isPinned ? 'currentColor' : 'none'} />
                 </button>
@@ -168,16 +165,19 @@ export function Timestamp({ unixTimestamp, display = 'utc', children, referenceM
                 <button
                     type="button"
                     className={cn(
-                        'inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 [text-align:inherit]',
+                        'group/time inline-flex cursor-pointer items-start gap-1 border-0 bg-transparent p-0 [text-align:inherit]',
                         'break-normal font-[family-name:var(--explorer-default-font)]',
-                        'rounded-sm text-neutral-200 hover:text-white',
+                        'rounded-sm font-[450] text-neutral-200 hover:text-white',
                         className,
                     )}
                 >
-                    <time dateTime={dateTime} className={cn('min-w-0', !children && 'tabular-nums')}>
+                    <time dateTime={dateTime} className={cn('min-w-0', !children && 'text-balance tabular-nums')}>
                         {children ?? getOwn(labels, effective)}
                     </time>
-                    <ChevronDown size="0.875rem" className="mt-[calc(0.5lh-0.4375rem)] shrink-0 text-neutral-500" />
+                    <ChevronDown
+                        size="0.875rem"
+                        className="mt-[calc(0.5lh-0.4375rem)] shrink-0 text-neutral-500 group-data-[state=open]/time:rotate-180 motion-safe:transition-transform motion-safe:group-hover/time:translate-y-0.5"
+                    />
                 </button>
             </PopoverTrigger>
             <PopoverContent align="start" className="w-80 p-0">

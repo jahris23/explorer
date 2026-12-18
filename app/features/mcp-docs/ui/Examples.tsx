@@ -45,7 +45,7 @@ export function Examples() {
         <>
             <div
                 ref={boxRef}
-                className="w-full overflow-hidden rounded-xl border border-solid border-dark-border bg-heavy-metal-900 shadow-[0px_14px_36px_-12px_#00000073]"
+                className="w-full overflow-hidden rounded-md border border-solid border-outer-space-800 bg-heavy-metal-900"
             >
                 <div className="flex w-full items-center gap-2.5 border-0 border-b border-solid border-dark-border px-3.5 py-3 sm:px-5 sm:py-3.5">
                     <span className={cn(MONO_LABEL, 'text-heavy-metal-500')}>MCP examples</span>

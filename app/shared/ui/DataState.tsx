@@ -9,7 +9,7 @@ const state = cva(
         defaultVariants: { density: 'default', variant: 'empty' },
         variants: {
             density: { compact: 'py-2.5', default: 'py-6' },
-            variant: { empty: 'text-muted', error: 'font-medium text-white', loading: 'text-muted' },
+            variant: { empty: 'text-muted', error: 'font-medium text-destructive', loading: 'text-muted' },
         },
     },
 );
@@ -23,7 +23,7 @@ type DataStateProps = VariantProps<typeof state> & {
 export function DataState({ children, variant, density, retry, retryText = 'Try Again' }: DataStateProps) {
     return (
         <div role="status" className={state({ density, variant })}>
-            {variant === 'loading' && <span aria-hidden className="spinner-grow spinner-grow-sm shrink-0" />}
+            {variant === 'loading' && <span aria-hidden className="spinner-grow spinner-grow-xs shrink-0" />}
             {children}
             {retry && (
                 <Button type="button" variant="outline" size="sm" className="w-full md:w-auto" onClick={retry}>

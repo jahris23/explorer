@@ -65,7 +65,7 @@ export default function RootLayout({ analytics, children }: { analytics: React.R
                                     <div className="min-w-[292px] flex-1 overflow-x-clip pb-6">
                                         <a
                                             href="#main"
-                                            className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:bg-dark-background focus:p-3 focus:text-accent"
+                                            className="fixed left-3 top-3 z-[100] -translate-y-[150%] rounded bg-dark-background p-3 text-accent focus:translate-y-0"
                                         >
                                             Skip to content
                                         </a>

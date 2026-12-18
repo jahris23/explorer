@@ -43,9 +43,9 @@ export function AccountDetailDrawer({ account, index, message, onOpenChange, ope
     const header = (
         <Drawer.Header>
             <div className="min-w-0 flex-1">
-                <DialogTitle className="mb-1.5 tracking-wide !text-outer-space-300">Account {index + 1}</DialogTitle>
-                <div className="break-all font-mono text-xl leading-snug text-white">{nickname ?? address}</div>
-                {nickname && <span className="break-all text-sm text-outer-space-300">{address}</span>}
+                <DialogTitle className="!mt-0 mb-1.5 text-base !text-outer-space-300">Account {index + 1}</DialogTitle>
+                <div className="break-all font-mono text-base leading-6 text-white">{nickname ?? address}</div>
+                {nickname && <span className="break-all font-mono text-sm text-muted">{address}</span>}
             </div>
             <div className="flex flex-wrap gap-1 empty:hidden">
                 <AccountBadges index={index} account={account} message={message} pubkey={pubkey} />
