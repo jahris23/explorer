@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { describe, expect, it } from 'vitest';
 
-import { PageHeader } from '../PageHeader';
+import { PageHeader, RecordId } from '../PageHeader';
 
 describe('PageHeader', () => {
     it('should render the title as the page h1', () => {
@@ -17,6 +17,13 @@ describe('PageHeader', () => {
 
         rerender(<PageHeader title="Transaction" />);
         expect(screen.queryByText('Details')).not.toBeInTheDocument();
+    });
+
+    it('should group slot digits and preserve both ends of a case-sensitive identifier', () => {
+        const { rerender } = render(<RecordId value={482208807} />);
+        expect(screen.getByText('482,208,807')).toBeInTheDocument();
+        rerender(<RecordId value="aBcDe987654321vWXYZ" />);
+        expect(screen.getByText('aBcDe…vWXYZ')).toHaveAttribute('aria-hidden', 'true');
     });
 
     it('should leave one section gap below the title', () => {

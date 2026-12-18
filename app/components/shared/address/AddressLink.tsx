@@ -25,11 +25,11 @@ export function AddressLink({ address, truncate, className, 'aria-label': ariaLa
     const displayText = truncate ? abbreviateAddress(address, truncate) : address;
 
     return (
-        <span className={cn('inline-flex items-center gap-1.5 font-mono text-dk-sm', className)}>
+        <span className={cn('inline-flex items-center gap-1 font-mono text-dk-sm', className)}>
             <CopyButton text={address} />
             <Link
                 href={href}
-                className={LINK_CLASS_NAME}
+                className={cn('inline-flex min-h-6 items-center', LINK_CLASS_NAME)}
                 aria-label={ariaLabel ?? `Open address ${address}`}
                 title={truncate ? address : undefined}
             >
@@ -53,9 +53,7 @@ function CopyButton({ text }: { text: string }) {
             type="button"
             onClick={() => copy(text)}
             className={cn(
-                'inline-flex h-5 w-5 shrink-0 items-center justify-center',
-                'rounded border-0 bg-transparent p-0 leading-none',
-                'text-dark-muted-foreground hover:text-dk-white',
+                'icon-action',
                 state === 'copied' && 'text-dark-accent',
                 state === 'errored' && 'text-destructive',
             )}

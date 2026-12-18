@@ -39,13 +39,7 @@ export function McpDocsOverviewView() {
     const isRestricted = status.state === EndpointState.Restricted;
 
     return (
-        <div
-            className="w-full bg-heavy-metal-950 text-dark-foreground"
-            style={{
-                backgroundImage: 'radial-gradient(ellipse 55% 17% at 12% 4%, #1DD79B26 0%, #1DD79B00 100%)',
-                backgroundRepeat: 'no-repeat',
-            }}
-        >
+        <div className="w-full bg-heavy-metal-950 text-dark-foreground">
             <Hero status={status} origin={origin} />
             <SectionTabs />
             <NumberedBand section={SECTIONS[0]} flushTop>
@@ -60,7 +54,7 @@ export function McpDocsOverviewView() {
             <NumberedBand section={SECTIONS[3]}>
                 <Examples />
             </NumberedBand>
-            <ClosingCta />
+            <ClosingCta disabled={status.state === EndpointState.Disabled} />
         </div>
     );
 }

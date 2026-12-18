@@ -110,8 +110,8 @@ export function BaseSearch({
                                 aria-keyshortcuts="/ Control+k Meta+k"
                                 className={cn(
                                     'w-full min-w-0 flex-1',
-                                    'border-none bg-transparent outline-none',
-                                    'text-base text-white placeholder:text-muted sm:text-sm',
+                                    'border-none bg-transparent outline-none focus:text-accent',
+                                    'text-base text-white placeholder:text-muted focus:placeholder:text-link sm:text-sm',
                                     'overflow-hidden',
                                 )}
                                 placeholder={wide ? 'Search tokens, accounts, programs' : 'Search Solana'}

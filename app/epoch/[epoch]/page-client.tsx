@@ -14,7 +14,7 @@ import React from 'react';
 import { Timestamp } from '@/app/components/shared/ui/timestamp';
 import { type KeyValueRowInput, KeyValueRows } from '@/app/shared/ui/key-value';
 import { OverviewCard } from '@/app/shared/ui/OverviewCard';
-import { PageHeader, PageLayout, PageSections } from '@/app/shared/ui/page-layout';
+import { PageHeader, PageLayout, PageSections, RecordId } from '@/app/shared/ui/page-layout';
 import { getFirstSlotInEpoch, getLastSlotInEpoch } from '@/app/utils/epoch-schedule';
 
 type Props = {
@@ -32,7 +32,10 @@ export default function EpochDetailsPageClient({ params: { epoch } }: Props) {
 
     return (
         <PageLayout>
-            <PageHeader eyebrow="Details" title="Epoch" />
+            <PageHeader
+                eyebrow="Details"
+                title={<>Epoch {Number.isSafeInteger(Number(epoch)) && <RecordId value={Number(epoch)} />}</>}
+            />
             <PageSections>{content}</PageSections>
         </PageLayout>
     );

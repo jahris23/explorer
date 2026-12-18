@@ -68,7 +68,7 @@ export function ProgramLogs({
 function InstructionLink({ index, children }: React.PropsWithChildren<{ index: number }>) {
     return (
         <Link
-            className="flex items-baseline hover:underline hover:underline-offset-4"
+            className="flex min-h-6 items-baseline hover:underline hover:underline-offset-4"
             href={`#${getInstructionCardScrollAnchorId([index + 1])}`}
         >
             {children}

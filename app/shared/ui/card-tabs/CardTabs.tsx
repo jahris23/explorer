@@ -77,24 +77,24 @@ export function CardTabs({
 }
 
 const tabVariants = cva(
-    'flex shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-solid bg-transparent px-0 transition-colors hover:bg-white/5 hover:text-white focus-visible:-outline-offset-2',
+    'nav-marker flex shrink-0 cursor-pointer items-center whitespace-nowrap border-0 border-b-2 border-solid border-transparent bg-transparent px-0 transition-colors hover:bg-white/5 hover:text-white focus-visible:-outline-offset-2',
     {
         compoundVariants: [
-            { active: true, class: 'border-dark-accent text-dark-accent', look: 'mono' },
+            { active: true, class: 'text-dark-accent', look: 'mono' },
             {
                 active: false,
-                class: 'border-transparent text-heavy-metal-500 hover:text-heavy-metal-300',
+                class: 'text-heavy-metal-500 hover:text-heavy-metal-300',
                 look: 'mono',
             },
-            { active: true, class: 'border-accent text-white', look: 'plain' },
-            { active: false, class: 'border-transparent text-outer-space-200', look: 'plain' },
+            { active: true, class: 'text-white', look: 'plain' },
+            { active: false, class: 'text-outer-space-200', look: 'plain' },
         ],
         variants: {
             active: { false: '', true: '' },
             look: {
-                mono: 'border-b-2 pb-2.5 pt-3 font-mono text-xs uppercase tracking-widest',
+                mono: 'pb-2.5 pt-3 font-mono text-xs uppercase tracking-widest',
                 // 48px tall to match the Metadata card's header (4px more each side than `mono`).
-                plain: 'border-b pb-[13px] pt-3.5 text-sm font-normal',
+                plain: 'pb-3 pt-3.5 text-sm font-normal',
             },
         },
     },

@@ -7,6 +7,7 @@ import { Cluster, clusterName, CLUSTERS, clusterSlug } from '@utils/cluster';
 import { useAtomValue } from 'jotai';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import { X } from 'react-feather';
 
 // The slice's own model, so relative imports rather than its public `index.ts`, which would be a cycle.
 import { savedClustersAtom } from '../lib/cluster-storage';
@@ -27,9 +28,10 @@ export function ClusterModal() {
     return (
         <>
             <div
+                inert={!show}
                 className={cn(
-                    'fixed bottom-0 right-0 top-0 z-[1060] flex w-[350px] max-w-full flex-col border-0 border-l border-solid border-dk-black bg-dk-gray-800-dark transition-[transform,visibility] duration-300 ease-in-out',
-                    show ? 'visible translate-x-0' : 'invisible translate-x-full',
+                    'fixed bottom-0 right-0 top-0 z-[1060] flex w-[350px] max-w-full flex-col border-0 border-l border-solid border-dk-black bg-dk-gray-800-dark motion-safe:transition-[transform,visibility] motion-safe:duration-200 motion-safe:ease-out',
+                    show ? 'visible translate-x-0' : 'invisible translate-x-full motion-reduce:hidden',
                 )}
             >
                 {/* The panel is pinned `top-0 bottom-0`, so a short viewport or enough saved clusters runs
@@ -42,9 +44,9 @@ export function ClusterModal() {
                     onClick={e => e.stopPropagation()}
                     data-testid="cluster-modal-body"
                 >
-                    <span className="cursor-pointer" onClick={onClose}>
-                        &times;
-                    </span>
+                    <button className="icon-action" type="button" aria-label="Close cluster settings" onClick={onClose}>
+                        <X size={16} aria-hidden />
+                    </button>
 
                     <h2 className="mb-6 mt-6 text-center">Choose a Cluster</h2>
                     <ClusterToggle />

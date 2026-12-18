@@ -18,7 +18,7 @@ export function BaseAlpenglowCard({ cluster, upgrade }: { cluster: Cluster; upgr
         <CollapsibleSection
             title={`Alpenglow on ${clusterName(cluster)}`}
             actions={
-                <ExternalLink className="text-sm" href={ALPENGLOW_UPGRADE_URL}>
+                <ExternalLink className="text-sm leading-6" href={ALPENGLOW_UPGRADE_URL}>
                     About the upgrade
                 </ExternalLink>
             }

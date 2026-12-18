@@ -20,7 +20,12 @@ export function SimdLinks({ entries, layout }: { entries: SimdEntry[]; layout?: 
     return (
         <div className={simdLinksVariants({ layout })}>
             {entries.map(({ simd, link }, index) => (
-                <Badge key={`${simd}-${index}`} variant="secondary" className="hover:text-white" asChild>
+                <Badge
+                    key={`${simd}-${index}`}
+                    variant="secondary"
+                    className="min-h-6 hover:bg-accent/15 hover:text-white"
+                    asChild
+                >
                     <ExternalLink href={link}>SIMD {simd.padStart(4, '0')}</ExternalLink>
                 </Badge>
             ))}

@@ -32,7 +32,7 @@ type TabData = {
 const INLINE_CODE =
     'inline-block max-w-full rounded bg-heavy-metal-800 my-0.5 px-1.5 py-px align-middle text-neutral-100 [overflow-wrap:anywhere]';
 
-/** The "How to get the input" tabs below the inspector field: one worked example per source. */
+/** The input tabs below the inspector field: one worked example per source. */
 export function InspectorInstructions() {
     const currentPathname = usePathname();
     const currentSearchParams = useSearchParams();
@@ -63,7 +63,9 @@ export function InspectorInstructions() {
                 <TabBody
                     instruction={
                         <>
-                            Use <code className={INLINE_CODE}>--dump-transaction-message</code> flag
+                            Use <code className={INLINE_CODE}>--sign-only</code> with{' '}
+                            <code className={INLINE_CODE}>--dump-transaction-message</code>. Paste the printed message
+                            above.
                         </>
                     }
                     example={<BaseCodeExample language="shell" code={EXAMPLE_CLI_COMMAND} focus={EXAMPLE_CLI_FOCUS} />}
@@ -78,8 +80,9 @@ export function InspectorInstructions() {
                     encodingChoice={<EncodingChoice encoding={encoding} onEncodingChange={onEncodingChange} />}
                     instruction={
                         <>
-                            Add <code className={INLINE_CODE}>{getOwn(RUST_ENCODING_CRATE, encoding)}</code> crate
-                            dependency and <code className={INLINE_CODE}>{getOwn(RUST_PRINT_LINE, encoding)}</code>
+                            Add the <code className={INLINE_CODE}>{getOwn(RUST_ENCODING_CRATE, encoding)}</code> crate
+                            dependency. Print the message with{' '}
+                            <code className={INLINE_CODE}>{getOwn(RUST_PRINT_LINE, encoding)}</code>.
                         </>
                     }
                     example={<BaseCodeExample language="rust" code={rust.code} focus={rust.focus} />}
@@ -112,7 +115,7 @@ export function InspectorInstructions() {
                 <TabBody
                     instruction={
                         <>
-                            Add <code className={INLINE_CODE}>vault_transaction</code> from{' '}
+                            Paste the <code className={INLINE_CODE}>vault_transaction</code> address from{' '}
                             <code className={INLINE_CODE}>
                                 https://app.squads.so/squads/&lt;squad_id&gt;/transactions/&lt;vault_transaction&gt;
                             </code>
@@ -146,7 +149,7 @@ export function InspectorInstructions() {
 
     return (
         <div>
-            <h2 className="section-title mb-1">How to get the input for the field above</h2>
+            <h2 className="section-title mb-1">Prepare your input</h2>
             {/* Styled as the account and block page tab bar, without the sticky behaviour; the underline stays
                 within the content column at every width. */}
             <div className="border-0 border-b border-solid border-neutral-800">

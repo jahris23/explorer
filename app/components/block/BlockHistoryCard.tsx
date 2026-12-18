@@ -433,7 +433,7 @@ function BlockHistoryGrid({
                                 type="button"
                                 aria-label={active ? `${label}, sorted ${direction}` : label}
                                 className={cn(
-                                    'relative flex w-full cursor-pointer select-none items-center rounded-sm border-0 bg-transparent p-0 uppercase after:absolute after:-inset-y-1 after:inset-x-0 hover:text-white',
+                                    '-my-1 flex min-h-6 w-full cursor-pointer select-none items-center rounded-sm border-0 bg-transparent p-0 uppercase hover:bg-accent/10 hover:text-white',
                                     header.numeric ? 'justify-end text-right' : 'text-left',
                                     active ? 'text-accent' : 'text-muted',
                                 )}

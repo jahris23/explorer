@@ -18,7 +18,7 @@ export function ClusterEpoch({
             {clusterName(cluster)}:{' '}
             <Link
                 href={`/epoch/${epoch}?cluster=${clusterSlug(cluster)}`}
-                className="inline-flex min-h-6 items-center font-mono text-dk-info underline underline-offset-2 hover:bg-white/10"
+                className="inline-flex min-h-6 min-w-6 items-center font-mono text-dk-info underline underline-offset-2 hover:bg-white/10"
             >
                 {epoch.toString()}
             </Link>

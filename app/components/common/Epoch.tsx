@@ -13,7 +13,10 @@ export function Epoch({ epoch, link }: Props) {
         <span className="font-mono">
             {link ? (
                 <Copyable text={epoch.toString()} noun="epoch">
-                    <Link className="text-dk-info" href={epochPath}>
+                    <Link
+                        className="inline-block min-w-6 rounded-sm leading-6 text-dk-info hover:bg-dk-info/10"
+                        href={epochPath}
+                    >
                         {epoch.toLocaleString('en-US')}
                     </Link>
                 </Copyable>

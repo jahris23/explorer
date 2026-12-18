@@ -13,7 +13,10 @@ export function Slot({ slot, link }: Props) {
         <span className="font-mono">
             {link ? (
                 <Copyable text={slot.toString()} noun="slot">
-                    <Link className="text-dk-info" href={slotPath}>
+                    <Link
+                        className="inline-block min-w-6 rounded-sm leading-6 text-dk-info hover:bg-dk-info/10"
+                        href={slotPath}
+                    >
                         {slot.toLocaleString('en-US')}
                     </Link>
                 </Copyable>

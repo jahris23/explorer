@@ -9,9 +9,11 @@ export const palette = {
     hover: '#bce9dc',
     info: '#9ebee4',
     link: '#9fc9c0',
+    moss: '#c4cd8a',
     muted: '#9ba8a7',
     outline: '#687776',
     program: '#b8b0d7',
+    rose: '#d49ab6',
     secondary: '#cdd6d5',
     series: '#609c90',
     success: '#92d2a4',
@@ -32,9 +34,11 @@ export const lightPalette: Palette = {
     hover: '#104a40',
     info: '#305b89',
     link: '#32645d',
+    moss: '#727b25',
     muted: '#566564',
     outline: '#738380',
     program: '#605184',
+    rose: '#ad537c',
     secondary: '#34403f',
     series: '#387f73',
     success: '#206039',
@@ -45,7 +49,7 @@ export const lightPalette: Palette = {
 
 // Categorical charts reserve the accent for the highlighted value.
 export function categoryColors(theme: Palette) {
-    return [theme.info, theme.warning, theme.program, theme.secondary];
+    return [theme.info, theme.warning, theme.program, theme.secondary, theme.rose, theme.moss, theme.muted];
 }
 
 export function themeColor(name: keyof Palette) {

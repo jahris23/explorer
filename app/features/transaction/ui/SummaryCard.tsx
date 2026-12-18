@@ -48,6 +48,7 @@ import { ZoomIn } from 'react-feather';
 import { useFetchRawTransaction, useRawTransactionDetails } from '@/app/providers/transactions/raw';
 import { DownloadDropdown } from '@/app/shared/components/DownloadDropdown';
 import { AutoRefresh, useAutoRefreshInterval, type WithAutoRefreshProp } from '@/app/shared/lib/use-auto-refresh';
+import { CapacityMarks } from '@/app/shared/ui/CapacityMarks';
 import { type KeyValueRowInput, KeyValueRows, TextValue } from '@/app/shared/ui/key-value';
 import { OverviewCard } from '@/app/shared/ui/OverviewCard';
 import { getEpochForSlot } from '@/app/utils/epoch-schedule';
@@ -231,7 +232,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
                         {statusText}
                     </Badge>
                     {loadingDetails && !info.result.err && (
-                        <span aria-hidden className="h-8 basis-full rounded-sm bg-heavy-metal-800 sm:hidden" />
+                        <span aria-hidden className="h-10 basis-full rounded-sm bg-heavy-metal-800 sm:hidden" />
                     )}
                     {actions.length > 0 && (
                         <span
@@ -290,7 +291,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
         loadingDetails && {
             label: 'Fee payer',
             value: (
-                <span role="status" className="flex min-h-10 items-center gap-2 text-muted sm:min-h-0">
+                <span role="status" className="flex min-h-12 items-center gap-2 text-muted sm:min-h-0">
                     <span aria-hidden className="spinner-grow spinner-grow-sm" />
                     Loading…
                 </span>
@@ -301,6 +302,14 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             value: <Address pubkey={feePayer} link noTruncate />,
         },
         { label: 'Slot', value: <Slot slot={info.slot} link /> },
+        // Raw size can arrive first. Reserve the space above it for the parsed blockhash, fee and compute rows.
+        ...(loadingDetails
+            ? Array.from({ length: 5 }, () => ({
+                  className: 'items-center min-h-12 sm:min-h-10',
+                  label: <span aria-hidden className="block h-4 w-3/4 rounded-sm bg-outer-space-900" />,
+                  value: <span aria-hidden className="h-4 w-1/2 max-w-48 rounded-sm bg-heavy-metal-800" />,
+              }))
+            : []),
         blockhash && {
             label: isNonce ? (
                 'Nonce'
@@ -333,9 +342,12 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
             reservedCUs !== undefined && {
                 label: 'CUs Consumed / Limit',
                 value: (
-                    <TextValue>
-                        {computeUnitsConsumed.toLocaleString('en-US')} / {reservedCUs.toLocaleString('en-US')}
-                    </TextValue>
+                    <>
+                        <TextValue>
+                            {computeUnitsConsumed.toLocaleString('en-US')} / {reservedCUs.toLocaleString('en-US')}
+                        </TextValue>
+                        <CapacityMarks value={computeUnitsConsumed} total={reservedCUs} />
+                    </>
                 ),
             },
         computeUnitsConsumed !== undefined &&

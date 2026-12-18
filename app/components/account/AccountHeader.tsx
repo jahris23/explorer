@@ -13,7 +13,7 @@ import {
     useMintAccountInfo,
 } from '@providers/accounts';
 import { useMetadataJsonLink } from '@providers/compressed-nft';
-import { pageTitleVariants } from '@shared/ui/page-layout';
+import { pageTitleVariants, RecordId } from '@shared/ui/page-layout';
 import type { MintAccountInfo } from '@validators/accounts/token';
 import { MetadataPointer, TokenMetadata } from '@validators/accounts/token-extension';
 import { Suspense, useMemo } from 'react';
@@ -44,7 +44,15 @@ export function AccountHeader({
     const isProgram = parsedData && isUpgradeableLoaderAccountData(parsedData) && parsedData?.parsed.type === 'program';
     const isNativeProgram = Boolean(account?.executable);
 
-    const fallback = <AccountDetailsHeader title="Account" />;
+    const fallback = (
+        <AccountDetailsHeader
+            title={
+                <>
+                    Account <RecordId value={address} />
+                </>
+            }
+        />
+    );
 
     // NFT and program headers read only account data and must still render while the token-info fetch loads.
     // TODO: adopt @explorer/entity-inspector's accounts module (src/accounts: classifyAccountKindBase + kinds.ts; needs a browser-safe ./accounts subpath) instead of this inline kind chain
@@ -96,7 +104,7 @@ export function AccountHeader({
     return fallback;
 }
 
-function AccountDetailsHeader({ title }: { title: string }) {
+function AccountDetailsHeader({ title }: { title: React.ReactNode }) {
     return (
         <div className="flex flex-col gap-1.5">
             <span className="eyebrow">Details</span>

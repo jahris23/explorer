@@ -9,7 +9,7 @@ import { useNavigationTabsContext } from '@/app/shared/ui/navigation-tabs/model/
 
 export const tabLinkClassName = cn(
     'appearance-none border-solid shadow-none outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent',
-    'border-b-2 border-transparent data-[state=active]:border-b-accent',
+    'nav-marker min-w-6 border-b-2 border-transparent',
     'bg-transparent',
     'px-0 pb-3.5 pt-4',
     'shrink-0 whitespace-nowrap',

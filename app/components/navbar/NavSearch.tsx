@@ -140,13 +140,13 @@ export function NavSearch({ children, dockClassName, onOpenChange, open, restCla
                 sliding
                     ? 'motion-safe:transition-[left,right,background-color,border-color] motion-safe:duration-200'
                     : 'motion-safe:transition-[background-color,border-color] motion-safe:duration-100',
-                'rounded-md border border-solid bg-heavy-metal-800 ease-out',
+                'rounded-md border border-solid bg-heavy-metal-800 ease-out focus-within:ring-2 focus-within:ring-accent/30',
                 open || focused ? 'border-accent' : 'border-outer-space-700 hover:border-outer-space-600',
                 slotRef && !slotInsets && !restClassName && 'invisible',
                 'sm:relative sm:inset-auto sm:h-[2.375rem] sm:min-w-0 sm:flex-1',
                 dockClassName,
                 open
-                    ? 'left-4 right-4 lg:left-6 lg:right-6 [@media(max-width:328px)]:left-2 [@media(max-width:328px)]:right-2'
+                    ? 'left-4 right-4 [@media(max-width:328px)]:left-2 [@media(max-width:328px)]:right-2'
                     : slotInsets
                       ? 'left-[var(--slot-left)] right-[var(--slot-right)]'
                       : restClassName,

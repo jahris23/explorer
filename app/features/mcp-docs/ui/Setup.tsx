@@ -27,11 +27,25 @@ export function Setup({
     return (
         <>
             <BandIntro title={disabled ? 'Run the server first' : 'Pick your client, paste one line'}>
-                {disabled
-                    ? 'This endpoint is unavailable. Replace the example URL with your own server URL before connecting.'
-                    : isRestricted
-                      ? 'Pick your tool, copy the config — snippets already point at this deployment and carry an Authorization header. Replace <access-key> with the key this deployment was configured with before connecting.'
-                      : 'Pick your tool, copy the config — snippets already point at this deployment. No API key needed.'}
+                {disabled ? (
+                    <>
+                        This endpoint is unavailable.{' '}
+                        <a
+                            href={`${MCP_README}#environment`}
+                            className="inline-block min-h-6 leading-6 text-dark-accent underline underline-offset-4 hover:bg-accent/10"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Configure your server
+                        </a>{' '}
+                        and redeploy. Replace the example URL below with your server URL, then ask your agent to run{' '}
+                        <code>ping</code>.
+                    </>
+                ) : isRestricted ? (
+                    'Choose your client and replace <access-key> in the configuration below.'
+                ) : (
+                    'Choose your client and copy the configuration. No API key required.'
+                )}
             </BandIntro>
             {isRestricted && (
                 <p className="m-0 flex w-full flex-wrap items-baseline gap-x-1.5 gap-y-1 rounded-lg border border-solid border-amber-400/20 bg-amber-400/10 px-4 py-3 text-sm leading-5 text-amber-200">

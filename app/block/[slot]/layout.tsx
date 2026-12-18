@@ -10,7 +10,7 @@ import { notFound } from 'next/navigation';
 import React, { type PropsWithChildren, use } from 'react';
 
 import { type NavigationTab, NavigationTabs } from '@/app/shared/ui/navigation-tabs';
-import { PageHeader, PageLayout, PageSections } from '@/app/shared/ui/page-layout';
+import { PageHeader, PageLayout, PageSections, RecordId } from '@/app/shared/ui/page-layout';
 import { getEpochForSlot } from '@/app/utils/epoch-schedule';
 import { useBuildClusterPath } from '@/app/utils/url';
 
@@ -62,7 +62,14 @@ function BlockLayoutInner({ children, params: { slot } }: InnerProps) {
     }
     return (
         <PageLayout>
-            <PageHeader eyebrow="Details" title="Block" />
+            <PageHeader
+                eyebrow="Details"
+                title={
+                    <>
+                        Block <RecordId value={slotNumber} />
+                    </>
+                }
+            />
             <PageSections>{content}</PageSections>
         </PageLayout>
     );

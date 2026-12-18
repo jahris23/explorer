@@ -74,7 +74,7 @@ export function ClusterDropdown({ align = 'end', className, onOpenChange, open }
                     <ChevronDown
                         size="0.875rem"
                         aria-hidden
-                        className="hidden shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150 xs:block"
+                        className="hidden shrink-0 translate-y-px text-neutral-400 group-data-[state=open]:rotate-180 motion-safe:transition-transform motion-safe:duration-150 motion-safe:group-hover:translate-y-[3px] xs:block"
                     />
                 </button>
             </PopoverTrigger>

@@ -204,6 +204,11 @@ kbd kbd {
     font-weight: 700;
 }
 
+::selection {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
 a {
     color: theme('colors.link');
     text-decoration: none;
@@ -224,7 +229,7 @@ a:not([href]):not([class]):hover {
 }
 a:focus-visible,
 button:focus-visible,
-:where([tabindex="0"]):focus-visible,
+:where([tabindex='0']):focus-visible,
 :where(input, textarea, select):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -400,12 +405,92 @@ tr {
 }
 
 @layer components {
+    .nav-marker {
+        position: relative;
+    }
+
+    a.nav-marker[href]:is(:hover, :focus-visible) {
+        text-decoration: none;
+    }
+
+    .nav-marker::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 -2px;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left bottom;
+    }
+
+    .nav-marker:not([role='tab'])::after {
+        inset: auto 0.5rem 0;
+    }
+
+    .nav-marker:is([aria-current='page'], [aria-selected='true'], :focus-visible, :hover:not([aria-disabled]))::after {
+        transform: scaleX(1);
+    }
+
+    .nav-marker:is([aria-current='page'], [aria-selected='true']):is(:hover, :focus-visible) {
+        @apply bg-accent/10;
+    }
+
+    .nav-marker:is([aria-current='page'], [aria-selected='true']):is(:hover, :focus-visible)::after {
+        transform: skewX(-20deg) scaleY(2);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .nav-marker::after {
+            transition: transform 150ms ease-out;
+        }
+
+        .icon-action svg {
+            transition: scale 120ms ease-out;
+        }
+
+        .icon-action:hover svg {
+            scale: 1.12;
+        }
+
+        .icon-action:active svg {
+            scale: 0.92;
+        }
+
+        #main > div {
+            transition:
+                opacity 160ms ease-out,
+                translate 160ms ease-out;
+            @starting-style {
+                opacity: 0.65;
+                translate: 0 4px;
+            }
+        }
+    }
+
     .page-title {
         @apply m-0 font-semibold leading-[1.1] tracking-[-0.04em] text-white;
     }
 
     .eyebrow {
         @apply text-[0.6875rem] font-[550] uppercase leading-4 tracking-[0.1em] text-muted;
+    }
+
+    .capacity-marks {
+        @apply ml-auto mr-0.5 h-3 w-24 min-w-0 self-center bg-outer-space-800;
+        transform: skewX(-20deg);
+        mask: linear-gradient(to right, #000 65%, transparent 65%) 0 0 / 5% 100%;
+    }
+
+    .data-value:has(> .capacity-marks) {
+        @apply flex-wrap gap-x-4 gap-y-1;
+    }
+
+    .metric .capacity-marks {
+        @apply ml-auto mr-1 h-4 max-w-28 flex-1 sm:max-w-32 lg:max-w-36;
+    }
+
+    .data-value > .capacity-marks {
+        @apply max-sm:w-20;
     }
 
     .metric {

@@ -13,6 +13,7 @@ import { useMemo } from 'react';
 import { ExternalLink } from 'react-feather';
 
 import { Timestamp } from '@/app/components/shared/ui/timestamp';
+import { CapacityMarks } from '@/app/shared/ui/CapacityMarks';
 import { type KeyValueRowInput, KeyValueRows, TextValue } from '@/app/shared/ui/key-value';
 import { OverviewCard } from '@/app/shared/ui/OverviewCard';
 
@@ -135,10 +136,15 @@ export function BlockOverviewCard({
             label: 'Transaction Cost Utilization',
             value: (
                 <>
-                    {totalCostUnits.toLocaleString()}
-                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
-                    <span className="ml-1 text-outer-space-300">({totalCostPercent}%)</span>
-                    {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
+                    <span>
+                        {totalCostUnits.toLocaleString()}
+                        <span className="ml-1 font-normal text-outer-space-300">
+                            / {maxComputeUnits.toLocaleString()}
+                        </span>
+                        <span className="ml-1 text-outer-space-300">({totalCostPercent}%)</span>
+                        {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
+                    </span>
+                    {!computeTotalsIncomplete && <CapacityMarks value={totalCostUnits} total={maxComputeUnits} />}
                 </>
             ),
         },
@@ -146,12 +152,17 @@ export function BlockOverviewCard({
             label: 'Reserved Compute Units',
             value: (
                 <>
-                    {totalRequestedCUs.toLocaleString()}
-                    <span className="ml-1 font-normal text-outer-space-300">/ {maxComputeUnits.toLocaleString()}</span>
-                    <span className="ml-1 text-outer-space-300">
-                        ({Math.round((totalRequestedCUs / maxComputeUnits) * 100)}%)
+                    <span>
+                        {totalRequestedCUs.toLocaleString()}
+                        <span className="ml-1 font-normal text-outer-space-300">
+                            / {maxComputeUnits.toLocaleString()}
+                        </span>
+                        <span className="ml-1 text-outer-space-300">
+                            ({Math.round((totalRequestedCUs / maxComputeUnits) * 100)}%)
+                        </span>
+                        {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
                     </span>
-                    {computeTotalsIncomplete && <span className="ml-1 text-outer-space-300">(incomplete)</span>}
+                    {!computeTotalsIncomplete && <CapacityMarks value={totalRequestedCUs} total={maxComputeUnits} />}
                 </>
             ),
         },

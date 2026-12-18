@@ -23,11 +23,12 @@ const TO = 'RecipientWa11et11111111111111111111111111';
 const BLOCKHASH = 'RecentB1ockhash1111111111111111111111111111';
 
 // `--sign-only` with pubkey signers prints the message without a keypair or an RPC call.
-export const EXAMPLE_CLI_COMMAND = `solana transfer ${TO} 0.1 \\
-  --from ${FROM} \\
-  --fee-payer ${FROM} \\
-  --blockhash ${BLOCKHASH} \\
-  --sign-only --dump-transaction-message`;
+export const EXAMPLE_CLI_COMMAND = `solana transfer "$RECIPIENT" 0.1 \\
+  --from "$SENDER" \\
+  --fee-payer "$SENDER" \\
+  --blockhash "$BLOCKHASH" \\
+  --sign-only \\
+  --dump-transaction-message`;
 export const EXAMPLE_CLI_FOCUS = '--dump-transaction-message';
 
 /** The line that prints the message in each encoding; the Rust instruction chip shows the same line. */

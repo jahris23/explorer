@@ -33,6 +33,7 @@ export function FeatureGateTable<T extends FeatureRow>({
     emptyState,
     header,
     footer,
+    stickyHeader = false,
 }: {
     features: T[];
     cluster: Cluster;
@@ -43,6 +44,7 @@ export function FeatureGateTable<T extends FeatureRow>({
     header?: ReactNode;
     /** Optional content rendered below the rows, inside the card. */
     footer?: ReactNode;
+    stickyHeader?: boolean;
 }) {
     if (features.length === 0) return emptyState;
 
@@ -55,7 +57,7 @@ export function FeatureGateTable<T extends FeatureRow>({
                 role="table"
                 className="flex w-full flex-col gap-2 text-sm text-white lg:grid lg:grid-cols-[minmax(0,1fr)_11rem_6.5rem_8.5rem] lg:gap-0"
             >
-                <div role="row" className={rowVariants({ part: 'header' })}>
+                <div role="row" className={rowVariants({ part: 'header', stickyHeader })}>
                     <div role="columnheader" className={cellVariants({ column: 'title', part: 'header' })}>
                         Feature
                     </div>
@@ -139,7 +141,7 @@ const CARD_CONTROL = 'relative z-10 lg:static lg:z-auto';
 // the page width, so it reads head…tail. The full key stays in the link's tooltip and in the copy button.
 const KEY_TRUNCATE = { head: 4, tail: 4 };
 
-const CARD_SURFACE = 'overflow-hidden rounded-none border-0 bg-transparent';
+const CARD_SURFACE = 'overflow-clip rounded-none border-0 bg-transparent';
 
 // Below `lg` a body row is a card whose values wrap: the SIMDs open it, the title cell takes a whole line, the
 // epochs follow on the next. From `lg` every row spans the grid and lays its cells on the parent's columns through
@@ -149,11 +151,12 @@ const rowVariants = cva('', {
         // `part`, not `role`: these elements already carry the ARIA `role` attribute, so the word is kept for that.
         part: {
             body: cn(
-                'relative flex [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[content-visibility:visible] flex-wrap items-start gap-x-4 gap-y-2 bg-outer-space-900 p-3 data-row',
+                'relative flex scroll-mt-12 lg:scroll-mt-24 [content-visibility:auto] [contain-intrinsic-block-size:auto_10rem] lg:[content-visibility:visible] flex-wrap items-start gap-x-4 gap-y-2 bg-outer-space-900 p-3 data-row',
                 'lg:col-span-full lg:grid lg:grid-cols-subgrid lg:gap-0 lg:bg-transparent lg:p-0 lg:row-stripe',
             ),
             header: 'table-rule hidden lg:col-span-full lg:grid lg:grid-cols-subgrid',
         },
+        stickyHeader: { true: 'sticky top-11 z-10 bg-dark-background' },
     },
 });
 

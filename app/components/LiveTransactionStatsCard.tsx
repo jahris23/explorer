@@ -252,7 +252,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                     })}
                 </ol>
 
-                <p className="m-0 text-dk-sm text-muted">
+                <p className="m-0 text-dk-sm leading-6 text-muted [&_a:hover]:bg-accent/10 [&_a]:inline-block">
                     Confirmation stats on <ExternalLink href="https://www.validators.app">validators.app</ExternalLink>{' '}
                     and <ExternalLink href="https://solscan.io">solscan.io</ExternalLink>
                 </p>
