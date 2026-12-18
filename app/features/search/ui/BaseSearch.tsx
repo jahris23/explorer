@@ -104,14 +104,14 @@ export function BaseSearch({
                                 'h-[2.375rem] pl-2.5 pr-1.5 focus-within:border-accent',
                             )}
                         >
-                            <Search className="shrink-0 translate-x-px text-heavy-metal-100" size="0.9375rem" />
+                            <Search className="shrink-0 text-muted" size="0.9375rem" />
                             <Command.Input
                                 ref={inputRef}
                                 aria-keyshortcuts="/ Control+k Meta+k"
                                 className={cn(
                                     'w-full min-w-0 flex-1',
-                                    'border-none bg-transparent outline-none',
-                                    'text-base text-white placeholder:text-muted sm:text-sm',
+                                    'border-none bg-transparent outline-none focus:text-accent',
+                                    'text-base text-white placeholder:text-muted focus:placeholder:text-link sm:text-sm',
                                     'overflow-hidden',
                                 )}
                                 placeholder={wide ? 'Search tokens, accounts, programs' : 'Search Solana'}
@@ -142,7 +142,7 @@ export function BaseSearch({
                                 <kbd
                                     className={cn(
                                         'hidden h-6 w-6 shrink-0 items-center justify-center [@media(pointer:fine)]:flex',
-                                        'rounded border border-solid border-outer-space-600 bg-transparent',
+                                        'rounded border border-solid border-outer-space-800 bg-outer-space-900',
                                         'text-sm text-muted',
                                     )}
                                 >
@@ -207,7 +207,7 @@ export function BaseSearch({
                                                                   'cursor-pointer rounded-md px-3 py-2',
                                                                   'border border-solid border-transparent',
                                                                   'transition-colors',
-                                                                  'hover:bg-outer-space-800 aria-[selected=true]:bg-outer-space-800',
+                                                                  'hover:bg-heavy-metal-800 aria-[selected=true]:bg-accent/10',
                                                                   'aria-[selected=true]:border-white/10',
                                                               )}
                                                               keywords={option.value}

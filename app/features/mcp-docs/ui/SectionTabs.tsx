@@ -62,10 +62,10 @@ export function SectionTabs() {
                                     scrollToSection(section.id);
                                 }}
                                 className={cn(
-                                    'shrink-0 whitespace-nowrap border-0 border-b border-solid bg-transparent px-0 py-4 text-sm no-underline transition-colors',
+                                    'nav-marker shrink-0 whitespace-nowrap border-0 border-b-2 border-solid border-transparent bg-transparent px-0 py-4 text-sm no-underline transition-colors',
                                     isActive
-                                        ? 'border-dark-accent text-dark-foreground'
-                                        : 'border-transparent text-heavy-metal-300 hover:text-dark-foreground',
+                                        ? 'text-dark-foreground'
+                                        : 'text-heavy-metal-300 hover:text-dark-foreground',
                                 )}
                             >
                                 {section.kicker}

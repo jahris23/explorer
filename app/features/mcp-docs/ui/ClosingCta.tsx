@@ -7,7 +7,7 @@ import { cn } from '@/app/components/shared/utils';
 import { BAND_RULE, GUTTER } from '../lib/mcp-docs-layout';
 import { GravityCta } from './GravityCta';
 
-export function ClosingCta() {
+export function ClosingCta({ disabled }: { disabled?: boolean }) {
     const fieldRef = useRef<HTMLDivElement>(null);
     return (
         <div
@@ -17,10 +17,6 @@ export function ClosingCta() {
                 GUTTER,
                 BAND_RULE,
             )}
-            style={{
-                backgroundImage: 'radial-gradient(ellipse 60% 85% at 50% 100%, #1DD79B33 0%, #12171600 100%)',
-                backgroundRepeat: 'no-repeat',
-            }}
         >
             <div className="relative z-[1] mx-auto flex w-full max-w-3xl flex-col items-center gap-5">
                 <span className="font-mono text-xs uppercase tracking-widest text-dark-accent">Start now</span>
@@ -28,8 +24,9 @@ export function ClosingCta() {
                     Give your agent the chain, read-only
                 </h2>
                 <p className="m-0 max-w-xl text-center text-base leading-6 text-heavy-metal-300">
-                    One command, no key, nothing that can sign. Works with Claude Code, Cursor, Windsurf, Codex and VS
-                    Code.
+                    {disabled
+                        ? 'Connect your client to your own Explorer MCP server.'
+                        : 'Read Solana data from Claude Code, Cursor, Windsurf, Codex or VS Code. Explorer MCP cannot sign transactions.'}
                 </p>
                 <div className="flex flex-col items-center gap-2.5 pt-2.5 sm:flex-row sm:gap-3">
                     <GravityCta
@@ -42,7 +39,7 @@ export function ClosingCta() {
                         mobilePullScale={0.5}
                         pageBottomGap={0}
                     >
-                        Set up your agent
+                        {disabled ? 'View setup instructions' : 'Set up your agent'}
                     </GravityCta>
                 </div>
             </div>

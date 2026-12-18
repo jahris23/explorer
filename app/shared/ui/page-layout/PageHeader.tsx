@@ -22,6 +22,21 @@ export interface PageHeaderProps
     title: React.ReactNode;
 }
 
+export function RecordId({ value }: { value: string | number }) {
+    if (typeof value === 'number') {
+        return <span className="font-normal tabular-nums text-muted">{value.toLocaleString('en-US')}</span>;
+    }
+    if (value.length < 11) return undefined;
+    return (
+        <span
+            className="ml-1 whitespace-nowrap font-mono text-[0.6em] font-normal tracking-normal text-muted"
+            aria-hidden
+        >
+            {value.slice(0, 5)}…{value.slice(-5)}
+        </span>
+    );
+}
+
 const PageHeader = React.forwardRef<HTMLElement, PageHeaderProps>(
     ({ children, className, eyebrow, size, title, ...props }, ref) => (
         <header ref={ref} className={cnPrefixed(pageHeaderClassName, className)} {...props}>

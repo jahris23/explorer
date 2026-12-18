@@ -56,6 +56,16 @@ describe('FeatureGateTable', () => {
         );
     });
 
+    it('should leave the dashboard header in normal flow', () => {
+        renderTable();
+        expect(screen.getAllByRole('row')[0]).not.toHaveClass('sticky');
+    });
+
+    it('should pin the column headings below the sticky section title', () => {
+        renderTable({ stickyHeader: true });
+        expect(screen.getAllByRole('row')[0]).toHaveClass('sticky', 'top-11');
+    });
+
     it('should shorten the key and keep the full one in the link', () => {
         renderTable();
 

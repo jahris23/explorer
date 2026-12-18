@@ -7,7 +7,7 @@ import { cn } from '@/app/components/shared/utils';
 
 const buttonBase = [
     'cursor-pointer select-none border-solid',
-    'motion-safe:transition-colors motion-safe:duration-100 motion-safe:active:duration-0',
+    'motion-safe:transition-[color,background-color,border-color,scale] motion-safe:duration-100 motion-safe:active:scale-[0.97] motion-safe:active:duration-0',
     'disabled:pointer-events-none disabled:opacity-50',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0',
 ];

@@ -16,7 +16,7 @@ export function Footer() {
                         Solana explorer
                     </span>
                     <nav className="flex items-center gap-5 text-xs tracking-[-0.24px] text-accent-700">
-                        <Link className="transition-colors hover:text-accent-500" href={tosPath}>
+                        <Link className="inline-flex min-h-6 items-center hover:text-accent-500" href={tosPath}>
                             Terms of Service
                         </Link>
                     </nav>

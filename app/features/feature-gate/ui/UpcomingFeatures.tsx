@@ -35,7 +35,7 @@ export function UpcomingFeatures() {
         <CollapsibleSection
             title={`Upcoming ${clusterName(cluster)} Features`}
             actions={
-                <Link href={featureGatesPath} className={cn('text-sm', LINK_CLASS_NAME)}>
+                <Link href={featureGatesPath} className={cn('text-sm leading-6', LINK_CLASS_NAME)}>
                     View all feature gates
                 </Link>
             }

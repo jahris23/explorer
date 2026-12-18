@@ -55,6 +55,7 @@ describe('SummaryCard intents', () => {
     it('should not show the list before the parsed transaction loads', () => {
         renderSummary({ hasParsed: false, raw: MOCK_RAW_TX });
 
+        expect(screen.getByText('Max is 1,232 bytes')).toBeInTheDocument();
         expect(screen.queryByTestId('instruction-intent-list')).not.toBeInTheDocument();
     });
 });

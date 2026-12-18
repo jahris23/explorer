@@ -60,9 +60,9 @@ export function Copyable({ text, children, noun = 'value' }: CopyableProps) {
                 >
                     <Icon
                         aria-hidden
-                        size="0.8125rem"
+                        size="0.875rem"
                         className={
-                            state === 'copied' ? 'text-accent' : state === 'errored' ? 'text-dk-danger' : undefined
+                            state === 'copied' ? 'text-success' : state === 'errored' ? 'text-dk-danger' : undefined
                         }
                     />
                 </button>

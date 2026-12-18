@@ -288,7 +288,7 @@ export function BaseCUProfilingCard({
                     <a
                         key={i}
                         href={linkInstructions ? `#${getInstructionCardScrollAnchorId([i + 1])}` : undefined}
-                        className="flex min-w-0 items-baseline gap-2 text-inherit no-underline [&[href]:hover]:underline"
+                        className="flex min-h-6 min-w-0 items-baseline gap-2 text-inherit no-underline [&[href]:hover]:underline"
                     >
                         <span
                             className="mt-0.5 size-3 shrink-0 self-start rounded-sm"

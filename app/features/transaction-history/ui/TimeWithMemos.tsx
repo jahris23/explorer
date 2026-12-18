@@ -8,7 +8,11 @@ export function TimeWithMemos({ blockTime, memos }: { blockTime: number | null |
     const { visible, hiddenCount } = previewMemos(memos);
     return (
         <div className="flex min-w-0 flex-col gap-1 text-sm">
-            {blockTime ? <Timestamp unixTimestamp={blockTime} /> : <span className="text-outer-space-300">—</span>}
+            {blockTime ? (
+                <Timestamp unixTimestamp={blockTime} className="-my-0.5 min-h-6 py-0.5" />
+            ) : (
+                <span className="text-outer-space-300">—</span>
+            )}
             {memos.length > 0 && (
                 <div className="flex min-w-0 flex-col gap-1 text-outer-space-300">
                     {visible.map((memo, index) => (

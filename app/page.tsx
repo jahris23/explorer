@@ -20,6 +20,7 @@ import { percentage } from '@utils/math';
 import React from 'react';
 
 import { Timestamp } from '@/app/components/shared/ui/timestamp';
+import { CapacityMarks } from '@/app/shared/ui/CapacityMarks';
 import { KeyValue, TextValue } from '@/app/shared/ui/key-value';
 import { PageContainer } from '@/app/shared/ui/page-container/PageContainer';
 
@@ -115,6 +116,7 @@ function ClusterStatsRows() {
             </KeyValue>
             <KeyValue label="Epoch progress" {...STATS_ROW}>
                 <TextValue mono={false}>{epochProgress}</TextValue>
+                <CapacityMarks value={slotIndex} total={slotsInEpoch} />
             </KeyValue>
             <KeyValue label="Epoch time remaining" {...STATS_ROW}>
                 <TextValue mono={false}>~{epochTimeRemaining}</TextValue>

@@ -48,7 +48,7 @@ export function NavLinks({ className, routes }: { className?: string; routes: Na
                         href={route.href}
                         aria-current={route.active ? 'page' : undefined}
                         className={cn(
-                            'block whitespace-nowrap px-2 py-2.5 text-sm no-underline transition-colors',
+                            'nav-marker flex h-10 items-center whitespace-nowrap px-2 text-sm',
                             route.active ? 'text-white' : 'text-outer-space-300 hover:text-white',
                         )}
                     >
@@ -60,7 +60,7 @@ export function NavLinks({ className, routes }: { className?: string; routes: Na
                 <ExternalLink
                     aria-label="Explorer repo"
                     href={EXPLORER_REPO_URL}
-                    className="flex items-center px-2 text-outer-space-300 transition-colors hover:text-white"
+                    className="flex size-9 items-center justify-center rounded-md text-muted transition-colors hover:bg-heavy-metal-800 hover:text-white"
                 >
                     <GitHubMark className="size-[1.125rem]" />
                 </ExternalLink>
@@ -70,7 +70,7 @@ export function NavLinks({ className, routes }: { className?: string; routes: Na
                     type="button"
                     title="Switch theme"
                     onClick={toggleTheme}
-                    className="flex size-9 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted hover:bg-heavy-metal-800 hover:text-white"
+                    className="flex size-9 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent text-muted hover:bg-heavy-metal-800 hover:text-white motion-safe:[&_svg]:transition-transform motion-safe:hover:[&_svg]:-rotate-12"
                 >
                     <ThemeAction />
                 </button>

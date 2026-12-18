@@ -64,9 +64,13 @@ export function BaseTransactionHistoryCard({
                 'sticky top-[var(--sticky-header-height,0px)] z-[1] hidden items-baseline gap-4 lg:grid',
             )}
         >
-            <div role="columnheader">Transaction Signature</div>
+            <div role="columnheader" className="pl-5">
+                Transaction Signature
+            </div>
             {hasTimeColumn && <div role="columnheader">{hasMemos ? 'Time / Memo' : 'Time'}</div>}
-            <div role="columnheader">Block</div>
+            <div role="columnheader" className="pl-5">
+                Block
+            </div>
             <div role="columnheader" className="text-right">
                 Size (bytes)
             </div>

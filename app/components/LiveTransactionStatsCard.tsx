@@ -118,6 +118,7 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
         resizeDelay: 0,
         scales: {
             x: {
+                alignToPixels: true,
                 border: { display: false },
                 grid: {
                     display: false,
@@ -136,10 +137,11 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
                 },
             },
             y: {
+                alignToPixels: true,
                 border: { display: false },
                 grid: {
                     color: palette.divider,
-                    tickColor: 'transparent',
+                    drawTicks: false,
                 },
                 min: 0,
                 position: 'right',
@@ -149,6 +151,7 @@ const TPS_CHART_OPTIONS = (historyMaxTps: number, minutesPerBar: number, palette
                     count: 5,
                     display: true,
                     font: tickFont,
+                    padding: 8,
                     precision: 0,
                     stepSize: 500,
                 },
@@ -189,7 +192,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                 borderWidth: { bottom: 0, left: 0, right: BAR_GAP, top: 0 },
                 categoryPercentage: 1,
                 data: seriesData.map(value => value ?? null),
-                hoverBackgroundColor: palette.hover,
+                hoverBackgroundColor: palette.accent,
                 hoverBorderColor: 'transparent',
             },
         ],
@@ -249,7 +252,7 @@ function TpsBarChart({ performanceInfo, series, setSeries }: TpsBarChartProps) {
                     })}
                 </ol>
 
-                <p className="m-0 text-dk-sm text-muted">
+                <p className="m-0 text-dk-sm leading-6 text-muted [&_a:hover]:bg-accent/10 [&_a]:inline-block">
                     Confirmation stats on <ExternalLink href="https://www.validators.app">validators.app</ExternalLink>{' '}
                     and <ExternalLink href="https://solscan.io">solscan.io</ExternalLink>
                 </p>
