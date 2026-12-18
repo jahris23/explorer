@@ -194,7 +194,7 @@ function ActivationCell({
         // One line on the mobile card, the countdown under the epoch in the desktop column. Both runs take the
         // cell's type size.
         <div className="flex flex-wrap items-baseline gap-x-2 text-outer-space-300 lg:flex-col lg:items-start lg:gap-0.5">
-            <ClusterEpoch cluster={cluster} epoch={epoch} />
+            <ClusterEpoch cluster={cluster} epoch={epoch} showCluster={false} />
             {countdown && <span className="whitespace-nowrap">in ~{countdown}</span>}
         </div>
     );

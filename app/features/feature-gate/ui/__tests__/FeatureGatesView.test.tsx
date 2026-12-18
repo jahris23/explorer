@@ -160,6 +160,8 @@ describe('FeatureGatesView', () => {
 
             expect(screen.getByRole('heading', { level: 2, name: startsWith('Activated') })).toBeInTheDocument();
             expect(screen.queryByRole('heading', { level: 2, name: startsWith('Upcoming') })).not.toBeInTheDocument();
+            expect(screen.getByRole('link', { name: 'Mainnet epoch 10' })).toHaveTextContent('10');
+            expect(screen.getByTestId('feature-row')).not.toHaveTextContent('Mainnet:');
         });
 
         it('should show the empty state when a cluster has no feature gates', () => {
