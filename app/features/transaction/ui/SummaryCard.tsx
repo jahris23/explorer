@@ -62,24 +62,24 @@ function getTransactionErrorReason(
     tx: ParsedTransaction | undefined,
 ): { errorReason: string; errorLink?: string } {
     if (typeof info.result.err === 'string') {
-        return { errorReason: `Runtime Error: "${info.result.err}"` };
+        return { errorReason: `Runtime error: ${info.result.err}` };
     }
 
     const programError = getTransactionInstructionError(info.result.err);
     if (programError !== undefined) {
-        return { errorReason: `Program Error: "Instruction #${programError.index + 1} Failed"` };
+        return { errorReason: `Instruction #${programError.index + 1}: ${programError.message}` };
     }
 
     const { InsufficientFundsForRent } = info.result.err as { InsufficientFundsForRent?: { account_index: number } };
     if (InsufficientFundsForRent !== undefined) {
         const address = tx?.message.accountKeys[InsufficientFundsForRent.account_index]?.pubkey;
         if (address) {
-            return { errorLink: `/address/${address}`, errorReason: `Insufficient Funds For Rent: ${address}` };
+            return { errorLink: `/address/${address}`, errorReason: `Insufficient funds for rent: ${address}` };
         }
-        return { errorReason: `Insufficient Funds For Rent: Account #${InsufficientFundsForRent.account_index + 1}` };
+        return { errorReason: `Insufficient funds for rent: account #${InsufficientFundsForRent.account_index + 1}` };
     }
 
-    return { errorReason: `Unknown Error: "${JSON.stringify(info.result.err)}"` };
+    return { errorReason: `Transaction error: ${JSON.stringify(info.result.err)}` };
 }
 
 export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAutoRefreshProp) {
@@ -198,7 +198,7 @@ export function SummaryCard({ signature, autoRefresh }: SignatureProps & WithAut
     })();
 
     const statusClass = info.result.err ? 'danger' : 'success';
-    const statusText = info.result.err ? 'Error' : 'Success';
+    const statusText = info.result.err ? 'Failed' : 'Success';
     let statusFinality = 'Finalized (MAX Confirmations)';
     let errorReason = undefined;
     let errorLink = undefined;

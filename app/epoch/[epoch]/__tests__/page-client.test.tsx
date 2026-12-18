@@ -22,6 +22,13 @@ beforeEach(() => {
 });
 
 describe('EpochDetailsPageClient', () => {
+    it('should keep the epoch copy control beside the page title', () => {
+        renderPage();
+
+        expect(screen.getByRole('heading', { level: 1, name: 'Epoch 520' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Copy epoch' })).toBeInTheDocument();
+    });
+
     it('should report the failure instead of loading forever when the epoch entry failed', () => {
         // What `useEpoch` reports on a dead connection: the cache turns a never-requested entry into a
         // failure (see providers/cache-entry). `clusterInfo` is unresolved too, so branch order decides.

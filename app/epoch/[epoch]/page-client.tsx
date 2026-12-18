@@ -34,7 +34,16 @@ export default function EpochDetailsPageClient({ params: { epoch } }: Props) {
         <PageLayout>
             <PageHeader
                 eyebrow="Details"
-                title={<>Epoch {Number.isSafeInteger(Number(epoch)) && <RecordId value={Number(epoch)} />}</>}
+                title={
+                    <>
+                        Epoch{' '}
+                        {Number.isSafeInteger(Number(epoch)) && (
+                            <Copyable text={epoch} noun="epoch">
+                                <RecordId value={Number(epoch)} />
+                            </Copyable>
+                        )}
+                    </>
+                }
             />
             <PageSections>{content}</PageSections>
         </PageLayout>
@@ -82,15 +91,6 @@ function EpochOverviewCard({ epoch }: OverviewProps) {
     const inProgress = <span className="font-normal text-dk-warning-on-dark">Epoch in progress</span>;
 
     const rows: KeyValueRowInput[] = [
-        {
-            label: 'Epoch',
-            value: (
-                <Copyable text={String(epoch)} noun="epoch">
-                    <Epoch epoch={epoch} />
-                </Copyable>
-            ),
-            valueClassName: 'font-medium',
-        },
         epoch > 0 && { label: 'Previous Epoch', value: <Epoch epoch={epoch - 1} link /> },
         { label: 'Next Epoch', value: currentEpoch > epoch ? <Epoch epoch={epoch + 1} link /> : inProgress },
         { className: 'border-t', label: 'First Slot', value: <Slot slot={firstSlot} /> },
